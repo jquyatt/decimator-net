@@ -2,7 +2,7 @@
   "date": "2026-11-14",
   "device": {
     "model": "MD-HX",
-    "serial": "CLD07151",
+    "serial": "CLD001",
     "firmware": "2.0",
     "register_version": "2.0"
   },
@@ -593,10 +593,10 @@
     "observed_at": "2026-11-14T19:32:04.654+00:00",
     "online": true,
     "register_version": "2.0",
-    "serial": "CLD07151"
+    "serial": "CLD001"
   },
   "post_reset": {
-    "serial": "CLD07151",
+    "serial": "CLD001",
     "model": "MD-HX",
     "firmware": "2.0",
     "register_version": "2.0",

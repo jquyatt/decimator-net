@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "ranges": {
+    "constructor": {
+      "address": "0x1006b5418",
+      "length": 24,
+      "sha256": "a886b88cdd7fef962e470a72617cb6b713f08acf1f5256b0c49220dd9e621bd1",
+      "hex": "e5031f2ae2030032e3031a32e4030032e05b41bd2756ff97"
+    },
+    "refresh": {
+      "address": "0x1006c0754",
+      "length": 56,
+      "sha256": "e82e0dc051e367c1328d185f0a28e62310bfa57fc9bbbd28e23be9c2d60a0e87",
+      "hex": "a8835af8a9235a380a0d098b40b547f9080540f9297d159b0809098b090040f908f1403929c143f9080500110001231e00c0221e20013fd6"
+    },
+    "commit": {
+      "address": "0x1006bfac4",
+      "length": 48,
+      "sha256": "b877a73a3ffcb944fa1d30aae4156e0d3c24cd8e816c21e764ce387c6906d9cd",
+      "hex": "e80f40f9e91b4039080d098b00b547f9083afd97982be697e81b4039e90b40f90a040051087d139b2809088b0af10039"
+    }
+  },
+  "semantics": {
+    "stored_bits": 6,
+    "display_range": [
+      1,
+      64
+    ],
+    "refresh": "0x1006c0774 loads byte; 0x1006c077c adds 1",
+    "commit": "0x1006bfad8 rounds UI value; 0x1006bfae4 subtracts 1; 0x1006bfaf0 stores byte",
+    "scope": "Static UI and layout buffer conversion. Hardware rendering unverified."
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "scope": "Static UCP 3.0.6 ARM evidence. Hardware and firmware gates remain unverified.",
+  "ranges": {
+    "construct": {
+      "start": "0x1006b28b4",
+      "end_exclusive": "0x1006b2c90",
+      "sha256": "3dc42754016501fe8e8f5b1775072b780a1944373f3806fae2947ea1bf2f20fd"
+    },
+    "flags": {
+      "start": "0x1006bbfb8",
+      "end_exclusive": "0x1006bc114",
+      "sha256": "f2b4ea9e4dfd5f1a66fc0f2e8055ba5092cb8900c087819b5c0592967ef61f9b"
+    },
+    "refresh": {
+      "start": "0x1006bc5cc",
+      "end_exclusive": "0x1006bcc4c",
+      "sha256": "15dc724ae1cf734651e9fed6c23224e48292e5ac1d9c9dd6532b514bdc1ce3d2"
+    },
+    "type_handler": {
+      "start": "0x1006c16a4",
+      "end_exclusive": "0x1006c1820",
+      "sha256": "7b20801afad207b37af02c849d3c7c129fc49c3686d883526d0d94138d4beadf"
+    },
+    "source_handler": {
+      "start": "0x1006c1820",
+      "end_exclusive": "0x1006c19e4",
+      "sha256": "955967b32798cd2db16d8d093c752b19cf7796903535ec92a184d68e9b2024cc"
+    }
+  },
+  "type_labels": [
+    "DVI RGB 4:4:4, No audio passed",
+    "HDMI RGB 4:4:4, 2 Audio channels passed",
+    "HDMI YCbCr 4:4:4, 2 Audio channels passed",
+    "HDMI YCbCr 4:2:2, 2 Audio channels passed",
+    "HDMI RGB 4:4:4, 8 Audio channels passed",
+    "HDMI YCbCr 4:4:4, 8 Audio channels passed",
+    "HDMI YCbCr 4:2:2, 8 Audio channels passed"
+  ],
+  "type_label_parts": [
+    "HDMI Output ",
+    " Type"
+  ],
+  "source_labels": [
+    "Input 1",
+    "Input 2",
+    "Input 3",
+    "Input 4"
+  ],
+  "source_label_suffix": " Source",
+  "models": {
+    "MDA": "per-output",
+    "MDB": "per-output",
+    "MPA": "global",
+    "MPB": "global",
+    "MQC": "global",
+    "MQD": "global",
+    "OAA": "hidden",
+    "OBA": "hidden",
+    "VFA": "global",
+    "VFB": "global",
+    "VLA": "global",
+    "VLB": "global",
+    "VPA": "global",
+    "VPB": "global"
+  },
+  "semantics": {
+    "per_output": "Flag 0x53 is set for four outputs, variant 1. Type uses bits 3\u20135 at 0x20+i; source uses bits 0\u20132.",
+    "type_write": "Stock retains low 3 bits and writes selected type in bits 3\u20135 as one byte. Upper two bits are cleared.",
+    "source_write": "Stock retains bits 3\u20135 and writes source 0\u20134 as one byte. Upper two bits are cleared.",
+    "global_write": "Stock writes the selected low three bits at 0x30 as one byte.",
+    "refresh": "Type is clamped to 6 for display; fixture reports unrecognized values as unknown.",
+    "fixture": "Offline edits preserve all bits outside the selected mask.",
+    "source_label": "The fifth source is the multiview fallback. Its displayed label is unconfirmed."
+  }
+}

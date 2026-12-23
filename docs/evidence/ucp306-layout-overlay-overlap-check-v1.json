@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "range": [
+    "0x1006b1844",
+    "0x1006b1d58"
+  ],
+  "range_sha256": "f9f1dbfc53440e682ac583633b060a7bbe0c443e64daaea3e9f2e6ea8a92610a",
+  "cases": 400,
+  "differences": 0,
+  "scope": "Isolated native overlay collision flags."
+}

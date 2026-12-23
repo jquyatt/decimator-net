@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "kpa_trace_range": [
+    "0x1006dc250",
+    "0x1006e0248"
+  ],
+  "kpa_trace_range_sha256": "aa4e0d6173b11bddb39f2ea383d6adbb6c5a91b20e4d56852b0ab0e1271e3101",
+  "cpa_range": [
+    "0x10069ed80",
+    "0x10069f220"
+  ],
+  "cpa_range_sha256": "0ea9283cdfcc2807bde1739438f97b99e6a55d18392d80948b131ba17802961d",
+  "legacy_variants": [
+    5,
+    6,
+    7
+  ],
+  "legacy_prefixes": [
+    "CLD",
+    "CLE",
+    "CLF"
+  ],
+  "legacy_flag": "panel + 0x1c",
+  "legacy_cases": 8192,
+  "legacy_table_sha256": "756ec6e90f4e0623d7aecbb6d0c01238c37f87009500a4b5d98e6d5e68113849",
+  "cpa_comparison": {
+    "formatter": "0x10069ed80",
+    "compared_to": "vfa_formats.json",
+    "cases": 2048,
+    "differences": 0
+  },
+  "refresh": {
+    "legacy": [
+      "0x1006d92f8",
+      "0x1006d9330"
+    ],
+    "cpa": [
+      "0x10069c8bc",
+      "0x10069c8ec"
+    ]
+  },
+  "scope": "Static ARM formatter evaluation. Physical output and firmware gates remain unverified."
+}

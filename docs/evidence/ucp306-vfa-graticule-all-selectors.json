@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "constructor": "0x1006b1e24",
+  "controls": [
+    {
+      "site": "0x1006b7464",
+      "string_address": "0x100826cf0",
+      "label": "All\nAnamorphic"
+    },
+    {
+      "site": "0x1006b74d0",
+      "string_address": "0x100826d20",
+      "label": "All\n16:9 LB on 4:3"
+    },
+    {
+      "site": "0x1006b7534",
+      "string_address": "0x100826d60",
+      "label": "All\n4:3 PB on 16:9"
+    }
+  ],
+  "callback": "0x1006cade8",
+  "callback_bytes": 2312,
+  "callback_sha256": "fbd662f82590e45807302e85b158bbcdf6b86480d9ab90b341145560a40a0d75",
+  "write_call": "0x1006cb5ec",
+  "write_helper": "0x10068eec8",
+  "register": "0x80",
+  "length": "8 * window_count",
+  "scope": "Static constructor strings, shared callback pointer and buffered write call. Exact bulk effects and independent restoration are unverified. Disabled for edits."
+}

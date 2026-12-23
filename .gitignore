@@ -8,3 +8,8 @@ UCP 3.0.6 ARM.app/
 UCP 3.0.6 ARM.dmg
 
 .DS_Store
+
+# Vendor manuals/binaries and private capture artifacts are local only.
+docs/reference/
+*.pcap
+*.pcapng

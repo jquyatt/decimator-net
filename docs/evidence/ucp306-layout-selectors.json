@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "ranges": {
+    "constructors": {
+      "address": "0x1006b3f3c",
+      "length": 772,
+      "sha256": "f24c23260409f3a3e6c39794a11fa7f92867db5f5180454ba38b35179774b389"
+    },
+    "selection_read": {
+      "address": "0x1006c5548",
+      "length": 408,
+      "sha256": "268fbc6bd962b1b0dc7cafce240245dbdccf9d8c91104d6e54c5f5006d80f14b"
+    },
+    "write": {
+      "address": "0x1006c56e0",
+      "length": 420,
+      "sha256": "5b42f232726ddb8183e3aa39221acb67ac094b99fa50438724351903693214a9"
+    },
+    "default": {
+      "address": "0x1006c5884",
+      "length": 228,
+      "sha256": "1b59af4f1a85e7b27ee0d6281f2f232f82ab607d008e3636dbb855148427339b"
+    },
+    "layout_read": {
+      "address": "0x1006a951c",
+      "length": 384,
+      "sha256": "f93c1e04443f91a6e0c5354220d52460cf37ba380fa4ad164c39b1770cd43fa8"
+    },
+    "layout_write": {
+      "address": "0x1006abeac",
+      "length": 1536,
+      "sha256": "2ef706de5fea5e204bae9a56420e70f6a6966fd19170e185db4d8a92107c5db9"
+    }
+  },
+  "selectors": {
+    "mode": [
+      "720x480",
+      "720x576",
+      "1280x720",
+      "1920x1080"
+    ],
+    "windows": "selected index + 1",
+    "slot": [
+      "1 - 100% no Border",
+      "2 - 100% with Border",
+      "3 - 90% no Border",
+      "4 - 90% with Border",
+      "5 - 100% no Border + Gap",
+      "6 - 100% with Border + Gap",
+      "7 - 90% no Border + Gap",
+      "8 - 90% with Border + Gap",
+      "9 - Custom",
+      "10 - Custom",
+      "11 - Custom",
+      "12 - Custom",
+      "13 - Custom",
+      "14 - Custom",
+      "15 - Custom",
+      "16 - Custom",
+      "17 - Custom",
+      "18 - Custom",
+      "19 - Custom",
+      "20 - Custom",
+      "21 - Custom",
+      "22 - Custom",
+      "23 - Custom",
+      "24 - Custom",
+      "25 - Custom",
+      "26 - Custom",
+      "27 - Custom",
+      "28 - Custom",
+      "29 - Custom",
+      "30 - Custom",
+      "31 - Top to Bottom",
+      "32 - Left to Right"
+    ]
+  },
+  "read": {
+    "callback": "0x1006c5548",
+    "reader": "0x1006a951c",
+    "spi_call": "0x1006a966c"
+  },
+  "write": {
+    "callback": "0x1006c56e0",
+    "writer": "0x1006abeac",
+    "scope": "persistent SPI programming disabled"
+  },
+  "default": {
+    "callback": "0x1006c5884",
+    "scope": "replaces staged layout; disabled"
+  },
+  "scope": "Static ARM constructor and callback trace. Catalog selection uses only explicitly supplied local payloads. No SPI or USB access. Firmware and physical effects remain unverified."
+}

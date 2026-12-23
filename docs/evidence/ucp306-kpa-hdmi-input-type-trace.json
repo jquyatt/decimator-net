@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "ranges": {
+    "constructor": {
+      "address": "0x1006cf4d0",
+      "length": 60,
+      "sha256": "9b1f2d4bbbe558652e4c12111dd315cb306e4a81218ea1c16cd0666bccdcdb23"
+    },
+    "label": {
+      "address": "0x10082ad10",
+      "length": 48,
+      "sha256": "72603c68afb26d1c09ada61af862844893f32cb0aed30b311ff374fde5088f3f"
+    },
+    "refresh": {
+      "address": "0x1006d935c",
+      "length": 72,
+      "sha256": "58d20802c8e7bc1146811f59da7bf924db3cbfafbaa7b8d81214ab5b192f7d41"
+    },
+    "suffix": {
+      "address": "0x1006d94e0",
+      "length": 112,
+      "sha256": "65838c5aa64ceea9ba8666a56ede64b2ff7861476b60f060f8e2d07d5da9f7ba"
+    },
+    "display": {
+      "address": "0x1006d9550",
+      "length": 24,
+      "sha256": "55a11e55428b39d07d8d19669132b17eedf1fa0a84f529b1b8eb4bce587dc0b4"
+    },
+    "format_helper_entry": {
+      "address": "0x1006dc250",
+      "length": 112,
+      "sha256": "dcb4657ddaeb261b10523cae0f9f59022fb2f02ced736dd37a8044149b2cb156"
+    },
+    "format_helper_result": {
+      "address": "0x1006dceac",
+      "length": 48,
+      "sha256": "6968352ee47631b653e0abbdee62dc82e69440c8f86eff540de6000ebda72283"
+    },
+    "model_dispatch": {
+      "address": "0x1006d8f88",
+      "length": 32,
+      "sha256": "978632ff259b4f18c852e0fb68702303731d33ff6fca6fb8cfe2cdec67c08b82"
+    },
+    "format_class_switch": {
+      "address": "0x1006e07ec",
+      "length": 32,
+      "sha256": "18fb523975b38a7dd09963c76b68b91b8527f1784a0bbe351c9f11e116dc3643"
+    },
+    "ed_aspect_branch": {
+      "address": "0x1006dc404",
+      "length": 40,
+      "sha256": "bd33bdfc15090f19e7655882db75aa6182f5cf766c07596b728f1446aafac09d"
+    },
+    "hd_aspect_branch": {
+      "address": "0x1006dc464",
+      "length": 44,
+      "sha256": "7eb18835f485b1e482367dbf07072546a52dc7bd9c0f3f01cc0f1c9c69a68fc7"
+    },
+    "hd_aspect_six": {
+      "address": "0x1006dc814",
+      "length": 52,
+      "sha256": "862ffb3fb02fc8d72dce414bc87959ca96cee21c04a45d78d93554aec1c7bf2b"
+    },
+    "aspect_result": {
+      "address": "0x1006dceac",
+      "length": 24,
+      "sha256": "01b5e064bbda05598c65195e67448c7ea8516c06d34d118e02c675343a4af445"
+    },
+    "panel_gate": {
+      "address": "0x1006d9348",
+      "length": 24,
+      "sha256": "78964cdea3206e1e6d828cfb51bc9d3da3038979ab51862fd3d364f55caf9893"
+    }
+  },
+  "label": "HDMI Input Type",
+  "site": "0x1006cf500",
+  "refresh": "0x1006d8ee8",
+  "address": 20,
+  "mask": 15,
+  "packing_mask": 3,
+  "colourimetry_mask": 12,
+  "packing": [
+    "8-bit RGB 4:4:4",
+    "12-bit YCbCr 4:2:2",
+    "8-bit YCbCr 4:4:4",
+    "8-bit RGB 4:4:4"
+  ],
+  "colourimetry": [
+    " / ITU-R BT.601",
+    " / ITU-R BT.709",
+    " / ITU-R BT.2020",
+    ""
+  ],
+  "scope": "Read-only KPA panel. Low two bits select packing, next two select the suffix. Native register base follows GW at object offset 0x258. The native formatter aspect controls display. No hardware sample.",
+  "format_gate": {
+    "format_low_offset": 18,
+    "status_offset": 19,
+    "gate": "native formatter aspect != 0",
+    "lookup": "src/decimator_net/kpa_formats.json",
+    "reproduction": "tools/ucp_kpa_format_trace.py",
+    "scope": "All 9-bit formats and status bits 1\u20135 traced with the KPA panel flag clear."
+  }
+}

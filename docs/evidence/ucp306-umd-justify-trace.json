@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "decompiled_sha256": {
+    "1006b1e24": "9a9fdd1b3b7b7f1ae46d11e0e814a704f61bd76f31d06ca96dc907e44eeaf2a0",
+    "1006b9dc0": "0f6dff923bd00c3256f621a6650ec845204eb3cd163a86ea1e5e5c19abb3ac6d",
+    "1006bbe84": "0bb82e09216f182aae72fc6ac79a60a12e1668323e0bd7e02d43c5da7c700d68",
+    "1006c934c": "6fbf15893860686cabd9add9b82c99f921f50b828faba5436903da2a9c03543f",
+    "1006c9450": "f7ed90996eb17bcaf6318d375822407be8e706314a8a05ce95bce79499d66eef"
+  },
+  "justify": {
+    "site": "0x1006b6418",
+    "label": "UMD Justify",
+    "callback": "0x1006c934c",
+    "refresh": "0x1006bbe84",
+    "address": "0x62",
+    "mask": 3,
+    "menu": [
+      "Centre",
+      "Left",
+      "Right"
+    ],
+    "visibility": "0x1006b9dc0 sets visibility when flags 0x53 and 0x52 are both clear; excludes MDA, MDB, MPA, MPB",
+    "semantics": "Stock writes the low two bits as a full byte. Offline fixture preserves upper bits."
+  },
+  "hidden_command": {
+    "site": "0x1006b6478",
+    "label": "Test Receive / Transmit",
+    "callback": "0x1006c9450",
+    "address": "0x302",
+    "visibility": "Always hidden by 0x1006b9dc0",
+    "semantics": "Command write; disabled and excluded from visible-control counts."
+  }
+}

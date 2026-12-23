@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "routine": "0x1006c2aa4",
+  "code_length": 316,
+  "code_sha256": "325ecfd4b407dd3e2703cbf6a2f58b9f17c800021405e67ebd17774fa524c93f",
+  "mask_branch": {
+    "flag_offsets": [
+      84,
+      85,
+      87
+    ],
+    "any_nonzero_mask": 1,
+    "all_zero_mask": 3,
+    "masked_value_store": "0x1006c2b70",
+    "write_call": "0x1006c2b9c",
+    "register": 87,
+    "length": 1
+  },
+  "scope": "Static ARM instructions. The handler writes a masked menu index as a full byte. It does not merge the previous register byte. The offline candidate deliberately preserves bits outside the field mask.",
+  "hardware": "unverified",
+  "oba": "The one-bit mask aliases Border and Tally Boxes. Writes remain disabled.",
+  "additional_ranges": {
+    "constructor": {
+      "address": "0x1006b3d94",
+      "length": 40,
+      "sha256": "43e91c9be90242a06df5b33125639c6d104ae294392d45c7c2be76a1baa082ee"
+    },
+    "refresh": {
+      "address": "0x1006bd138",
+      "length": 116,
+      "sha256": "cb63dd4c3581e49dd8dc4a377db2212cdf35c277807adfc7a11b955f17e3d74b"
+    },
+    "write_mask": {
+      "address": "0x1006c2b38",
+      "length": 68,
+      "sha256": "4d1ad72818fb568c0aa7cc00790e2c33e62c98de3ebad122271ff10fb3ae00fa"
+    },
+    "write_call": {
+      "address": "0x1006c2b84",
+      "length": 32,
+      "sha256": "df96b66f6e4e41f7a39cfa4ae3336a2c3a199acac6d2d618a309ea1aed7a5b54"
+    },
+    "menu_flags": {
+      "address": "0x1006b9df0",
+      "length": 48,
+      "sha256": "dd10c6af5fa5808b5c2db3a238a9ef2f8b3e428d43a74b61f9c8402210ae7cb3"
+    },
+    "menu_short_rule": {
+      "address": "0x1006b9e70",
+      "length": 32,
+      "sha256": "8b9e4dbc62cffc6aa386dfea5e1a9086607ca409ac89421ba8cbcb93c3f9c405"
+    },
+    "menu_items": {
+      "address": "0x1006ba634",
+      "length": 140,
+      "sha256": "90b6e5c4ec4f06ed7785d2d4c3789e5d70a7f274c02f78fb5d974a10624cdb86"
+    },
+    "border_label": {
+      "address": "0x100828320",
+      "length": 32,
+      "sha256": "111b679523f0a6c9d6e03afd0e863ec7b1bd2404059481ca1f79802845ae3fd4"
+    },
+    "outside_label": {
+      "address": "0x100828340",
+      "length": 56,
+      "sha256": "5a35ddfef402e2bbc9834c4d414c134013ba8fad7be16f6d07764002e3b3424e"
+    },
+    "tally_label": {
+      "address": "0x100828380",
+      "length": 40,
+      "sha256": "5d2c8e69a2ced8dac18714a02ccbe58c06253c0ef63a896d7a779ff09adfdda6"
+    }
+  },
+  "refresh": {
+    "routine": "0x1006bbe84",
+    "mask_branch": "0x1006bd138",
+    "register_byte_load": "0x1006bd174",
+    "one_bit_mask": "0x1006bd17c",
+    "two_bit_branch": "0x1006bf1e8",
+    "scope": "Model flags select one-bit or two-bit index decoding. The one-bit value cannot distinguish menu indices 0 and 2."
+  },
+  "per_model_table": "ucp306-tally-targets-v1.json",
+  "menu": {
+    "routine": "0x1006b9dc0",
+    "append_border": "0x1006ba66c",
+    "append_outside": "0x1006ba698",
+    "append_tally": "0x1006ba6bc",
+    "short_menu_flags": [
+      84,
+      85
+    ],
+    "labels": [
+      "Border",
+      "Outside Safe Action",
+      "Tally Boxes"
+    ]
+  }
+}

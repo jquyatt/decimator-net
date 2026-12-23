@@ -1,0 +1,444 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "scope": "Static ARM constructor, callback and refresh traces; no hardware validation.",
+  "decompilation_sha256": {
+    "0x1006b1e24": "9a9fdd1b3b7b7f1ae46d11e0e814a704f61bd76f31d06ca96dc907e44eeaf2a0",
+    "0x1006b9dc0": "0f6dff923bd00c3256f621a6650ec845204eb3cd163a86ea1e5e5c19abb3ac6d",
+    "0x1006bbe84": "0bb82e09216f182aae72fc6ac79a60a12e1668323e0bd7e02d43c5da7c700d68",
+    "0x1006ca060": "ae11895cea57488d68f5c927788a2635d1f3411d820155793dab9dfa6828766c",
+    "0x1006ca194": "b0e6aa335775e455327bb5f25c8bdd0d21fa2790f68778ac38e770333440abec",
+    "0x1006ca2c8": "636a31c9f51ed93a1df7bc8e7b6ee2998ebf439f1c71efea79d17f4152f37b5b",
+    "0x1006ca3ec": "8001abfbf77d9fe1dfbc684cc9218e7c0537656650e2761ee757a7c18d4c190d",
+    "0x1006ca500": "bdf00ea4d00bbce8aa475ce7557e27fededbbca9a3cc167a0d0cf8f1644d82ed",
+    "0x1006ca614": "94273f308fd1cbdd67468f2ab5768f003e4cb69cf281164cc1fb8aa248489a78",
+    "0x1006ca72c": "d27d5db817611bb497f3cc9fa92b1c2a89b29c0582dbc17c89c1fc33eaa4db10",
+    "0x1006ca884": "5c999a2dc87be8e26ed5f0d0978eaea08a33183d98bb405dc2c85ab6daf16c44",
+    "0x1006caa60": "96c7caa9b197c20051c0c204a52d2511b39f688eeea00606eec099230af37317",
+    "0x1006cc6c0": "f74c64c8c94e9692211624b32d8add911e207de1c0924b343c2acaafde529758",
+    "0x1006cc7c4": "f9dea9a43ffbe506344e0a5495762d0275d0a9052d13354beea4dd17d977b92f",
+    "0x1006cc8c8": "90f62767f0ca477a19301aeb369b61b3038bdcfba555705d199927fbcee0f469",
+    "0x1006cc9fc": "73ed2a25f218b9cf4a071b6e59678f2bd19625721dfb593a45780a4be92b78ad",
+    "0x1006ccb30": "79e2d03ba1cbabeda20f742a9ebe411db9b12c442ef24e3c5c0bb8c9edcd9ad9",
+    "0x1006ccc64": "0eedb19f58ffa3e80d059980063308cd92739acf02e2a388d72a48ada8dd3607",
+    "0x1006ccd98": "6f9ca89806a848f38c30b3bd5a59f14eeb054fb68fb7c6970d3f246a8aa1d4f2",
+    "0x1006ccecc": "4018f136757c1cdef44bf78f91c487bb040fcb7d8749c89050d8d33c77a06194",
+    "0x1006cd000": "21ff0dbbb68c11ae32e79d03080dfdf762c7115ba5896ba2ef281380b727f65c",
+    "0x1006cd134": "442d4c2e2a8a4025cedd3b7b0e9d469c08f33cee52560898ecace062e5d5093a",
+    "0x1006ce6f8": "a6cc0548fb361e058912ba99a5903c102050adac39a34bf5311a753f44346942",
+    "0x1006ce7fc": "d9f656ef3018583bb9babb816078a4329680b2d2ae52b349a2dc8f241811e37b",
+    "0x1006ce900": "01b1ce431d7c0167a098889fd8f2aadfaa4411083d5daa6e5606a076530f59f5",
+    "0x1006cea14": "8f95f34dc2057c64fa962cb39155e8e51447f7664fa881737f94f1c8c456050a",
+    "0x1006ceb18": "348f3735cb3cdadac79d8e27e68e9cf07c6c38f01fc60506612f74e8a257b5b6"
+  },
+  "sites": {
+    "0x1006b6b24": {
+      "control": "meter-combination",
+      "callback": "0x1006ca060",
+      "options": [
+        "Bar and Float",
+        "Bar only",
+        "Float only"
+      ]
+    },
+    "0x1006b6be4": {
+      "control": "meter-transparency",
+      "callback": "0x1006ca194",
+      "options": [
+        "0%",
+        "25%",
+        "50%"
+      ]
+    },
+    "0x1006b6c90": {
+      "control": "meter-show-scale",
+      "callback": "0x1006ca2c8",
+      "options": []
+    },
+    "0x1006b6dac": {
+      "control": "meter-scale",
+      "callback": "0x1006ca3ec",
+      "options": [
+        "AES/EBU",
+        "VU",
+        "Extended VU",
+        "BBC (IEC 2a)",
+        "EBU (IEC 2b)",
+        "DIN (IEC 1a)",
+        "NORDIC (IEC 1b)"
+      ]
+    },
+    "0x1006b6e7c": {
+      "control": "meter-bar-ballistics",
+      "callback": "0x1006ca500",
+      "options": [
+        "VU",
+        "IEC1",
+        "IEC2"
+      ]
+    },
+    "0x1006b6f34": {
+      "control": "meter-float-ballistics",
+      "callback": "0x1006ca614",
+      "options": [
+        "VU",
+        "IEC1",
+        "IEC2"
+      ]
+    },
+    "0x1006b7010": {
+      "control": "meter-reference-level",
+      "callback": "0x1006ca72c",
+      "options": [
+        "-20 dBFS",
+        "-18 dBFS",
+        "-15 dBFS"
+      ]
+    },
+    "0x1006b70c0": {
+      "control": "meter-yellow-start",
+      "callback": "0x1006ca884",
+      "options": []
+    },
+    "0x1006b7184": {
+      "control": "meter-green-start",
+      "callback": "0x1006caa60",
+      "options": []
+    },
+    "0x1006b84d4": {
+      "control": "background-colour",
+      "callback": "0x1006cc6c0",
+      "options": [
+        "Black",
+        "Blue",
+        "Green",
+        "Cyan",
+        "Red",
+        "Magenta",
+        "Yellow",
+        "White"
+      ]
+    },
+    "0x1006b858c": {
+      "control": "border-colour",
+      "callback": "0x1006cc7c4",
+      "options": [
+        "Black",
+        "Blue",
+        "Green",
+        "Cyan",
+        "Red",
+        "Magenta",
+        "Yellow",
+        "White"
+      ]
+    },
+    "0x1006b87d4": {
+      "control": "umd-foreground",
+      "callback": "0x1006cc8c8",
+      "options": [
+        "None",
+        "Black (Transparent 50%)",
+        "Blue (Transparent 50%)",
+        "Green (Transparent 50%)",
+        "Cyan (Transparent 50%)",
+        "Red (Transparent 50%)",
+        "Magenta (Transparent 50%)",
+        "Yellow (Transparent 50%)",
+        "White (Transparent 50%)",
+        "Black (Transparent 25%)",
+        "Blue (Transparent 25%)",
+        "Green (Transparent 25%)",
+        "Cyan (Transparent 25%)",
+        "Red (Transparent 25%)",
+        "Magenta (Transparent 25%)",
+        "Yellow (Transparent 25%)",
+        "White (Transparent 25%)",
+        "Black (Transparent 0%)",
+        "Blue (Transparent 0%)",
+        "Green (Transparent 0%)",
+        "Cyan (Transparent 0%)",
+        "Red (Transparent 0%)",
+        "Magenta (Transparent 0%)",
+        "Yellow (Transparent 0%)",
+        "White (Transparent 0%)"
+      ]
+    },
+    "0x1006b8930": {
+      "control": "umd-background",
+      "callback": "0x1006cc9fc",
+      "options": [
+        "None",
+        "Black (Transparent 50%)",
+        "Blue (Transparent 50%)",
+        "Green (Transparent 50%)",
+        "Cyan (Transparent 50%)",
+        "Red (Transparent 50%)",
+        "Magenta (Transparent 50%)",
+        "Yellow (Transparent 50%)",
+        "White (Transparent 50%)",
+        "Black (Transparent 25%)",
+        "Blue (Transparent 25%)",
+        "Green (Transparent 25%)",
+        "Cyan (Transparent 25%)",
+        "Red (Transparent 25%)",
+        "Magenta (Transparent 25%)",
+        "Yellow (Transparent 25%)",
+        "White (Transparent 25%)",
+        "Black (Transparent 0%)",
+        "Blue (Transparent 0%)",
+        "Green (Transparent 0%)",
+        "Cyan (Transparent 0%)",
+        "Red (Transparent 0%)",
+        "Magenta (Transparent 0%)",
+        "Yellow (Transparent 0%)",
+        "White (Transparent 0%)"
+      ]
+    },
+    "0x1006b8a8c": {
+      "control": "format-foreground",
+      "callback": "0x1006ccb30",
+      "options": [
+        "None",
+        "Black (Transparent 50%)",
+        "Blue (Transparent 50%)",
+        "Green (Transparent 50%)",
+        "Cyan (Transparent 50%)",
+        "Red (Transparent 50%)",
+        "Magenta (Transparent 50%)",
+        "Yellow (Transparent 50%)",
+        "White (Transparent 50%)",
+        "Black (Transparent 25%)",
+        "Blue (Transparent 25%)",
+        "Green (Transparent 25%)",
+        "Cyan (Transparent 25%)",
+        "Red (Transparent 25%)",
+        "Magenta (Transparent 25%)",
+        "Yellow (Transparent 25%)",
+        "White (Transparent 25%)",
+        "Black (Transparent 0%)",
+        "Blue (Transparent 0%)",
+        "Green (Transparent 0%)",
+        "Cyan (Transparent 0%)",
+        "Red (Transparent 0%)",
+        "Magenta (Transparent 0%)",
+        "Yellow (Transparent 0%)",
+        "White (Transparent 0%)"
+      ]
+    },
+    "0x1006b8be8": {
+      "control": "format-background",
+      "callback": "0x1006ccc64",
+      "options": [
+        "None",
+        "Black (Transparent 50%)",
+        "Blue (Transparent 50%)",
+        "Green (Transparent 50%)",
+        "Cyan (Transparent 50%)",
+        "Red (Transparent 50%)",
+        "Magenta (Transparent 50%)",
+        "Yellow (Transparent 50%)",
+        "White (Transparent 50%)",
+        "Black (Transparent 25%)",
+        "Blue (Transparent 25%)",
+        "Green (Transparent 25%)",
+        "Cyan (Transparent 25%)",
+        "Red (Transparent 25%)",
+        "Magenta (Transparent 25%)",
+        "Yellow (Transparent 25%)",
+        "White (Transparent 25%)",
+        "Black (Transparent 0%)",
+        "Blue (Transparent 0%)",
+        "Green (Transparent 0%)",
+        "Cyan (Transparent 0%)",
+        "Red (Transparent 0%)",
+        "Magenta (Transparent 0%)",
+        "Yellow (Transparent 0%)",
+        "White (Transparent 0%)"
+      ]
+    },
+    "0x1006b8d44": {
+      "control": "outside-safe-action-colour",
+      "callback": "0x1006ccd98",
+      "options": [
+        "None",
+        "Black (Transparent 50%)",
+        "Blue (Transparent 50%)",
+        "Green (Transparent 50%)",
+        "Cyan (Transparent 50%)",
+        "Red (Transparent 50%)",
+        "Magenta (Transparent 50%)",
+        "Yellow (Transparent 50%)",
+        "White (Transparent 50%)",
+        "Black (Transparent 25%)",
+        "Blue (Transparent 25%)",
+        "Green (Transparent 25%)",
+        "Cyan (Transparent 25%)",
+        "Red (Transparent 25%)",
+        "Magenta (Transparent 25%)",
+        "Yellow (Transparent 25%)",
+        "White (Transparent 25%)",
+        "Black (Transparent 0%)",
+        "Blue (Transparent 0%)",
+        "Green (Transparent 0%)",
+        "Cyan (Transparent 0%)",
+        "Red (Transparent 0%)",
+        "Magenta (Transparent 0%)",
+        "Yellow (Transparent 0%)",
+        "White (Transparent 0%)"
+      ]
+    },
+    "0x1006b8ea0": {
+      "control": "safe-action-colour",
+      "callback": "0x1006ccecc",
+      "options": [
+        "None",
+        "Black (Transparent 50%)",
+        "Blue (Transparent 50%)",
+        "Green (Transparent 50%)",
+        "Cyan (Transparent 50%)",
+        "Red (Transparent 50%)",
+        "Magenta (Transparent 50%)",
+        "Yellow (Transparent 50%)",
+        "White (Transparent 50%)",
+        "Black (Transparent 25%)",
+        "Blue (Transparent 25%)",
+        "Green (Transparent 25%)",
+        "Cyan (Transparent 25%)",
+        "Red (Transparent 25%)",
+        "Magenta (Transparent 25%)",
+        "Yellow (Transparent 25%)",
+        "White (Transparent 25%)",
+        "Black (Transparent 0%)",
+        "Blue (Transparent 0%)",
+        "Green (Transparent 0%)",
+        "Cyan (Transparent 0%)",
+        "Red (Transparent 0%)",
+        "Magenta (Transparent 0%)",
+        "Yellow (Transparent 0%)",
+        "White (Transparent 0%)"
+      ]
+    },
+    "0x1006b8ffc": {
+      "control": "safe-title-colour",
+      "callback": "0x1006cd000",
+      "options": [
+        "None",
+        "Black (Transparent 50%)",
+        "Blue (Transparent 50%)",
+        "Green (Transparent 50%)",
+        "Cyan (Transparent 50%)",
+        "Red (Transparent 50%)",
+        "Magenta (Transparent 50%)",
+        "Yellow (Transparent 50%)",
+        "White (Transparent 50%)",
+        "Black (Transparent 25%)",
+        "Blue (Transparent 25%)",
+        "Green (Transparent 25%)",
+        "Cyan (Transparent 25%)",
+        "Red (Transparent 25%)",
+        "Magenta (Transparent 25%)",
+        "Yellow (Transparent 25%)",
+        "White (Transparent 25%)",
+        "Black (Transparent 0%)",
+        "Blue (Transparent 0%)",
+        "Green (Transparent 0%)",
+        "Cyan (Transparent 0%)",
+        "Red (Transparent 0%)",
+        "Magenta (Transparent 0%)",
+        "Yellow (Transparent 0%)",
+        "White (Transparent 0%)"
+      ]
+    },
+    "0x1006b9158": {
+      "control": "centre-cross-colour",
+      "callback": "0x1006cd134",
+      "options": [
+        "None",
+        "Black (Transparent 50%)",
+        "Blue (Transparent 50%)",
+        "Green (Transparent 50%)",
+        "Cyan (Transparent 50%)",
+        "Red (Transparent 50%)",
+        "Magenta (Transparent 50%)",
+        "Yellow (Transparent 50%)",
+        "White (Transparent 50%)",
+        "Black (Transparent 25%)",
+        "Blue (Transparent 25%)",
+        "Green (Transparent 25%)",
+        "Cyan (Transparent 25%)",
+        "Red (Transparent 25%)",
+        "Magenta (Transparent 25%)",
+        "Yellow (Transparent 25%)",
+        "White (Transparent 25%)",
+        "Black (Transparent 0%)",
+        "Blue (Transparent 0%)",
+        "Green (Transparent 0%)",
+        "Cyan (Transparent 0%)",
+        "Red (Transparent 0%)",
+        "Magenta (Transparent 0%)",
+        "Yellow (Transparent 0%)",
+        "White (Transparent 0%)"
+      ]
+    },
+    "0x1006b9564": {
+      "control": "lcd-off-time",
+      "callback": "0x1006ce6f8",
+      "options": [
+        "5 seconds",
+        "15 seconds",
+        "30 seconds",
+        "1 minute",
+        "5 minutes",
+        "10 minutes",
+        "30 minutes",
+        "NEVER"
+      ]
+    },
+    "0x1006b961c": {
+      "control": "return-to-status-time",
+      "callback": "0x1006ce7fc",
+      "options": [
+        "5 seconds",
+        "15 seconds",
+        "30 seconds",
+        "1 minute",
+        "5 minutes",
+        "10 minutes",
+        "30 minutes",
+        "NEVER"
+      ]
+    },
+    "0x1006b96b0": {
+      "control": "auto-save",
+      "callback": "0x1006ce900",
+      "options": []
+    },
+    "0x1006b9778": {
+      "control": "demo-cycle-type",
+      "callback": "0x1006cea14",
+      "options": [
+        "None",
+        "Output Select",
+        "Multi-View Windows",
+        "Multi-View Layouts"
+      ]
+    },
+    "0x1006b9810": {
+      "control": "demo-cycle-time",
+      "callback": "0x1006ceb18",
+      "options": []
+    }
+  },
+  "gates": {
+    "meter": "Stock audio meter tab hidden when model flag 0x52 is clear; MPA and MPB excluded.",
+    "panel": "Setup panel controls hidden for MQC, OAA and OBA.",
+    "firmware": "Unverified; no firmware threshold established."
+  },
+  "semantics": [
+    "Colour callbacks write encoded full bytes; offline fixture preserves bits outside the field mask.",
+    "Demo type refresh masks three bits; callback writes a two-bit full byte. Baselines with bit 2 set are rejected.",
+    "Auto Save changes remain disabled because they affect persistence.",
+    "Meter threshold spin boxes encode half dB units."
+  ]
+}

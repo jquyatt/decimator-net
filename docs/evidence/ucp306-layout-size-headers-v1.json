@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "header": {
+    "label": "Size",
+    "literal": "0x100826120",
+    "constructor_call": "0x1006b4d1c",
+    "x": 146
+  },
+  "selectors": [
+    {
+      "section": "UMDs",
+      "field": "umd-size",
+      "site": "0x1006b4ef8",
+      "x_load": "0x1006b4ef0",
+      "stored_field": "window-24",
+      "handler": "0x1006c85e4",
+      "menu_trace": "ucp306-layout-selectors-unlabeled-v1.json",
+      "options": [
+        "8",
+        "16",
+        "32"
+      ]
+    },
+    {
+      "section": "Status",
+      "field": "status-size",
+      "site": "0x1006b51a0",
+      "x_load": "0x1006b5198",
+      "stored_field": "window-30",
+      "handler": "0x1006c85e4",
+      "menu_trace": "ucp306-layout-selectors-unlabeled-v1.json",
+      "options": [
+        "8",
+        "16",
+        "32"
+      ]
+    }
+  ],
+  "code_sha256": "f3987919f89a86bd1f71a2aa02a7e03b3da61c85e8cc7b19c5d8e27314fdd870",
+  "scope": "Size is the literal column heading. Section association follows native widget placement. Options are native labels. Physical units and behavior remain unverified."
+}

@@ -1,89 +1,87 @@
-<p align="center"><img src="src/decimator_net/static/squashed-spider.svg" width="240" alt="The decimator-net squashed spider mascot"></p>
+<p align="center"><img src="src/decimator_net/static/squashed-spider.svg" width="180" alt="decimator-net mascot"></p>
 
 # decimator-net
 
-**decimator-net is an unofficial web control panel for Decimator MD-HX V2 and
-MD-LX converters.** It connects to the converters over USB, shows their status
-in a browser, and lets you change supported settings. It is not made by or
-affiliated with Decimator Design.
+Control and monitor Decimator video converters from a browser or Bitfocus Companion, using a small local USB-to-HTTP gateway instead of carrying the official UCP application to every control station.
 
-## How it works
+**Unofficial project.** Not affiliated with Decimator Design or Bitfocus.
 
 ```text
-MD-HX / MD-LX ──USB──> decimator-net ──HTTP──> Web panel
-                                      └──────> Companion module
+Decimator device(s) ← USB → decimator-net ← HTTP → Browser / Companion
+                            one USB owner
 ```
 
-Run one decimator-net service on the computer connected to the converters.
-The service is the only part that talks to them over USB; the web panel and
-Companion module use its HTTP API.
+## Current hardware beta
 
-## Supported features
+| What works in b77 | What is still experimental |
+| --- | --- |
+| Existing MD-HX V2 and MD-LX web controls and documented legacy API | New-model live control writes are not enabled |
+| Discovery and candidate status reads on recognized, driver-mapped prefixes | Six catalog prefixes currently lack driver mappings; exact firmware and hardware behavior vary |
+| Model-specific offline browser and Companion controls using synthetic registers | A fixture round trip proves local decoding and restoration, not physical video output |
+| Local multiview layouts, converter preview geometry, and hardware-test report generation | Live layout-bank access, persistent settings, identity writes, firmware and factory reset are outside the beta workflow |
 
-- Show connected devices, input lock, and video formats.
-- Control mapped MD-HX V2 routing, scaler, aspect, test pattern, audio,
-  graticules, and text overlay settings.
-- Set the MD-LX output mode.
-- Save and apply JSON profiles for supported settings.
+The offline catalog covers **30 model prefixes**. See the [model support matrix](docs/model-support.md) for the distinction between a catalog entry, a driver mapping, an existing live endpoint, and recorded hardware evidence. Do not treat this as full UCP parity or an approved production build.
 
-Firmware updates and the MD-HX Load Defaults command are not supported. Some
-controls still need hardware validation. See [control coverage](docs/control-coverage.md)
-for the current list.
+The staged gateway is **0.2.0b77**; the matched Companion candidate is **0.2.0-beta.1**, with the b77 gateway report default. The gateway and Companion module are separate staged downloads; the canonical Companion repository is [companion-module-decimator-net](https://github.com/jquyatt/companion-module-decimator-net). A convenience ZIP bundles both for testers only. No public release has been made.
 
-## Run locally
+## Staged download artifacts
 
-On the computer connected to the converters, install Python 3.10 or later
-and the native FTDI library (on Raspberry Pi OS, install `libftdi1-2` and
-`python3-venv`). Close Decimator's USB Control Panel so the service can open
-the converters.
+| Artifact | Purpose |
+| --- | --- |
+| `decimator-net-0.2.0b77-gateway.zip` | Canonical standalone gateway. Use the web panel without installing Companion. |
+| `companion-decimator-net-0.2.0-beta.1.tgz` | Independent Companion module archive, versioned in the separate [module repository](https://github.com/jquyatt/companion-module-decimator-net). Requires a reachable gateway. |
+| `decimator-net-b77-companion-0.2.0-beta.1-testers.zip` | Optional convenience bundle containing the exact matched gateway and Companion module. |
 
-Extract the decimator-net release bundle and open a terminal in the directory
-containing `wheelhouse/`. The bundle includes the tested decimctl build.
+These are staged local filenames. The repository link identifies the canonical project; no public download link or release is claimed.
+
+## Try it without hardware
+
+Extract the standalone gateway ZIP (or the optional tester convenience ZIP). In Terminal, change to the extracted directory and run:
+
+```sh
+sh start-decimator-net
+```
+
+In an interactive terminal choose **1. Connect real devices (default)** or **2. Try demo mode (no USB)**. Enter chooses 1. For a hardware-free first look, choose 2. The launcher then verifies the bundle, creates a separate environment and starts the selected mode on loopback. Choose real devices only for authorized off-air equipment. `--demo` and `--live` skip the menu; without either flag a non-interactive launch fails clearly. Add `--check` for setup/loader preflight without starting a server or opening USB. Ctrl+C stops the launcher.
+
+For manual installation or development, install the matched gateway and dependency wheels in a separate Python environment, from the extracted wheelhouse's parent directory:
 
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install --no-index --find-links ./wheelhouse decimator-net==0.1.2
-decimator-web
+python -m pip install --no-index --find-links wheelhouse 'decimator-net==0.2.0b77'
+python -m pip check
 ```
 
-Open [the web panel](http://127.0.0.1:8765). A connected converter appears in
-the device selector with its serial number. If the list is empty, check its
-power and USB cable, close other USB control software, and refresh.
-
-To install from source, run the following in the decimator-net checkout with
-your virtual environment active:
+Create a harmless fabricated register fixture; no UCP capture or device is required:
 
 ```sh
-python -m pip install 'decimctl @ git+https://github.com/jquyatt/decimctl.git@a3a7949623af918f990a042514429d83ff7d4250' .
+python -c 'from pathlib import Path; p=Path("demo-MQD001.bin"); p.open("xb").write(b"GW" + bytes(510))'
+decimator-web --host 127.0.0.1 --port 18765 --image MQD001=demo-MQD001.bin
 ```
 
-## Connect Companion from another computer
+Open **http://127.0.0.1:18765**. The offline banner confirms that no USB device is opened. Change an enabled menu, read the resulting value and select its previous value to restore it. Disabled or unknown fields stay unavailable. Stop with Ctrl+C. The original fixture file is never modified.
 
-Keep the default loopback address when Companion runs on the service host.
-For remote access, use a private VPN address or a TLS proxy. Plain HTTP
-sends the passphrase without encryption.
+See [installation and troubleshooting](docs/beta-quickstart.md) for checksum verification, macOS/Linux USB dependencies, multiple fixture devices, layout examples, Companion setup and authorized live connection guidance. Python 3.10 or newer is required; native FTDI/USB libraries are needed for physical device access, not for the offline demo.
 
-For the installed Pi system service, follow the [Pi setup and restart steps](docs/pi-zero-design.md#start-the-service-at-boot).
-For a manually launched service, stop it with Ctrl-C and run the following
-from your activated virtual environment. Choose the host's private address
-and a network access passphrase when prompted.
+## Help validate the hardware beta
 
-```sh
-decimator-net-setup-access --env-file .venv/service.env
-decimator-web --env-file .venv/service.env
-```
+If you own one of the listed models, your hardware may help confirm a candidate mapping. Start with read-only discovery. Use the [safe hardware sweep](docs/ucp-hardware-sweep.md) and [reporting guide](docs/ucp-beta-feedback.md) on off-air equipment you have permission to test.
 
-Enter the same **Network access passphrase** in the remote web panel and
-Companion connection.
+Report the three-letter model prefix, hardware revision, firmware, wheel version/hash, baseline, requested value, independent result and exact restoration. Never share full serial numbers, passphrases, raw EEPROM or unredacted captures. Report limitations and failures as readily as successes.
 
-## Project documents
+## Documentation
 
-- [Control coverage and known gaps](docs/control-coverage.md)
-- [JSON profile format](docs/config-profile-format.md)
-- [Unofficial Companion module](https://github.com/jquyatt/companion-module-decimator-net)
+- [Install, demo, Companion, troubleshoot](docs/beta-quickstart.md)
+- [Model support matrix](docs/model-support.md)
+- [Release notes](docs/beta-release-notes.md)
+- [Static UCP evidence and remaining gaps](docs/ucp-parity.md)
+- [Legacy HX/LX controls and historical verification](docs/control-coverage.md)
+- [Hardware sweep and feedback](docs/ucp-hardware-sweep.md) · [JSON report guide](docs/ucp-beta-feedback.md)
+- [Development and upstream driver patch series](docs/development.md)
 
-## License
+Only one application may own a physical device's USB interface: close stock UCP, competing gateways and USB forwarding clients before connecting. The HTTP service defaults to loopback. For separately authorized remote operation, restrict it to a trusted private network or TLS; do not expose unencrypted HTTP to the public Internet.
 
-The decimator-net service code is licensed under [Apache License 2.0](LICENSE).
-Third-party software and manufacturer reference documents retain their own terms.
+## License and acknowledgments
+
+Apache-2.0. The separate Companion module uses MIT. Thanks to Quentin Smith and the [decimctl contributors](https://github.com/quentinmit/decimctl). Official UCP applications and vendor installers are not distributed here; obtain them independently from Decimator Design.

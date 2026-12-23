@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "decimctl_source_sha256": "2d7e7164f98f0283847b7db8bd86ff7545c9bd1c7bb4baad8f1a06c50af72f15",
+  "decimctl_source": "decimctl/__init__.py",
+  "eeprom_snapshot_bytes": 128,
+  "name_offset": 92,
+  "name_length": 16,
+  "decoding": "NUL-terminated bytes, ASCII display with replacement for non-ASCII",
+  "ucp_runtime_record_offset": 30,
+  "ucp_regions": {
+    "refresh": {
+      "address": "0x1006d9024",
+      "length": 44,
+      "sha256": "d6e48ca5c0c93df18c301273ca7ed82b041d246c3fd79f0617925980d56280ba"
+    },
+    "commit": {
+      "address": "0x1006e0cec",
+      "length": 24,
+      "sha256": "6be1a40825d05d1186783f25c79c3fd87639108e9531747ad4a3b1f7dd0ef4b8"
+    },
+    "writer": {
+      "address": "0x10068e3b8",
+      "length": 132,
+      "sha256": "039025f0f41d9860c8e8c1cf1b67f8a7cec58087722714348fddbc5fd6cca855"
+    }
+  },
+  "scope": "decimctl reads EEPROM separately. UCP refreshes and commits a runtime record; the wire mapping and persistence are unverified. Read-only fixture feedback."
+}

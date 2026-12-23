@@ -1,5 +1,7 @@
 # Observed configuration profiles
 
+> Historical bench device IDs are anonymized aliases. Private network addresses, where shown, are TEST-NET documentation examples. Original records remain private.
+
 `md-hx-post-load-defaults-2026-11-14.json` records the mapped MD-HX settings
 read after the visible **Load Defaults** operation in UCP 3.0.6 ARM. It was
 generated from the `post_reset` snapshot in
@@ -41,7 +43,7 @@ The baseline predates the deliberate audio meter and UMD changes in the
 reset experiment, so this comparison cannot show which of those settings
 the reset restored.
 
-A live replay on HX `CLD07151` verified all 77 steps against a fresh export,
+A live replay on HX `CLD001` verified all 77 steps against a fresh export,
 including the four routing values above. The original configuration was then
 reapplied and verified against its own 77-step backup.
 

@@ -1,0 +1,1783 @@
+{
+  "schema_version": 3,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "constructor_sha256": "90e3d895e4c5f6bfb9a5b1bcb27af733b8ae7098493bb379520e79226b8854d3",
+  "geometry_helper": "0x1006e272c",
+  "controls": {
+    "output-mode-preview-input": {
+      "label": "Output Mode / Input",
+      "site": "0x1006d158c",
+      "callback": "0x1006e4ae8",
+      "callback_sha256": "9a6bb6881c7329a420febed707417ba6c3e1518f6d5d7081031004b14ab09da6",
+      "items": [
+        {
+          "value": "0",
+          "label": "SD/ED 720x480 (4:3)",
+          "literal": "0x10082d7ec"
+        },
+        {
+          "value": "1",
+          "label": "SD/ED 720x480 (14:9)",
+          "literal": "0x10082d82c"
+        },
+        {
+          "value": "2",
+          "label": "SD/ED 720x480 (16:9)",
+          "literal": "0x10082d86c"
+        },
+        {
+          "value": "3",
+          "label": "SD/ED 720x576 (4:3)",
+          "literal": "0x10082d8ac"
+        },
+        {
+          "value": "4",
+          "label": "SD/ED 720x576 (14:9)",
+          "literal": "0x10082d8ec"
+        },
+        {
+          "value": "5",
+          "label": "SD/ED 720x576 (16:9)",
+          "literal": "0x10082d92c"
+        },
+        {
+          "value": "6",
+          "label": "HD 1280x720 (16:9)",
+          "literal": "0x10082d96c"
+        },
+        {
+          "value": "7",
+          "label": "HD/3G 1920x1080 (16:9)",
+          "literal": "0x10082d9ac"
+        },
+        {
+          "value": "8",
+          "label": "HD/3G 2048x1080 (256:135)",
+          "literal": "0x10082d9ec"
+        },
+        {
+          "value": "9",
+          "label": "6G/12G 3840x2160 (16:9)",
+          "literal": "0x10082da2c"
+        },
+        {
+          "value": "10",
+          "label": "6G/12G 4096x2160 (256:135)",
+          "literal": "0x10082da6c"
+        },
+        {
+          "value": "11",
+          "label": "VESA 640x350 (64:35)",
+          "literal": "0x10082dabc"
+        },
+        {
+          "value": "12",
+          "label": "VESA 640x360 (16:9)",
+          "literal": "0x10082dafc"
+        },
+        {
+          "value": "13",
+          "label": "VESA 640x400 (8:5)",
+          "literal": "0x10082db3c"
+        },
+        {
+          "value": "14",
+          "label": "VESA 640x480 (4:3)",
+          "literal": "0x10082db7c"
+        },
+        {
+          "value": "15",
+          "label": "VESA 640x870 (64:87)",
+          "literal": "0x10082dbbc"
+        },
+        {
+          "value": "16",
+          "label": "VESA 720x350 (72:35)",
+          "literal": "0x10082dbfc"
+        },
+        {
+          "value": "17",
+          "label": "VESA 720x400 (9:5)",
+          "literal": "0x10082dc3c"
+        },
+        {
+          "value": "18",
+          "label": "VESA 768x480 (8:5)",
+          "literal": "0x10082dc7c"
+        },
+        {
+          "value": "19",
+          "label": "VESA 800x600 (4:3)",
+          "literal": "0x10082dcbc"
+        },
+        {
+          "value": "20",
+          "label": "VESA 832x624 (4:3)",
+          "literal": "0x10082dcfc"
+        },
+        {
+          "value": "21",
+          "label": "VESA 848x480 (53:30)",
+          "literal": "0x10082dd3c"
+        },
+        {
+          "value": "22",
+          "label": "VESA 960x600 (8:5)",
+          "literal": "0x10082dd7c"
+        },
+        {
+          "value": "23",
+          "label": "VESA 1024x576 (16:9)",
+          "literal": "0x10082ddbc"
+        },
+        {
+          "value": "24",
+          "label": "VESA 1024x640 (8:5)",
+          "literal": "0x10082ddfc"
+        },
+        {
+          "value": "25",
+          "label": "VESA 1024x768 (4:3)",
+          "literal": "0x10082de3c"
+        },
+        {
+          "value": "26",
+          "label": "VESA 1024x1024 (1:1)",
+          "literal": "0x10082de7c"
+        },
+        {
+          "value": "27",
+          "label": "VESA 1064x600 (133:75)",
+          "literal": "0x10082debc"
+        },
+        {
+          "value": "28",
+          "label": "VESA 1152x720 (8:5)",
+          "literal": "0x10082defc"
+        },
+        {
+          "value": "29",
+          "label": "VESA 1152x864 (4:3)",
+          "literal": "0x10082df3c"
+        },
+        {
+          "value": "30",
+          "label": "VESA 1152x870 (192:145)",
+          "literal": "0x10082df7c"
+        },
+        {
+          "value": "31",
+          "label": "VESA 1152x900 (32:25)",
+          "literal": "0x10082dfbc"
+        },
+        {
+          "value": "32",
+          "label": "VESA 1184x884 (296:221)",
+          "literal": "0x10082dffc"
+        },
+        {
+          "value": "33",
+          "label": "VESA 1200x1600 (3:4)",
+          "literal": "0x10082e03c"
+        },
+        {
+          "value": "34",
+          "label": "VESA 1224x768 (51:32)",
+          "literal": "0x10082e07c"
+        },
+        {
+          "value": "35",
+          "label": "VESA 1280x768 (1280:768)",
+          "literal": "0x10082e0bc"
+        },
+        {
+          "value": "36",
+          "label": "VESA 1280x800 (8:5)",
+          "literal": "0x10082e0fc"
+        },
+        {
+          "value": "37",
+          "label": "VESA 1280x960 (4:3)",
+          "literal": "0x10082e13c"
+        },
+        {
+          "value": "38",
+          "label": "VESA 1280x1024 (5:4)",
+          "literal": "0x10082e17c"
+        },
+        {
+          "value": "39",
+          "label": "VESA 1360x768 (85:48)",
+          "literal": "0x10082e1bc"
+        },
+        {
+          "value": "40",
+          "label": "VESA 1366x768 (683:384)",
+          "literal": "0x10082e1fc"
+        },
+        {
+          "value": "41",
+          "label": "VESA 1400x1050 (4:3)",
+          "literal": "0x10082e23c"
+        },
+        {
+          "value": "42",
+          "label": "VESA 1440x900 (8:5)",
+          "literal": "0x10082e27c"
+        },
+        {
+          "value": "43",
+          "label": "VESA 1440x1080 (4:3)",
+          "literal": "0x10082e2bc"
+        },
+        {
+          "value": "44",
+          "label": "VESA 1536x960 (8:5)",
+          "literal": "0x10082e2fc"
+        },
+        {
+          "value": "45",
+          "label": "VESA 1600x900 (16:9)",
+          "literal": "0x10082e33c"
+        },
+        {
+          "value": "46",
+          "label": "VESA 1600x1000 (8:5)",
+          "literal": "0x10082e37c"
+        },
+        {
+          "value": "47",
+          "label": "VESA 1600x1200 (4:3)",
+          "literal": "0x10082e3bc"
+        },
+        {
+          "value": "48",
+          "label": "VESA 1600x1280 (5:4)",
+          "literal": "0x10082e3fc"
+        },
+        {
+          "value": "49",
+          "label": "VESA 1664x1248 (4:3)",
+          "literal": "0x10082e43c"
+        },
+        {
+          "value": "50",
+          "label": "VESA 1680x1050 (8:5)",
+          "literal": "0x10082e47c"
+        },
+        {
+          "value": "51",
+          "label": "VESA 1680x1080 (14:9)",
+          "literal": "0x10082e4bc"
+        },
+        {
+          "value": "52",
+          "label": "VESA 1704x960 (71:40)",
+          "literal": "0x10082e4fc"
+        },
+        {
+          "value": "53",
+          "label": "VESA 1728x1080 (8:5)",
+          "literal": "0x10082e53c"
+        },
+        {
+          "value": "54",
+          "label": "VESA 1792x1344 (4:3)",
+          "literal": "0x10082e57c"
+        },
+        {
+          "value": "55",
+          "label": "VESA 1800x1350 (4:3)",
+          "literal": "0x10082e5bc"
+        },
+        {
+          "value": "56",
+          "label": "VESA 1856x1392 (4:3)",
+          "literal": "0x10082e5fc"
+        },
+        {
+          "value": "57",
+          "label": "VESA 1864x1050 (932:525)",
+          "literal": "0x10082e63c"
+        },
+        {
+          "value": "58",
+          "label": "VESA 1868x1200 (467:300)",
+          "literal": "0x10082e67c"
+        },
+        {
+          "value": "59",
+          "label": "VESA 1920x1200 (8:5)",
+          "literal": "0x10082e6bc"
+        },
+        {
+          "value": "60",
+          "label": "VESA 1920x1234 (960:617)",
+          "literal": "0x10082e6fc"
+        },
+        {
+          "value": "61",
+          "label": "VESA 1920x1440 (4:3)",
+          "literal": "0x10082e73c"
+        },
+        {
+          "value": "62",
+          "label": "VESA 2048x1152 (16:9)",
+          "literal": "0x10082e77c"
+        },
+        {
+          "value": "63",
+          "label": "VESA 2048x1280 (8:5)",
+          "literal": "0x10082e7bc"
+        },
+        {
+          "value": "64",
+          "label": "VESA 2048x1536 (4:3)",
+          "literal": "0x10082e7fc"
+        },
+        {
+          "value": "65",
+          "label": "VESA 2128x1200 (133:75)",
+          "literal": "0x10082e83c"
+        },
+        {
+          "value": "66",
+          "label": "VESA 2304x1440 (8:5)",
+          "literal": "0x10082e87c"
+        },
+        {
+          "value": "67",
+          "label": "VESA 2456x1536 (307:192)",
+          "literal": "0x10082e8bc"
+        },
+        {
+          "value": "68",
+          "label": "VESA 2560x1440 (16:9)",
+          "literal": "0x10082e8fc"
+        },
+        {
+          "value": "69",
+          "label": "VESA 2560x1536 (5:3)",
+          "literal": "0x10082e93c"
+        },
+        {
+          "value": "70",
+          "label": "VESA 2560x1600 (8:5)",
+          "literal": "0x10082e97c"
+        },
+        {
+          "value": "71",
+          "label": "VESA 2728x1536 (341:192)",
+          "literal": "0x10082e9bc"
+        }
+      ]
+    },
+    "output-mode-preview-output": {
+      "label": "Output Mode / Output",
+      "site": "0x1006d1670",
+      "callback": "0x1006e4b08",
+      "callback_sha256": "8e762a9c287574c1b5829efaca71acbbe0b0bd54f35bf7d055dfd99b226ed55b",
+      "items": [
+        {
+          "value": "0",
+          "label": "SD 720x480 (4:3)",
+          "literal": "0x10082e9fc"
+        },
+        {
+          "value": "1",
+          "label": "SD 720x480 (14:9)",
+          "literal": "0x10082ea2c"
+        },
+        {
+          "value": "2",
+          "label": "SD 720x480 (16:9)",
+          "literal": "0x10082ea5c"
+        },
+        {
+          "value": "3",
+          "label": "SD 720x576 (4:3)",
+          "literal": "0x10082ea8c"
+        },
+        {
+          "value": "4",
+          "label": "SD 720x576 (14:9)",
+          "literal": "0x10082eabc"
+        },
+        {
+          "value": "5",
+          "label": "SD 720x576 (16:9)",
+          "literal": "0x10082eaec"
+        },
+        {
+          "value": "6",
+          "label": "HD 1280x720 (16:9)",
+          "literal": "0x10082d96c"
+        },
+        {
+          "value": "7",
+          "label": "HD/3G 1920x1080 (16:9)",
+          "literal": "0x10082d9ac"
+        },
+        {
+          "value": "8",
+          "label": "HD/3G 2048x1080 (256:135)",
+          "literal": "0x10082d9ec"
+        },
+        {
+          "value": "9",
+          "label": "6G/12G 3840x2160 (16:9)",
+          "literal": "0x10082da2c"
+        },
+        {
+          "value": "10",
+          "label": "6G/12G 4096x2160 (256:135)",
+          "literal": "0x10082da6c"
+        }
+      ]
+    }
+  },
+  "refresh": {
+    "entry": "0x1006d6738",
+    "variant_dispatch": "0x1006d8ee8",
+    "compact_variants": [
+      5,
+      6,
+      7
+    ],
+    "compact_prefixes": [
+      "CLD",
+      "CLE",
+      "CLF"
+    ],
+    "full_variants": [
+      0,
+      1
+    ],
+    "compact_input_labels": [
+      "SD/ED 720x480 (4:3)",
+      "SD/ED 720x480 (14:9)",
+      "SD/ED 720x480 (16:9)",
+      "SD/ED 720x576 (4:3)",
+      "SD/ED 720x576 (14:9)",
+      "SD/ED 720x576 (16:9)",
+      "HD 1280x720 (16:9)",
+      "HD/3G 1920x1080 (16:9)",
+      "HD/3G 2048x1080 (256:135)",
+      "VESA 640x350 (64:35)",
+      "VESA 640x360 (16:9)",
+      "VESA 640x400 (8:5)",
+      "VESA 640x480 (4:3)",
+      "VESA 640x870 (64:87)",
+      "VESA 720x350 (72:35)",
+      "VESA 720x400 (9:5)",
+      "VESA 768x480 (8:5)",
+      "VESA 800x600 (4:3)",
+      "VESA 832x624 (4:3)",
+      "VESA 848x480 (53:30)",
+      "VESA 960x600 (8:5)",
+      "VESA 1024x576 (16:9)",
+      "VESA 1024x640 (8:5)",
+      "VESA 1024x768 (4:3)",
+      "VESA 1024x1024 (1:1)",
+      "VESA 1064x600 (133:75)",
+      "VESA 1152x720 (8:5)",
+      "VESA 1152x864 (4:3)",
+      "VESA 1152x870 (192:145)",
+      "VESA 1152x900 (32:25)",
+      "VESA 1184x884 (296:221)",
+      "VESA 1224x768 (51:32)",
+      "VESA 1280x768 (5:3)",
+      "VESA 1280x800 (8:5)",
+      "VESA 1280x960 (4:3)",
+      "VESA 1280x1024 (5:4)",
+      "VESA 1360x768 (85:48)",
+      "VESA 1366x768 (683:384)",
+      "VESA 1400x1050 (4:3)",
+      "VESA 1440x900 (8:5)",
+      "VESA 1440x1080 (4:3)",
+      "VESA 1536x960 (8:5)",
+      "VESA 1600x900 (16:9)",
+      "VESA 1600x1000 (8:5)",
+      "VESA 1600x1200 (4:3)",
+      "VESA 1664x1248 (4:3)",
+      "VESA 1680x1050 (8:5)",
+      "VESA 1680x1080 (14:9)",
+      "VESA 1704x960 (71:40)",
+      "VESA 1728x1080 (8:5)",
+      "VESA 1800x1350 (4:3)",
+      "VESA 1864x1050 (932:525)",
+      "VESA 1920x1200 (8:5)",
+      "VESA 2728x1536 (341:192)"
+    ],
+    "compact_output_labels": [
+      "SD 720x480 (4:3)",
+      "SD 720x480 (14:9)",
+      "SD 720x480 (16:9)",
+      "SD 720x576 (4:3)",
+      "SD 720x576 (14:9)",
+      "SD 720x576 (16:9)",
+      "HD 1280x720 (16:9)",
+      "HD/3G 1920x1080 (16:9)",
+      "HD/3G 2048x1080 (256:135)"
+    ],
+    "geometry_tables": {
+      "full": [
+        {
+          "width": 720,
+          "height": 480,
+          "aspect": [
+            4,
+            3
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 720,
+          "height": 480,
+          "aspect": [
+            14,
+            9
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 720,
+          "height": 480,
+          "aspect": [
+            16,
+            9
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "aspect": [
+            4,
+            3
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "aspect": [
+            14,
+            9
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "aspect": [
+            16,
+            9
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "aspect": [
+            16,
+            9
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "aspect": [
+            16,
+            9
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 2048,
+          "height": 1080,
+          "aspect": [
+            256,
+            135
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 3840,
+          "height": 2160,
+          "aspect": [
+            16,
+            9
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 4096,
+          "height": 2160,
+          "aspect": [
+            256,
+            135
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 640,
+          "height": 350,
+          "aspect": [
+            64,
+            35
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 640,
+          "height": 360,
+          "aspect": [
+            16,
+            9
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 640,
+          "height": 400,
+          "aspect": [
+            8,
+            5
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 640,
+          "height": 480,
+          "aspect": [
+            4,
+            3
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 640,
+          "height": 870,
+          "aspect": [
+            64,
+            87
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 720,
+          "height": 350,
+          "aspect": [
+            72,
+            35
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 720,
+          "height": 400,
+          "aspect": [
+            9,
+            5
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 768,
+          "height": 480,
+          "aspect": [
+            8,
+            5
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 800,
+          "height": 600,
+          "aspect": [
+            4,
+            3
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 832,
+          "height": 624,
+          "aspect": [
+            4,
+            3
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 848,
+          "height": 480,
+          "aspect": [
+            53,
+            30
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 960,
+          "height": 600,
+          "aspect": [
+            8,
+            5
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1024,
+          "height": 576,
+          "aspect": [
+            16,
+            9
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1024,
+          "height": 640,
+          "aspect": [
+            8,
+            5
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "aspect": [
+            4,
+            3
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1024,
+          "height": 1024,
+          "aspect": [
+            1,
+            1
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1064,
+          "height": 600,
+          "aspect": [
+            133,
+            75
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1152,
+          "height": 720,
+          "aspect": [
+            8,
+            5
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1152,
+          "height": 864,
+          "aspect": [
+            4,
+            3
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1152,
+          "height": 870,
+          "aspect": [
+            192,
+            145
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1152,
+          "height": 900,
+          "aspect": [
+            32,
+            25
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1184,
+          "height": 884,
+          "aspect": [
+            296,
+            221
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1200,
+          "height": 1600,
+          "aspect": [
+            3,
+            4
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1224,
+          "height": 768,
+          "aspect": [
+            51,
+            32
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1280,
+          "height": 768,
+          "aspect": [
+            5,
+            3
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1280,
+          "height": 800,
+          "aspect": [
+            8,
+            5
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1280,
+          "height": 960,
+          "aspect": [
+            4,
+            3
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1280,
+          "height": 1024,
+          "aspect": [
+            5,
+            4
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1360,
+          "height": 768,
+          "aspect": [
+            85,
+            48
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1366,
+          "height": 768,
+          "aspect": [
+            683,
+            384
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1400,
+          "height": 1050,
+          "aspect": [
+            4,
+            3
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "aspect": [
+            8,
+            5
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1440,
+          "height": 1080,
+          "aspect": [
+            4,
+            3
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1536,
+          "height": 960,
+          "aspect": [
+            8,
+            5
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1600,
+          "height": 900,
+          "aspect": [
+            16,
+            9
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1600,
+          "height": 1000,
+          "aspect": [
+            8,
+            5
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1600,
+          "height": 1200,
+          "aspect": [
+            4,
+            3
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1600,
+          "height": 1280,
+          "aspect": [
+            5,
+            4
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1664,
+          "height": 1248,
+          "aspect": [
+            4,
+            3
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1680,
+          "height": 1050,
+          "aspect": [
+            8,
+            5
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1680,
+          "height": 1080,
+          "aspect": [
+            14,
+            9
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1704,
+          "height": 960,
+          "aspect": [
+            71,
+            40
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1728,
+          "height": 1080,
+          "aspect": [
+            8,
+            5
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1792,
+          "height": 1344,
+          "aspect": [
+            4,
+            3
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1800,
+          "height": 1350,
+          "aspect": [
+            4,
+            3
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1856,
+          "height": 1392,
+          "aspect": [
+            4,
+            3
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1864,
+          "height": 1050,
+          "aspect": [
+            932,
+            525
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1868,
+          "height": 1200,
+          "aspect": [
+            467,
+            300
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1920,
+          "height": 1200,
+          "aspect": [
+            8,
+            5
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1920,
+          "height": 1234,
+          "aspect": [
+            960,
+            617
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1920,
+          "height": 1440,
+          "aspect": [
+            4,
+            3
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 2048,
+          "height": 1152,
+          "aspect": [
+            16,
+            9
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 2048,
+          "height": 1280,
+          "aspect": [
+            8,
+            5
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 2048,
+          "height": 1536,
+          "aspect": [
+            4,
+            3
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 2128,
+          "height": 1200,
+          "aspect": [
+            133,
+            75
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 2304,
+          "height": 1440,
+          "aspect": [
+            8,
+            5
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 2456,
+          "height": 1536,
+          "aspect": [
+            307,
+            192
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 2560,
+          "height": 1440,
+          "aspect": [
+            16,
+            9
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 2560,
+          "height": 1536,
+          "aspect": [
+            5,
+            3
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 2560,
+          "height": 1600,
+          "aspect": [
+            8,
+            5
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 2728,
+          "height": 1536,
+          "aspect": [
+            341,
+            192
+          ],
+          "label_matches": true
+        }
+      ],
+      "compact": [
+        {
+          "width": 720,
+          "height": 480,
+          "aspect": [
+            4,
+            3
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 720,
+          "height": 480,
+          "aspect": [
+            14,
+            9
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 720,
+          "height": 480,
+          "aspect": [
+            16,
+            9
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "aspect": [
+            4,
+            3
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "aspect": [
+            14,
+            9
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "aspect": [
+            16,
+            9
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "aspect": [
+            16,
+            9
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "aspect": [
+            16,
+            9
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 2048,
+          "height": 1080,
+          "aspect": [
+            256,
+            135
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 640,
+          "height": 350,
+          "aspect": [
+            64,
+            35
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 640,
+          "height": 360,
+          "aspect": [
+            16,
+            9
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 640,
+          "height": 400,
+          "aspect": [
+            8,
+            5
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 640,
+          "height": 480,
+          "aspect": [
+            4,
+            3
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 640,
+          "height": 870,
+          "aspect": [
+            64,
+            87
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 720,
+          "height": 350,
+          "aspect": [
+            72,
+            35
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 720,
+          "height": 400,
+          "aspect": [
+            9,
+            5
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 768,
+          "height": 480,
+          "aspect": [
+            8,
+            5
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 800,
+          "height": 600,
+          "aspect": [
+            4,
+            3
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 832,
+          "height": 624,
+          "aspect": [
+            4,
+            3
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 848,
+          "height": 480,
+          "aspect": [
+            53,
+            30
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 960,
+          "height": 600,
+          "aspect": [
+            8,
+            5
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1024,
+          "height": 576,
+          "aspect": [
+            16,
+            9
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1024,
+          "height": 640,
+          "aspect": [
+            8,
+            5
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "aspect": [
+            4,
+            3
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1024,
+          "height": 1024,
+          "aspect": [
+            1,
+            1
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1064,
+          "height": 600,
+          "aspect": [
+            133,
+            75
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1152,
+          "height": 720,
+          "aspect": [
+            8,
+            5
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1152,
+          "height": 864,
+          "aspect": [
+            4,
+            3
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1152,
+          "height": 870,
+          "aspect": [
+            192,
+            145
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1152,
+          "height": 900,
+          "aspect": [
+            32,
+            25
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1184,
+          "height": 884,
+          "aspect": [
+            296,
+            221
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1224,
+          "height": 768,
+          "aspect": [
+            51,
+            32
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1280,
+          "height": 768,
+          "aspect": [
+            5,
+            3
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1280,
+          "height": 800,
+          "aspect": [
+            8,
+            5
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1280,
+          "height": 960,
+          "aspect": [
+            4,
+            3
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1280,
+          "height": 1024,
+          "aspect": [
+            5,
+            4
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1360,
+          "height": 768,
+          "aspect": [
+            85,
+            48
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1366,
+          "height": 768,
+          "aspect": [
+            683,
+            384
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1400,
+          "height": 1050,
+          "aspect": [
+            4,
+            3
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "aspect": [
+            8,
+            5
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1440,
+          "height": 1080,
+          "aspect": [
+            4,
+            3
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1536,
+          "height": 960,
+          "aspect": [
+            8,
+            5
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1600,
+          "height": 900,
+          "aspect": [
+            16,
+            9
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1600,
+          "height": 1000,
+          "aspect": [
+            8,
+            5
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1600,
+          "height": 1200,
+          "aspect": [
+            4,
+            3
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1664,
+          "height": 1248,
+          "aspect": [
+            4,
+            3
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1680,
+          "height": 1050,
+          "aspect": [
+            8,
+            5
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1680,
+          "height": 1080,
+          "aspect": [
+            14,
+            9
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1704,
+          "height": 960,
+          "aspect": [
+            71,
+            40
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1728,
+          "height": 1080,
+          "aspect": [
+            8,
+            5
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1800,
+          "height": 1350,
+          "aspect": [
+            4,
+            3
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1864,
+          "height": 1050,
+          "aspect": [
+            932,
+            525
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 1920,
+          "height": 1200,
+          "aspect": [
+            8,
+            5
+          ],
+          "label_matches": true
+        },
+        {
+          "width": 2048,
+          "height": 1152,
+          "aspect": [
+            16,
+            9
+          ],
+          "label_matches": false
+        }
+      ]
+    },
+    "input_aspect_ratios": [
+      [
+        1,
+        1
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        14,
+        9
+      ],
+      [
+        16,
+        9
+      ],
+      [
+        256,
+        135
+      ],
+      [
+        64,
+        87
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        32,
+        25
+      ],
+      [
+        192,
+        145
+      ],
+      [
+        296,
+        221
+      ],
+      [
+        960,
+        617
+      ],
+      [
+        467,
+        300
+      ],
+      [
+        51,
+        32
+      ],
+      [
+        307,
+        192
+      ],
+      [
+        8,
+        5
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        53,
+        30
+      ],
+      [
+        85,
+        48
+      ],
+      [
+        133,
+        75
+      ],
+      [
+        71,
+        40
+      ],
+      [
+        932,
+        525
+      ],
+      [
+        341,
+        192
+      ],
+      [
+        683,
+        384
+      ],
+      [
+        9,
+        5
+      ],
+      [
+        64,
+        35
+      ],
+      [
+        72,
+        35
+      ]
+    ],
+    "aspect_table_address": "0x10082a9b0",
+    "geometry_helper_sha256": "22707d6f9d13ed4a63644ed20b62fa95a5e3b00107e8cb7b715f840c80561d3e",
+    "rounding": "0x10004acdc calls _llrint; default rounding is nearest, ties to even",
+    "refresh_sha256": "c695f5218e4cbdbccd9d8ae3f9ade14ef7f0130a74b06ba2c7dcaab3109e8255"
+  },
+  "scope": "Local preview selectors. Initial stock selection and physical rendering are unknown."
+}

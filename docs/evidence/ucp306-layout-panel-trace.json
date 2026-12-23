@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "decompiled_sha256": {
+    "1006b1e24": "9a9fdd1b3b7b7f1ae46d11e0e814a704f61bd76f31d06ca96dc907e44eeaf2a0",
+    "1006b9dc0": "0f6dff923bd00c3256f621a6650ec845204eb3cd163a86ea1e5e5c19abb3ac6d",
+    "1006c80a8": "fd171e8ad4b31708fc31f8e80e81401a26a8f9bd96fe4417043ea7f9764d9088",
+    "1006c80e8": "97cdb5a914f99fd191ff250aae651e3a86f98f2fa0fd0d228f0bb429a0e667ac",
+    "1006c80c8": "cfeb7c0c87ad32bd3dfdb10c2af8fbb914aa2f6cac1b49dc52ac2ea29796041e",
+    "1006c8108": "e2f6098cc46647e50d17e846e360d75f48cdb511efaccc4cbb66d0ebee3493d3",
+    "1006c8128": "332577d8cdca018cd4fa151739050e25cdedc8b2398b5dc3efaf078b842442a6",
+    "1006c8148": "3209a0a5df36ba819107e22c3bcb7e14d034592a7f338fbcebe4afbd550149cb",
+    "1006c1350": "aad9430b09a2a6e25ebcaeb507e929b461908c4c83337a65e245e7709d5d5eb8",
+    "1006c12a4": "ce29032017c1abe4e3f8236a36982dc11fb373a0b0dde3892e3e41329e24308d",
+    "1006c5968": "639d69042c0cc724f25a088b2d715239da8b1fd03742cdc7e862d7bb35033507",
+    "1006c5884": "6655c88a53522db721a699d5638ccf4e26c0f4141f891e31ee99e2e3e1f219b6",
+    "1006a951c": "5e8089c8aa32809117bccb170ae633990142a8addf43f387e28eb76171de7c9a",
+    "1006b1488": "fc85e6133f3ea61615e21f83ad6bd879bb9a67142fb79754f9a083414e1e2145",
+    "1006b1844": "c6cc7f0e872d7930a756ee997aa5e43bdfe79f90bb93b3e712214466f0b65816"
+  },
+  "scope": "VFA Layouts panel static trace. No hardware writes enabled.",
+  "overlap": {
+    "routine": "0x1006b1488",
+    "caller": "0x1006c1350",
+    "scope": "Window rectangle intersection with inclusive end coordinates. Adjacent rectangles do not intersect. Overlay collisions use a separate routine 0x1006b1844 and remain unimplemented."
+  },
+  "controls": [
+    {
+      "label": "Show Border",
+      "site": "0x1006b5a88",
+      "callback": "0x1006c80a8",
+      "scope": "preview"
+    },
+    {
+      "label": "Show Aspect",
+      "site": "0x1006b5ae4",
+      "callback": "0x1006c80e8",
+      "scope": "preview"
+    },
+    {
+      "label": "Show Input Aspect",
+      "site": "0x1006b5bbc",
+      "callback": "0x1006c80c8",
+      "scope": "preview"
+    },
+    {
+      "label": "Default SD Output Aspect",
+      "site": "0x1006b5c9c",
+      "callback": "0x1006c8108",
+      "scope": "preset parameter"
+    },
+    {
+      "label": "Default Gap Size",
+      "site": "0x1006b5d58",
+      "callback": "0x1006c8128",
+      "scope": "preset parameter"
+    },
+    {
+      "label": "Reset All",
+      "site": "0x1006b5db4",
+      "callback": "0x1006c8148",
+      "scope": "destructive command"
+    }
+  ],
+  "notes": "Preview toggles redraw local geometry. Default parameters feed layout generation. Reset All confirms and invokes layout-bank writes; it remains disabled."
+}

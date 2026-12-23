@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "ranges": {
+    "constructor": {
+      "start": "0x1006b26b0",
+      "end_exclusive": "0x1006b2874",
+      "sha256": "1b88353136d3786cc216ddb48808cb233be6e8e2842530137bc3e68803eb6ce0"
+    },
+    "refresh": {
+      "start": "0x1006bc52c",
+      "end_exclusive": "0x1006bc5cc",
+      "sha256": "031c2baa1e5092beabfb14da3b4cb49605d7b57001ebbcbbe2540f63a953533f"
+    },
+    "formatter": {
+      "start": "0x1006bf2e4",
+      "end_exclusive": "0x1006bf75c",
+      "sha256": "185cf820f13093b34c24c664d9d9bac1cabfae675dd0fe14ce10de98bc1c7f44"
+    }
+  },
+  "site": "0x1006b27ec",
+  "refresh": "0x1006bc598",
+  "formatter": "0x1006bf2e4",
+  "first_offset": 16,
+  "stride": 2,
+  "count": "panel window count at offset 0x4c",
+  "scope": "Refresh passes two bytes to the native display formatter. The fixture exposes raw bytes only. Display text and hardware behavior remain unverified."
+}

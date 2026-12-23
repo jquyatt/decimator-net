@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "scope": "Static ARM64 hidden radio group. No hardware verification. Do not expose this control for supported prefixes.",
+  "ranges": {
+    "constructor": {
+      "address": "0x1006cfbc0",
+      "length": 288,
+      "sha256": "340b17b2db7107680e101d69b5b888dc2fb399c843200dca60658b9fa637bde8"
+    },
+    "refresh": {
+      "address": "0x1006d9c3c",
+      "length": 164,
+      "sha256": "0692d87138d3ec56ca281940b934e32f32d86ea420974b48d4f85993f5fcc692"
+    },
+    "handler": {
+      "address": "0x1006e1544",
+      "length": 324,
+      "sha256": "747d126f97dc4c6d4391d5c330cc9b681ca5cdbf4f07532489a687ce87b0a13c"
+    },
+    "model_flag_dispatch": {
+      "address": "0x1006d8f34",
+      "length": 200,
+      "sha256": "6fe56a18db91f10b3adf2ddd02cc86d8e7e7920b8af3633cb909eb4aad4d8d0d"
+    },
+    "visibility": {
+      "address": "0x1006d6a58",
+      "length": 108,
+      "sha256": "2856583280a2a1190ea8c10ebdb5fe6f89d3d2ef50b1fe979072a582a1f59727"
+    },
+    "dispatch_kpa": {
+      "address": "0x1006f2580",
+      "length": 28,
+      "sha256": "7f9eb15722eb05553e5a350e66a76a1d4f6c642042dad49134fb49307a6e0057"
+    },
+    "dispatch_kpb": {
+      "address": "0x1006f2ccc",
+      "length": 24,
+      "sha256": "238d1249cc7c6e3c09237f28387cc34c1a724328caaf9544c5fc9474913999f0"
+    },
+    "dispatch_jump_table": {
+      "address": "0x1006dc1cc",
+      "length": 32,
+      "sha256": "fac51fa6f80dcf170b1032cd64f6b9ddaf73f814a5d2962c9718a07363e7e938"
+    }
+  },
+  "site": "0x1006cfc8c",
+  "label_site": "0x1006cfc14",
+  "label": "Genlock Reference Source",
+  "options": [
+    {
+      "label": "REF1",
+      "code": 0
+    },
+    {
+      "label": "REF2",
+      "code": 32
+    },
+    {
+      "label": "Card",
+      "code": 64
+    }
+  ],
+  "address": 51,
+  "mask": 96,
+  "write_length": 1,
+  "write_call": "0x1006e1658",
+  "semantics": "Clear bits 5 and 6, OR the selected source, write one byte only if changed.",
+  "visibility": "The radio group and label use flag 0x1e. The refresh sets it only for model argument 4. KPA and KPB dispatch arguments are 0 and 1, and the other KPA-family arguments are 5, 6 and 7. The group is hidden for all supported KPA-family prefixes. The earlier KPA fixture candidate was removed."
+}

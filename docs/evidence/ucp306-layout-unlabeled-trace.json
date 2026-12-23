@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "ranges": {
+    "constructors": {
+      "address": "0x1006b56f0",
+      "length": 684,
+      "sha256": "b5bc09b369927b78a7064e92c2865f798392c2ee34d25a3609e74de707c641ad"
+    },
+    "commit": {
+      "address": "0x1006bfaf4",
+      "length": 240,
+      "sha256": "e695dfea87319dcadd88fa387a5edbf4e88a9dede6905f89f93408f0c8dacfc7"
+    },
+    "refresh": {
+      "address": "0x1006c07cc",
+      "length": 532,
+      "sha256": "98576ecf44f0e90012fc78a831e617b0807fd8d516596d5838dc4379edc67a8f"
+    },
+    "validation": {
+      "address": "0x1006b121c",
+      "length": 620,
+      "sha256": "0155677df82a3c129f90c2409920b5faafd6f9d803831eab29ea0fa765763f39"
+    },
+    "column_headers": {
+      "address": "0x1006b54d4",
+      "length": 252,
+      "sha256": "f6a6cbc5dca9249c14f27f306e3f457bde8f37ffe64ffcb1bc9b8e80b3e94d87"
+    }
+  },
+  "widgets": [
+    {
+      "site": "0x1006b575c",
+      "runtime_offset": "0x4c",
+      "four_bit": "0x227",
+      "other_bit": "0x254",
+      "width": 11,
+      "display_add": 0,
+      "label": "Left X",
+      "header_address": "0x100826190",
+      "column_x": 24
+    },
+    {
+      "site": "0x1006b57d0",
+      "runtime_offset": "0x50",
+      "four_bit": "0x232",
+      "other_bit": "0x25f",
+      "width": 11,
+      "display_add": 0,
+      "label": "Right X",
+      "header_address": "0x1008261b0",
+      "column_x": 85
+    },
+    {
+      "site": "0x1006b5844",
+      "runtime_offset": "0x54",
+      "four_bit": "0x23d",
+      "other_bit": "0x26a",
+      "width": 11,
+      "display_add": 0,
+      "label": null,
+      "header_address": null,
+      "column_x": null
+    },
+    {
+      "site": "0x1006b58b8",
+      "runtime_offset": "0x58",
+      "four_bit": "0x248",
+      "other_bit": "0x275",
+      "width": 5,
+      "display_add": 1,
+      "label": "Bar Width",
+      "header_address": "0x1008261d0",
+      "column_x": 207
+    }
+  ],
+  "scope": "Column headings align with three named widgets. The fourth widget remains unidentified. Native validation uses the fourth code and bar width to adjust X positions and the third coordinate to the frame height. Hardware meaning remains unverified."
+}

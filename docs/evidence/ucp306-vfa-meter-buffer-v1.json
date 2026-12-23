@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "supersedes": "ucp306-vfa-transmit-v1.json meter_pair.semantics write extent",
+  "callback": "0x1006c9534",
+  "helper": "0x10068eec8",
+  "calls": [
+    {
+      "call": "0x1006c98f0",
+      "length_source": "stack[0x27]",
+      "register": "0x70"
+    },
+    {
+      "call": "0x1006c9cdc",
+      "length_source": "stack[0x27]",
+      "register": "0x70"
+    }
+  ],
+  "individual": {
+    "callback": "0x1006c9df4",
+    "call": "0x1006ca020",
+    "length": 1,
+    "register": "0x70 + window index, or window index / 2 when packed"
+  },
+  "packed": {
+    "window_counts": [
+      4,
+      16
+    ],
+    "length": "window_count / 2",
+    "length_shift": "0x1006c9600"
+  },
+  "unpacked": {
+    "length": "window_count",
+    "length_store": "0x1006c9968"
+  },
+  "callback_sha256": "067982f079ae72d25977ca206809639d4136b83518eb43e538a8a03219045424",
+  "scope": "Bulk controls write the buffer; individual window controls write one byte. Hardware behavior remains unverified."
+}

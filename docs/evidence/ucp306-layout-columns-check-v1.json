@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "range": [
+    "0x1006b121c",
+    "0x1006b1488"
+  ],
+  "range_sha256": "0155677df82a3c129f90c2409920b5faafd6f9d803831eab29ea0fa765763f39",
+  "windows_checked": 3350,
+  "differences": 0,
+  "scope": "Isolated native column normalization across four modes."
+}

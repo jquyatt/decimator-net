@@ -19,10 +19,10 @@ def decoded(value):
     return str(value)
 
 
-def input_status(registers, number, display=None):
-    status = display if display is not None else str(getattr(registers, f"Input{number}Status"))
-    locked = bool(getattr(registers, f"Input{number}Locked"))
-    decoded_format = status if locked and status != "Unknown" else None
+def input_status(registers, number, display=None, native=None):
+    status = native["display"] if native else display if display is not None else str(getattr(registers, f"Input{number}Status"))
+    locked = native["locked"] if native else bool(getattr(registers, f"Input{number}Locked"))
+    decoded_format = status if locked and status.strip() not in ("Unknown", "Unlocked") else None
     return {
         "locked": locked,
         "format": decoded_format,
@@ -33,6 +33,7 @@ def input_status(registers, number, display=None):
             "format": int(getattr(registers, f"Input{number}Format")),
             "fractional": int(getattr(registers, f"Input{number}HDFractional")),
             "three_g_b": int(getattr(registers, f"Input{number}3GB")),
+            **({"wire_bytes": native["wire_bytes"]} if native else {}),
         },
     }
 
@@ -215,6 +216,8 @@ def lx_configuration(registers, snapshot=None):
 
 
 def read_device(serial, model):
+    from .fleet import native_converter_input, ucp_register_version
+
     with decimctl.Device(serial=serial) as device:
         registers = device.registers
         if decoded(device.serial) != serial:
@@ -223,6 +226,7 @@ def read_device(serial, model):
             raise RuntimeError("unexpected register signature")
         snapshot = (decimctl.status_snapshot(device, registers)
                     if hasattr(decimctl, "status_snapshot") else None)
+        register_version = ucp_register_version(bytes(registers))
         observed_at = utc_now()
         custom_name = getattr(device, "custom_name", None)
         return {
@@ -231,14 +235,16 @@ def read_device(serial, model):
             # Older released decimctl versions do not expose the USB EEPROM
             # custom name; keep status compatible while newer versions do.
             "custom_name": decoded(custom_name) if custom_name else "",
-            "firmware": (snapshot or {}).get("firmware_version", f"{registers.version_major}.{registers.version_minor}"),
-            "register_version": f"{registers.version_major}.{registers.version_minor}",
+            "firmware": register_version,
+            "register_version": register_version,
             "online": True,
             "observed_at": observed_at,
             "last_seen_at": observed_at,
             "inputs": {
-                "sdi": input_status(registers, 1, (snapshot or {}).get("inputs", {}).get("1")),
-                "hdmi": input_status(registers, 2, (snapshot or {}).get("inputs", {}).get("2")),
+                "sdi": input_status(registers, 1, (snapshot or {}).get("inputs", {}).get("1"),
+                                    native_converter_input(serial[:3], bytes(registers), 1)),
+                "hdmi": input_status(registers, 2, (snapshot or {}).get("inputs", {}).get("2"),
+                                     native_converter_input(serial[:3], bytes(registers), 2)),
             },
             "configuration": (hx_configuration(registers, snapshot) if model == "MD-HX"
                               else lx_configuration(registers, snapshot) if model == "MD-LX"
@@ -247,7 +253,7 @@ def read_device(serial, model):
         }
 
 
-def poll(known):
+def poll(known, *, expanded=False):
     sampled_at = utc_now()
     try:
         discovered = decimctl.list_devices()
@@ -258,14 +264,24 @@ def poll(known):
             "devices": [dict(device, online=False, error="USB discovery failed") for device in known.values()],
         }
 
+    from . import fleet
     current = {}
-    for _manufacturer, model_bytes, serial_bytes in discovered:
+    for manufacturer, model_bytes, serial_bytes in discovered:
         serial = decoded(serial_bytes)
         model = decoded(model_bytes)
-        if model not in {"MD-HX", "MD-LX"}:
-            continue
+        prefix = serial[:3]
+        legacy = model == "MD-LX" or (model == "MD-HX" and prefix in {"CLD", "CLE"})
         try:
-            current[serial] = read_device(serial, model)
+            if not expanded or legacy:
+                if model not in {"MD-HX", "MD-LX"}:
+                    continue
+                current[serial] = read_device(serial, model)
+            elif prefix in fleet.MODELS and (
+                    "decimator" in decoded(manufacturer).lower() or model == fleet.MODELS[prefix]):
+                from .ucp_web import live_device
+                current[serial] = live_device(fleet.read_fleet_device(serial, model), sampled_at)
+            else:
+                continue
         except Exception as exc:
             previous = known.get(serial, {"serial": serial, "model": model, "last_seen_at": None, "inputs": None, "firmware": None, "register_version": None})
             current[serial] = dict(previous, online=False, error=f"{type(exc).__name__}: {exc}")
@@ -281,10 +297,108 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--once", action="store_true", help="print one JSON snapshot and exit")
     parser.add_argument("--interval", type=float, default=2.0, help="poll interval in seconds (default: 2)")
+    actions = parser.add_mutually_exclusive_group()
+    actions.add_argument("--fleet-set", nargs=3, metavar=("SERIAL", "CONTROL", "VALUE"),
+                         help="change and verify one offline fixture control")
+    actions.add_argument("--fleet", action="store_true", help="scan all known UCP models once, read-only")
+    actions.add_argument("--fixture-inspect", nargs=2, metavar=("SERIAL", "PATH"),
+                         help="decode a local register image without USB access")
+    actions.add_argument("--layout-inspect", metavar="PATH",
+                         help="inspect local layout geometry and window overlaps")
+    actions.add_argument("--beta-report-template", metavar="PATH",
+                         help="create a local hardware beta report template")
+    actions.add_argument("--beta-report", metavar="PATH",
+                         help="validate and print a local hardware beta report")
+    actions.add_argument("--control-testable", metavar="SERIAL",
+                         help="probe reversible controls on a local register fixture only")
+    parser.add_argument("--fleet-fixture", metavar="PATH", help="512-byte offline register image")
+    parser.add_argument("--fixture-output", metavar="PATH", help="save changed image to a new file")
+    parser.add_argument("--layout-capacity", type=int, choices=(4, 6, 9, 12, 16),
+                        help="model window capacity for --layout-inspect")
     args = parser.parse_args(argv)
     if args.interval <= 0:
         parser.error("--interval must be positive")
+    if args.fleet_fixture and not (args.fleet_set or args.control_testable):
+        parser.error("--fleet-fixture requires --fleet-set or --control-testable")
+    if args.fixture_output and not args.fleet_set:
+        parser.error("--fixture-output requires --fleet-set")
+    if (args.fleet_set or args.control_testable) and not args.fleet_fixture:
+        parser.error("fixture operations require --fleet-fixture")
+    if bool(args.layout_inspect) != bool(args.layout_capacity):
+        parser.error("--layout-inspect and --layout-capacity must be supplied together")
+    if args.layout_inspect:
+        from pathlib import Path
+        from .layout import decode_geometry, window_overlaps
+        try:
+            payload = Path(args.layout_inspect).read_bytes()
+            windows = decode_geometry(payload)
+            if len(windows) > args.layout_capacity:
+                raise ValueError("record count exceeds model capacity")
+            print(json.dumps({"backend": "offline-layout", "windows": windows,
+                              "window_overlap_pairs": window_overlaps(payload),
+                              "overlay_overlap_checked": False}))
+        except (OSError, ValueError) as exc:
+            print(json.dumps({"error": str(exc)}), file=sys.stderr)
+            return 1
+        return 0
+    if args.beta_report_template or args.beta_report:
+        from .beta_report import read_report, write_template
+        try:
+            if args.beta_report_template:
+                write_template(args.beta_report_template)
+                print(json.dumps({"template": args.beta_report_template}))
+            else:
+                print(json.dumps(read_report(args.beta_report), indent=2))
+        except (OSError, ValueError) as exc:
+            print(json.dumps({"error": str(exc)}), file=sys.stderr)
+            return 1
+        return 0
     apply_decimctl_04_fixes()
+    if args.control_testable:
+        from pathlib import Path
+        from .ucp_fixture import testable_controls
+        try:
+            rows = testable_controls(args.control_testable, Path(args.fleet_fixture).read_bytes())
+            print(json.dumps({"backend": "offline-fixture", "hardware_verified": False,
+                              "controls": rows}, indent=2))
+        except (OSError, ValueError) as exc:
+            print(json.dumps({"error": str(exc)}), file=sys.stderr)
+            return 1
+        return 0
+    if args.fixture_inspect:
+        from hashlib import sha256
+        from pathlib import Path
+        from .fixture import FixtureBackend
+        from .fleet import MODELS, decode_controls
+        try:
+            serial, path = args.fixture_inspect
+            backend = FixtureBackend(serial, Path(path).read_bytes())
+            print(json.dumps({"backend": "offline-fixture", "model": MODELS[serial[:3]],
+                              "sha256": sha256(backend.raw).hexdigest(),
+                              "controls": decode_controls(serial[:3], backend.raw)}))
+        except Exception as exc:
+            print(json.dumps({"error": str(exc)}), file=sys.stderr)
+            return 1
+        return 0
+    if args.fleet_set:
+        from .fleet import set_control
+        try:
+            from pathlib import Path
+            from .fixture import FixtureBackend
+            backend = FixtureBackend(args.fleet_set[0], Path(args.fleet_fixture).read_bytes())
+            result = set_control(*args.fleet_set, backend=backend)
+            if args.fixture_output:
+                with Path(args.fixture_output).open("xb") as output:
+                    output.write(backend.raw)
+            result["backend"] = "offline-fixture"
+            print(json.dumps(result))
+        except Exception as exc:
+            print(json.dumps({"error": str(exc)}), file=sys.stderr)
+            return 1
+        return 0
+    if args.fleet:
+        from .fleet import run
+        return run()
     known = {}
     try:
         while True:

@@ -1,0 +1,20 @@
+"""Symbolic operands at the remaining VFA write sites. t = sender tag, n = capacity."""
+OPERANDS = {
+    0x6c17e0: ("0x20+t for MDA/MDB, otherwise 0x30", None),
+    0x6c19ac: ("0x20+t", None),
+    0x6c8bf0: ("0x38+(t>>1)", None),
+    0x6c8eb8: ("0x63+((t>>3)&1)", None),
+    0x6c90d8: ("0x100+16*t", None),
+    0x6c921c: ("0x40+t", None),
+    0x6c9324: ("0x300+((t>>3)&1)", None),
+    0x6c98f0: (None, "n/2 for n=4 or 16"),
+    0x6c9cdc: (None, "n for other capacities"),
+    0x6ca020: ("0x70+floor(t/10)/(2 if n=4 or 16 else 1), rounded down", None),
+    0x6cad8c: ("0x69+2*(t%3)", None),
+    0x6cb5ec: (None, "8*n"),
+    0x6cb8b4: ("0x69+2*(t%3)+((floor(t/3)>>3)&1)", None),
+    0x6cbed0: ("0x80+8*floor(t/3)", None),
+    0x6cc1b4: ("0x80+t", None),
+    0x6cc45c: ("0x0a+2*(t&1)", None),
+    0x6cc680: ("0x0a+2*(t&1)+((t>>4)&1)", None),
+}

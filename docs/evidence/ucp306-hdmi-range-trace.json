@@ -1,0 +1,58 @@
+{
+  "schema_version": 2,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "decompiled_sha256": {
+    "1006ced08": "941cf844dd5f9bf30304c14683a0fca09c0b54c23d5c5d1339d77672e678f52f",
+    "1006d8ee8": "24fcce7551b89c0d8df76c0aef3c9eabb75d8359c4e18c180d41f4fb8bf48f22",
+    "1006ea810": "5566e8fbd3b51ad657fce42e0b65919f1e60b6550044e5a725c43a6f41a78acc",
+    "1006ea938": "7820753832e0e8ff47671d6ab54687bff0f2ea1db8c1c2caf2af327812a785c9"
+  },
+  "controls": [
+    {
+      "label": "HDMI Output Range for RGB",
+      "site": "0x1006d5214",
+      "callback": "0x1006ea810",
+      "address": "0x30",
+      "mask": 16,
+      "menu": [
+        {
+          "label": "Limited",
+          "bits": 0
+        },
+        {
+          "label": "Full",
+          "bits": 16
+        }
+      ],
+      "refresh_bit_test": "0x1006dac78"
+    },
+    {
+      "label": "Y,Cb,Cr",
+      "site": "0x1006d52ec",
+      "callback": "0x1006ea938",
+      "address": "0x30",
+      "mask": 32,
+      "menu": [
+        {
+          "label": "Limited",
+          "bits": 0
+        },
+        {
+          "label": "Full",
+          "bits": 32
+        }
+      ],
+      "refresh_bit_test": "0x1006dacd4"
+    }
+  ],
+  "refresh": "0x1006d8ee8",
+  "scope": "Static callback and refresh trace. Both writes preserve unrelated bits in byte 0x30. Previously mapped 0x71 belongs to HDMI 3G/6G colour. Hardware gates remain unverified. The shared KPA-family constructor contains both sites for CLD, CLE, CLF, KPA and KPB. The refresh tests bits 4 and 5 of the byte at device offset 0x288.",
+  "model_prefixes": [
+    "CLD",
+    "CLE",
+    "CLF",
+    "KPA",
+    "KPB"
+  ],
+  "refresh_byte_load": "0x1006dac68"
+}

@@ -3,7 +3,7 @@
   "discovery_error": null,
   "devices": [
     {
-      "serial": "CLD07151",
+      "serial": "CLD001",
       "model": "MD-HX",
       "firmware": "2.0",
       "online": true,
@@ -20,7 +20,7 @@
       }
     },
     {
-      "serial": "LXAEG554",
+      "serial": "LXA001",
       "model": "MD-LX",
       "firmware": "1.1",
       "online": true,

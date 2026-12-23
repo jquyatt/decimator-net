@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "ranges": {
+    "heading_and_buttons": {
+      "start": "0x1006b60c0",
+      "end_exclusive": "0x1006b6338",
+      "sha256": "d72b759f0ee0e5d7f33990109d53452d6566e9a043b604f72caab1bb5ad8e060"
+    },
+    "callback": {
+      "start": "0x1006c925c",
+      "end_exclusive": "0x1006c934c",
+      "sha256": "de307af5878e76f5607ef188721c532c50e3df68626b037e8fc60348486716fc"
+    },
+    "meter_pair_constructor": {
+      "start": "0x1006b64a0",
+      "end_exclusive": "0x1006b66c0",
+      "sha256": "965ebaeea66abfdc3f0ed4957a47907bc1893ba84cf36c7458d5749b10cf3ebd"
+    },
+    "meter_pair_callback": {
+      "start": "0x1006c9534",
+      "end_exclusive": "0x1006c9d58",
+      "sha256": "dfed4d98cfa496fdb4009b69151f161fd44f3b472c35fad34c3adf56775715de"
+    }
+  },
+  "heading": "Test Transmit ",
+  "transmit": {
+    "site": "0x1006b62fc",
+    "callback": "0x1006c925c",
+    "write_call": "0x1006c9324",
+    "tag_range": [
+      0,
+      15
+    ],
+    "address": "0x300 | ((tag >> 3) & 1)",
+    "value": "1 << (tag & 7)",
+    "length": 1,
+    "semantics": "Command byte sent without a read-modify-write. No persistent setting or independent readback established.",
+    "editable": false
+  },
+  "meter_pair": {
+    "headings": [
+      "Pairs on Left",
+      "Pairs on Right"
+    ],
+    "sites": [
+      "0x1006b659c",
+      "0x1006b6650"
+    ],
+    "callback": "0x1006c9534",
+    "write_call": "0x1006c98f0",
+    "semantics": "For 4 or 16 windows the callback writes a packed range. Other counts use a single register byte. Radio-to-option mapping remains unresolved.",
+    "editable": false
+  },
+  "scope": "Static native evidence only. Command and bulk updates remain disabled."
+}

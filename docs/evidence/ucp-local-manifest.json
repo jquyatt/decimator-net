@@ -1,0 +1,32 @@
+[
+  {
+    "path": "UCP 3.0.6 ARM.app",
+    "kind": "app",
+    "bundle_version": "3.0.2",
+    "short_version": "3.0.2",
+    "executable": "UCP 3.0.6 ARM.app/Contents/MacOS/ucp",
+    "sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+    "architectures": [
+      "arm64"
+    ]
+  },
+  {
+    "path": "UCP 3.0.6 ARM.dmg",
+    "kind": "dmg",
+    "sha256": "b105b11ddb93e114505a54ec2f0ea9e1d44c013ae83e2a7cc6f3f24cc4ad5d18",
+    "size": 44532312,
+    "bundles": [
+      {
+        "plist": "UCP 3.0.6 ARM/UCP 3.0.6 ARM.app/Contents/Info.plist",
+        "bundle_version": "3.0.2",
+        "short_version": "3.0.2",
+        "executable": "UCP 3.0.6 ARM/UCP 3.0.6 ARM.app/Contents/MacOS/ucp",
+        "sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+        "architectures": [
+          "arm64"
+        ],
+        "ucp_dat_sha256": "dcb6864ac834ec178003d61ade8eaa6f9c742d36216bc0163766920c43d98267"
+      }
+    ]
+  }
+]

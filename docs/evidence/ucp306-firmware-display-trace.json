@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "label": "Firmware Version",
+  "raw_major": 3,
+  "raw_minor": 5,
+  "format": "decimal major, dot, decimal minor",
+  "scope": "All three stock panel refresh routines load bytes at register base +3 and +5. Bytes +2 and +4 are ignored. No hardware version sample is inferred.",
+  "ranges": {
+    "cpa": {
+      "address": "0x10069c4c0",
+      "length": 96,
+      "sha256": "38f3f1cc4f521bc1821391ee57431305812635fc7233dbf54bbc8a58f7bc268b"
+    },
+    "vfa": {
+      "address": "0x1006bc270",
+      "length": 96,
+      "sha256": "d5457e8f199f0dc675ad8bc9f31a4162f45d5d152edce871a40677a951e69a81"
+    },
+    "kpa": {
+      "address": "0x1006d90cc",
+      "length": 96,
+      "sha256": "e2e8c673008efc0dad2c755e13f3e0c1530fe56df361839a9ff8c8265f93cfec"
+    },
+    "separator": {
+      "address": "0x100833280",
+      "length": 24,
+      "sha256": "d55bc4170534c8bddd357dac23548d8321db1d077d32c695d3134d6ca33da246"
+    }
+  }
+}

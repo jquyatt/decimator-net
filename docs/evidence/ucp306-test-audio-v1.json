@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "panels": {
+    "CPA": {
+      "sdi-test-audio": {
+        "constructor_call": "0x100698358",
+        "handler": "0x1006a0e60",
+        "address": 130,
+        "mask": 3,
+        "write": "full byte containing masked menu index",
+        "handler_sha256": "1140c2ad077d9256222674e68b827f779e167f2155363734514da64e9437a71a",
+        "items": [
+          {
+            "index": 0,
+            "label": "Off",
+            "literal": "0x10082150c"
+          },
+          {
+            "index": 1,
+            "label": "1kHz Tone",
+            "literal": "0x10082152c"
+          },
+          {
+            "index": 2,
+            "label": "1kHz Tone / 500Hz Tone / 1kHz Broken Tone / 500Hz Broken Tone",
+            "literal": "0x10082154c"
+          },
+          {
+            "index": 3,
+            "label": "Left = 1kHz Tone, Right =  1kHz Broken Tone",
+            "literal": "0x1008215dc"
+          }
+        ]
+      },
+      "hdmi-test-audio": {
+        "constructor_call": "0x100698404",
+        "handler": "0x1006a0f68",
+        "address": 131,
+        "mask": 3,
+        "write": "full byte containing masked menu index",
+        "handler_sha256": "e40c63b019630cc9d068e7667da2d96f99d0c9d5cb59a937c584ccc716ca9362",
+        "items": [
+          {
+            "index": 0,
+            "label": "Off",
+            "literal": "0x10082150c"
+          },
+          {
+            "index": 1,
+            "label": "1kHz Tone",
+            "literal": "0x10082152c"
+          },
+          {
+            "index": 2,
+            "label": "1kHz Tone / 500Hz Tone / 1kHz Broken Tone / 500Hz Broken Tone",
+            "literal": "0x10082154c"
+          },
+          {
+            "index": 3,
+            "label": "Left = 1kHz Tone, Right =  1kHz Broken Tone",
+            "literal": "0x1008215dc"
+          }
+        ]
+      }
+    },
+    "KPA": {
+      "sdi-test-audio": {
+        "constructor_call": "0x1006d0e28",
+        "handler": "0x1006e251c",
+        "address": 130,
+        "mask": 3,
+        "write": "full byte containing masked menu index",
+        "handler_sha256": "5bc29dbf3888b5a4cb9ef9dc8eb98d041204fb84bae720a1441a7274603e67fc",
+        "items": [
+          {
+            "index": 0,
+            "label": "Off",
+            "literal": "0x10082d54c"
+          },
+          {
+            "index": 1,
+            "label": "1kHz Tone",
+            "literal": "0x10082d56c"
+          },
+          {
+            "index": 2,
+            "label": "1kHz Tone / 500Hz Tone / 1kHz Broken Tone / 500Hz Broken Tone",
+            "literal": "0x10082d58c"
+          },
+          {
+            "index": 3,
+            "label": "Left = 1kHz Tone, Right =  1kHz Broken Tone",
+            "literal": "0x10082d61c"
+          }
+        ]
+      },
+      "hdmi-test-audio": {
+        "constructor_call": "0x1006d0ed4",
+        "handler": "0x1006e2624",
+        "address": 131,
+        "mask": 3,
+        "write": "full byte containing masked menu index",
+        "handler_sha256": "ba3307fa98ff9184721945cdc8bb833766d4803ddb3c88f727412a254dafafb1",
+        "items": [
+          {
+            "index": 0,
+            "label": "Off",
+            "literal": "0x10082d54c"
+          },
+          {
+            "index": 1,
+            "label": "1kHz Tone",
+            "literal": "0x10082d56c"
+          },
+          {
+            "index": 2,
+            "label": "1kHz Tone / 500Hz Tone / 1kHz Broken Tone / 500Hz Broken Tone",
+            "literal": "0x10082d58c"
+          },
+          {
+            "index": 3,
+            "label": "Left = 1kHz Tone, Right =  1kHz Broken Tone",
+            "literal": "0x10082d61c"
+          }
+        ]
+      }
+    },
+    "VFA": {
+      "test-audio": {
+        "constructor_call": "0x1006b33c0",
+        "handler": "0x1006c1e74",
+        "address": 15,
+        "mask": 3,
+        "write": "full byte containing masked menu index",
+        "handler_sha256": "363c363ff8ba936e3327efb3dfceb0c901140189259ce4e88f6ad06675f6d5cc",
+        "items": [
+          {
+            "index": 0,
+            "label": "Off",
+            "literal": "0x10082519c"
+          },
+          {
+            "index": 1,
+            "label": "1kHz Tone",
+            "literal": "0x1008251bc"
+          },
+          {
+            "index": 2,
+            "label": "1kHz Tone / 500Hz Tone / 1kHz Broken Tone / 500Hz Broken Tone",
+            "literal": "0x1008251dc"
+          },
+          {
+            "index": 3,
+            "label": "Left = 1kHz Tone, Right =  1kHz Broken Tone",
+            "literal": "0x10082526c"
+          }
+        ]
+      }
+    }
+  },
+  "scope": "Native menu literals and write instructions. Physical audio behavior unverified."
+}

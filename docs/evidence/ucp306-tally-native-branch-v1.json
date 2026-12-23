@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "range": [
+    "0x1006c2b48",
+    "0x1006c2be0"
+  ],
+  "code_sha256": "d30c5795b12daeac1dd3de8bfc5087eb4518eec12a27ec58b344d24b786ff997",
+  "scope": "Static ARM branch evaluation. Does not establish hardware behavior.",
+  "cases": [
+    {
+      "flags": [
+        0,
+        0,
+        0
+      ],
+      "index": 0,
+      "staged_byte": 0
+    },
+    {
+      "flags": [
+        0,
+        0,
+        0
+      ],
+      "index": 1,
+      "staged_byte": 1
+    },
+    {
+      "flags": [
+        0,
+        0,
+        0
+      ],
+      "index": 2,
+      "staged_byte": 2
+    },
+    {
+      "flags": [
+        0,
+        0,
+        0
+      ],
+      "index": 3,
+      "staged_byte": 3
+    },
+    {
+      "flags": [
+        0,
+        0,
+        1
+      ],
+      "index": 0,
+      "staged_byte": 0
+    },
+    {
+      "flags": [
+        0,
+        0,
+        1
+      ],
+      "index": 1,
+      "staged_byte": 1
+    },
+    {
+      "flags": [
+        0,
+        0,
+        1
+      ],
+      "index": 2,
+      "staged_byte": 0
+    },
+    {
+      "flags": [
+        0,
+        0,
+        1
+      ],
+      "index": 3,
+      "staged_byte": 1
+    },
+    {
+      "flags": [
+        0,
+        1,
+        0
+      ],
+      "index": 0,
+      "staged_byte": 0
+    },
+    {
+      "flags": [
+        0,
+        1,
+        0
+      ],
+      "index": 1,
+      "staged_byte": 1
+    },
+    {
+      "flags": [
+        0,
+        1,
+        0
+      ],
+      "index": 2,
+      "staged_byte": 0
+    },
+    {
+      "flags": [
+        0,
+        1,
+        0
+      ],
+      "index": 3,
+      "staged_byte": 1
+    },
+    {
+      "flags": [
+        0,
+        1,
+        1
+      ],
+      "index": 0,
+      "staged_byte": 0
+    },
+    {
+      "flags": [
+        0,
+        1,
+        1
+      ],
+      "index": 1,
+      "staged_byte": 1
+    },
+    {
+      "flags": [
+        0,
+        1,
+        1
+      ],
+      "index": 2,
+      "staged_byte": 0
+    },
+    {
+      "flags": [
+        0,
+        1,
+        1
+      ],
+      "index": 3,
+      "staged_byte": 1
+    },
+    {
+      "flags": [
+        1,
+        0,
+        0
+      ],
+      "index": 0,
+      "staged_byte": 0
+    },
+    {
+      "flags": [
+        1,
+        0,
+        0
+      ],
+      "index": 1,
+      "staged_byte": 1
+    },
+    {
+      "flags": [
+        1,
+        0,
+        0
+      ],
+      "index": 2,
+      "staged_byte": 0
+    },
+    {
+      "flags": [
+        1,
+        0,
+        0
+      ],
+      "index": 3,
+      "staged_byte": 1
+    },
+    {
+      "flags": [
+        1,
+        0,
+        1
+      ],
+      "index": 0,
+      "staged_byte": 0
+    },
+    {
+      "flags": [
+        1,
+        0,
+        1
+      ],
+      "index": 1,
+      "staged_byte": 1
+    },
+    {
+      "flags": [
+        1,
+        0,
+        1
+      ],
+      "index": 2,
+      "staged_byte": 0
+    },
+    {
+      "flags": [
+        1,
+        0,
+        1
+      ],
+      "index": 3,
+      "staged_byte": 1
+    },
+    {
+      "flags": [
+        1,
+        1,
+        0
+      ],
+      "index": 0,
+      "staged_byte": 0
+    },
+    {
+      "flags": [
+        1,
+        1,
+        0
+      ],
+      "index": 1,
+      "staged_byte": 1
+    },
+    {
+      "flags": [
+        1,
+        1,
+        0
+      ],
+      "index": 2,
+      "staged_byte": 0
+    },
+    {
+      "flags": [
+        1,
+        1,
+        0
+      ],
+      "index": 3,
+      "staged_byte": 1
+    },
+    {
+      "flags": [
+        1,
+        1,
+        1
+      ],
+      "index": 0,
+      "staged_byte": 0
+    },
+    {
+      "flags": [
+        1,
+        1,
+        1
+      ],
+      "index": 1,
+      "staged_byte": 1
+    },
+    {
+      "flags": [
+        1,
+        1,
+        1
+      ],
+      "index": 2,
+      "staged_byte": 0
+    },
+    {
+      "flags": [
+        1,
+        1,
+        1
+      ],
+      "index": 3,
+      "staged_byte": 1
+    }
+  ]
+}

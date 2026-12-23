@@ -1,0 +1,58 @@
+diff --git a/decimctl/__init__.py b/decimctl/__init__.py
+index 7cddcf0..2ce669f 100755
+--- a/decimctl/__init__.py
++++ b/decimctl/__init__.py
+@@ -151,7 +151,7 @@ def status_snapshot(device, registers=None):
+         "model": device.desc.decode('ascii', errors='replace'),
+         "serial": device.serial.decode('ascii', errors='replace'),
+         "device_type": str(device.device_type),
+-        "firmware_version": "%d.%d" % (reg.version_major, reg.version_minor),
++        "firmware_version": "%d.%d" % (bytes(reg)[3], bytes(reg)[5]),
+         "inputs": {},
+     }
+     for number in (1, 2, 3):
+diff --git a/tests/test_firmware_display.py b/tests/test_firmware_display.py
+new file mode 100644
+index 0000000..f5a10bc
+--- /dev/null
++++ b/tests/test_firmware_display.py
+@@ -0,0 +1,15 @@
++import unittest
++from types import SimpleNamespace
++
++import decimctl
++from decimctl import protocol
++
++
++class FirmwareDisplayTest(unittest.TestCase):
++    def test_stock_display_uses_high_bytes(self):
++        raw = bytearray(512)
++        raw[:6] = bytes.fromhex("47 57 a1 02 b2 13")
++        for layout in (protocol.CPA_Registers, protocol.KPA_Registers, protocol.VFA_Registers):
++            registers = layout.from_buffer_copy(raw)
++            device = SimpleNamespace(desc=b"test", serial=b"TEST", device_type=None)
++            self.assertEqual(decimctl.status_snapshot(device, registers)["firmware_version"], "2.19")
+diff --git a/tests/test_status_snapshot.py b/tests/test_status_snapshot.py
+index 8be9436..69275ed 100644
+--- a/tests/test_status_snapshot.py
++++ b/tests/test_status_snapshot.py
+@@ -8,6 +8,9 @@ class StatusSnapshotTests(unittest.TestCase):
+         class Registers:
+             version_major = 2
+             version_minor = 0
++
++            def __bytes__(self):
++                return b"GW" + bytes((0, self.version_major, 0, self.version_minor))
+             Input1Status = "Unlocked"
+             Input2Status = "3G-A 1920x1080p60"
+             OutputFormat = "HD 1920x1080i59.94"
+@@ -38,6 +41,9 @@ class StatusSnapshotTests(unittest.TestCase):
+         class Registers:
+             version_major = 1
+             version_minor = 1
++
++            def __bytes__(self):
++                return b"GW" + bytes((0, self.version_major, 0, self.version_minor))
+             Input1Status = "Unlocked"
+             Input2Status = "3G-A 1920x1080p60"
+             OutputMode = "Auto Select"

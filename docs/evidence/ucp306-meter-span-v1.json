@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "validator": "0x1006b121c",
+  "validator_sha256": "0155677df82a3c129f90c2409920b5faafd6f9d803831eab29ea0fa765763f39",
+  "position": {
+    "stored_field": "window-54",
+    "site": "0x1006b5844"
+  },
+  "span": {
+    "stored_field": "window-59",
+    "site": "0x1006b5998",
+    "refresh_load": "0x1006c09b0",
+    "handler": "0x1006c895c",
+    "menu": [
+      {
+        "code": 0,
+        "label": "50"
+      },
+      {
+        "code": 1,
+        "label": "100"
+      },
+      {
+        "code": 2,
+        "label": "150"
+      },
+      {
+        "code": 3,
+        "label": "200"
+      },
+      {
+        "code": 4,
+        "label": "250"
+      },
+      {
+        "code": 5,
+        "label": "300"
+      },
+      {
+        "code": 6,
+        "label": "350"
+      },
+      {
+        "code": 7,
+        "label": "400"
+      },
+      {
+        "code": 8,
+        "label": "450"
+      },
+      {
+        "code": 9,
+        "label": "500"
+      },
+      {
+        "code": 10,
+        "label": "550"
+      },
+      {
+        "code": 11,
+        "label": "600"
+      },
+      {
+        "code": 12,
+        "label": "650"
+      },
+      {
+        "code": 13,
+        "label": "700"
+      },
+      {
+        "code": 14,
+        "label": "750"
+      },
+      {
+        "code": 15,
+        "label": "800"
+      }
+    ]
+  },
+  "scope": "Native validation uses (index + 1) * 50 for the vertical span. Position and span names are inferred from geometry. Physical units remain unverified."
+}

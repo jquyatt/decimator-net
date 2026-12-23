@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "repository": "quentinmit/decimctl",
+  "commit": "15092e9541ed47e50460c932a7fa1dbd611023f1",
+  "tree": "284a4cf50e176c605761ea22bd00d4b2dac7102f",
+  "files": [
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "sha": "e0d25df6cc8d76bda2280298fe657320fa3acc60"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "sha": "f49a4e16e68b128803cc2dcea614603632b04eac"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "sha": "f224e7ac004d1f0fd29fdb92bda31d8024f836f3"
+    },
+    {
+      "path": "bin/decimctl",
+      "mode": "100755",
+      "sha": "cf428b84a379c5e2ddc54c224504d6c818ec059a"
+    },
+    {
+      "path": "decimctl/__init__.py",
+      "mode": "100755",
+      "sha": "039df4b97fe14b6919a1448af3a7641f9bd7391c"
+    },
+    {
+      "path": "decimctl/protocol.py",
+      "mode": "100644",
+      "sha": "1f6276b84e0f8041e31c40f3bb5eef42b4dd04b7"
+    },
+    {
+      "path": "setup.py",
+      "mode": "100644",
+      "sha": "7582cc843ab0fe4b4b14a657633e2772d1c52fa2"
+    }
+  ],
+  "series": [
+    {
+      "file": "decimctl-upstream-prerequisite-v1.patch",
+      "sha256": "ec15aedd0dc75df48c17e84a77950827c469abd0d49e9c2c756d55e38cc6b7b3"
+    },
+    {
+      "file": "decimctl-model-controls.patch",
+      "sha256": "833b0dc706573087d802c685faad507f180fbe43cf17102ce285b1d819e3edd6"
+    },
+    {
+      "file": "decimctl-firmware-display.patch",
+      "sha256": "cf5898fbba9c0899abd628580023fb00fe3a7f1ba30e2d061b63fe08630a53a3"
+    }
+  ],
+  "verification": {
+    "clean_apply": true,
+    "fixture_tests_passed": 67,
+    "hardware_tested": false
+  },
+  "combined": {
+    "file": "decimctl-upstream-controls-v1.patch",
+    "sha256": "ef4916e292fe98c6f786c85beb1f3e70cc0711834cf5d98bea7c6bffe3a7413a",
+    "matches_series": true
+  }
+}

@@ -33,7 +33,7 @@
   automated checks cover confirmation mismatch, short user-chosen values, ASCII
   handling, and file permissions. On 2026-11-17 the user ran the wizard on the
   Pi and restarted the service, which listens only on Tailnet address
-  `100.92.216.70:8765`; an unauthenticated request returned HTTP 401 and the
+  `192.0.2.10:8765`; an unauthenticated request returned HTTP 401 and the
   authenticated web panel showed both converters. Companion v0.1.49 reads the
   credential from Companion's secret store. A live Connections page check on
   2026-11-17 showed both MD-HX and MD-LX enabled and OK over Tailnet; the live
@@ -45,7 +45,7 @@
   connections API showed the enabled MD-HX and MD-LX decimator-net connections
   in `OK` state. An unauthenticated Tailnet API request returned HTTP 401. A
   fresh read-only SSH check on 2026-11-18 confirmed the user service remains
-  active and enabled, bound to `100.92.216.70:8765`, with zero systemd
+  active and enabled, bound to `192.0.2.10:8765`, with zero systemd
   restarts. The static panel returned HTTP 200, an unauthenticated status API
   request returned HTTP 401, and the Pi-served `app.js` hash matched the
   checkout. The service process used about 29 MiB RSS on the 4 GB Pi 4B. A
@@ -62,7 +62,7 @@
   the manual UCP Load Defaults operation on 2026-11-14. The 77-step profile
   and the 2026-11-17 pre-test backup are preserved in
   [the defaults profile](profiles/md-hx-post-load-defaults-2026-11-14.json)
-  and [the pre-test backup](evidence/hx-pre-load-defaults-backup-2026-11-17.json).
+  and the pre-test backup (private archived evidence).
   On 2026-11-17, applying the defaults profile reported 77 successful steps;
   a fresh export matched all 77 bundled steps exactly. Applying the saved
   pre-test profile also reported 77 successful steps, and a fresh export
@@ -73,8 +73,8 @@
   source is found. See [profile format](config-profile-format.md) and
   [the Load Defaults record](evidence/hx-load-defaults-2026-11-14.json).
   On 2026-11-18, the user invoked native Load Defaults on both converters in
-  UCP. Fresh post-reset exports are saved for the [HX](evidence/hx-post-load-defaults-2026-11-18.json)
-  and [LX](evidence/lx-post-load-defaults-2026-11-18.json). The HX export has
+  UCP. Fresh post-reset exports are saved for the HX (private archived evidence)
+  and LX (private archived evidence). The HX export has
   77 steps and exactly matches the previously observed-defaults profile. The
   LX's one mapped setting is Output Mode `Auto Select` (code 0), changed from
   code 3. Both converters returned online after reconnecting to the Pi. The

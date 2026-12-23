@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "range": [
+    "0x1006bd16c",
+    "0x1006bd1a8"
+  ],
+  "code_sha256": "bcc83c5771fae121d042c54d670556db5cbd565e2b690d114ece6fd0746a2522",
+  "cached_byte_offset": 687,
+  "register_address": 87,
+  "refresh_mask": 1,
+  "control_pointer_offset": 976,
+  "writer_cache_store": "0x1006c2bac",
+  "scope": "Stock selection projection when refresh is visible and idle. Write mask is model dependent. Physical behavior unverified.",
+  "cases": [
+    {
+      "register_low_two_bits": 0,
+      "stock_selection": 0
+    },
+    {
+      "register_low_two_bits": 1,
+      "stock_selection": 1
+    },
+    {
+      "register_low_two_bits": 2,
+      "stock_selection": 0
+    },
+    {
+      "register_low_two_bits": 3,
+      "stock_selection": 1
+    }
+  ]
+}

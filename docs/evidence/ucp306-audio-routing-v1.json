@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "helper": "0x10068eec8",
+  "length": 1,
+  "families": {
+    "CPA": [
+      {
+        "handler": "0x1006a1070",
+        "register": 58,
+        "shift": 0,
+        "mask": 15,
+        "write_call": "0x1006a1168"
+      },
+      {
+        "handler": "0x1006a11a0",
+        "register": 58,
+        "shift": 4,
+        "mask": 240,
+        "write_call": "0x1006a1298"
+      },
+      {
+        "handler": "0x1006a12d0",
+        "register": 59,
+        "shift": 0,
+        "mask": 15,
+        "write_call": "0x1006a13c8"
+      },
+      {
+        "handler": "0x1006a1400",
+        "register": 59,
+        "shift": 4,
+        "mask": 240,
+        "write_call": "0x1006a14f8"
+      },
+      {
+        "handler": "0x1006a1530",
+        "register": 60,
+        "shift": 0,
+        "mask": 15,
+        "write_call": "0x1006a1628"
+      },
+      {
+        "handler": "0x1006a1660",
+        "register": 60,
+        "shift": 4,
+        "mask": 240,
+        "write_call": "0x1006a1758"
+      },
+      {
+        "handler": "0x1006a1790",
+        "register": 61,
+        "shift": 0,
+        "mask": 15,
+        "write_call": "0x1006a1888"
+      },
+      {
+        "handler": "0x1006a18c0",
+        "register": 61,
+        "shift": 4,
+        "mask": 240,
+        "write_call": "0x1006a19b8"
+      },
+      {
+        "handler": "0x1006a19f0",
+        "register": 56,
+        "shift": 0,
+        "mask": 15,
+        "write_call": "0x1006a1ae8"
+      },
+      {
+        "handler": "0x1006a1b20",
+        "register": 56,
+        "shift": 4,
+        "mask": 240,
+        "write_call": "0x1006a1c18"
+      },
+      {
+        "handler": "0x1006a1c50",
+        "register": 57,
+        "shift": 0,
+        "mask": 15,
+        "write_call": "0x1006a1d48"
+      },
+      {
+        "handler": "0x1006a1d80",
+        "register": 57,
+        "shift": 4,
+        "mask": 240,
+        "write_call": "0x1006a1e78"
+      }
+    ],
+    "KPA": [
+      {
+        "handler": "0x1006e4b28",
+        "register": 58,
+        "shift": 0,
+        "mask": 15,
+        "write_call": "0x1006e4c20"
+      },
+      {
+        "handler": "0x1006e4c58",
+        "register": 58,
+        "shift": 4,
+        "mask": 240,
+        "write_call": "0x1006e4d50"
+      },
+      {
+        "handler": "0x1006e4d88",
+        "register": 59,
+        "shift": 0,
+        "mask": 15,
+        "write_call": "0x1006e4e80"
+      },
+      {
+        "handler": "0x1006e4eb8",
+        "register": 59,
+        "shift": 4,
+        "mask": 240,
+        "write_call": "0x1006e4fb0"
+      },
+      {
+        "handler": "0x1006e4fe8",
+        "register": 60,
+        "shift": 0,
+        "mask": 15,
+        "write_call": "0x1006e50e0"
+      },
+      {
+        "handler": "0x1006e5118",
+        "register": 60,
+        "shift": 4,
+        "mask": 240,
+        "write_call": "0x1006e5210"
+      },
+      {
+        "handler": "0x1006e5248",
+        "register": 61,
+        "shift": 0,
+        "mask": 15,
+        "write_call": "0x1006e5340"
+      },
+      {
+        "handler": "0x1006e5378",
+        "register": 61,
+        "shift": 4,
+        "mask": 240,
+        "write_call": "0x1006e5470"
+      },
+      {
+        "handler": "0x1006e54a8",
+        "register": 56,
+        "shift": 0,
+        "mask": 15,
+        "write_call": "0x1006e55a0"
+      },
+      {
+        "handler": "0x1006e55d8",
+        "register": 56,
+        "shift": 4,
+        "mask": 240,
+        "write_call": "0x1006e56d0"
+      },
+      {
+        "handler": "0x1006e5708",
+        "register": 57,
+        "shift": 0,
+        "mask": 15,
+        "write_call": "0x1006e5800"
+      },
+      {
+        "handler": "0x1006e5838",
+        "register": 57,
+        "shift": 4,
+        "mask": 240,
+        "write_call": "0x1006e5930"
+      }
+    ]
+  },
+  "scope": "Native changed-byte writes and paired nibble preservation. Hardware unverified."
+}

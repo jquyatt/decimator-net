@@ -2,7 +2,7 @@
   "format": "decimator-net-profile",
   "version": 1,
   "model": "MD-LX",
-  "name": "MD-LX LXAEG554 configuration",
+  "name": "MD-LX LXA001 configuration",
   "steps": [
     {
       "control": "/api/lx/output-mode",

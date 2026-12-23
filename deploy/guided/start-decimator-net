@@ -1,0 +1,18 @@
+#!/bin/sh
+# Portable launcher: use sh start-decimator-net [--demo|--live] [--check].
+set -eu
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+if [ -n "${DECIMATOR_PYTHON:-}" ]; then
+    if ! "$DECIMATOR_PYTHON" -I -c 'import sys; sys.exit(sys.version_info < (3, 10))' >/dev/null 2>&1; then
+        printf '%s\n' 'DECIMATOR_PYTHON must point to a usable Python 3.10 or newer interpreter.' >&2
+        exit 2
+    fi
+    exec "$DECIMATOR_PYTHON" -I "$ROOT/start_decimator_net.py" "$@"
+fi
+for python in python3 python3.14 python3.13 python3.12 python3.11 python3.10; do
+    if command -v "$python" >/dev/null 2>&1 && "$python" -I -c 'import sys; sys.exit(sys.version_info < (3, 10))' >/dev/null 2>&1; then
+        exec "$python" -I "$ROOT/start_decimator_net.py" "$@"
+    fi
+done
+printf '%s\n' 'Python 3.10+ was not found. Install a matching-architecture Python from python.org or your OS package manager (Debian/Ubuntu also need python3-venv).' 'Then rerun sh start-decimator-net, or set DECIMATOR_PYTHON=/path/to/python3.' >&2
+exit 2

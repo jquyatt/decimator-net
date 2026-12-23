@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "ranges": {
+    "cpa_change": {
+      "address": "0x10069f27c",
+      "length": 24,
+      "sha256": "69d668faf63fa55fb907a3454d7af55828f00dd750e1163977413db6dd2f7485"
+    },
+    "cpa_commit": {
+      "address": "0x10069f294",
+      "length": 488,
+      "sha256": "8df918adc0d31b8ec0c438196d9740fdcb76f3e8ed6e6bf02db215bbbb52ea08"
+    },
+    "kpa_change": {
+      "address": "0x1006e0bd8",
+      "length": 24,
+      "sha256": "523e94fc9c16190c6ef30656047a02351c8b524f2e11c61c92ffdc6ebe516efa"
+    },
+    "kpa_commit": {
+      "address": "0x1006e0bf0",
+      "length": 488,
+      "sha256": "efffef67de1ae35178cfdaf5b165ef45d515cea97ac91261efe88e3603c5881e"
+    },
+    "vfa_change": {
+      "address": "0x1006c1484",
+      "length": 24,
+      "sha256": "6a257a9bcda6abe0aef7d66d6f52b1961b8c9b2a022f1dc3640a06e9a2f10363"
+    },
+    "vfa_commit": {
+      "address": "0x1006c149c",
+      "length": 488,
+      "sha256": "2a8243f8ddb8759243e9b84b95fe9512d4cd8c56abedf4382d16b32d8682668d"
+    },
+    "cpa_constructor": {
+      "address": "0x1006966ec",
+      "length": 96,
+      "sha256": "0700b0aac37275e4e87369d28f44e1d89d10d49249306f6cda1098db012fa3e7"
+    },
+    "kpa_constructor": {
+      "address": "0x1006cf2b8",
+      "length": 96,
+      "sha256": "60f87ab11730b70dab622499fc6e33d913dbf8e860ba8e8c84ba24e5e599be24"
+    },
+    "vfa_constructor": {
+      "address": "0x1006b2640",
+      "length": 96,
+      "sha256": "206f5b26bb5afabfa7718ba8c9a543e8e654673f811351d64ece2034fdc58841"
+    }
+  },
+  "label": "Custom Name",
+  "scope": "Static staged text edit and commit callbacks. No hardware behavior verified.",
+  "semantics": "OnChange sets a dirty flag. OnEnter checks event 0x0d, obtains the selected record index, copies up to 16 bytes into the record at offset 0x1e and calls the shared write helper. The device address and persistence behavior are not established by these callbacks.",
+  "write_helper": "0x10068e3b8",
+  "refresh": "Unresolved. Separate device identity storage must be verified.",
+  "disabled_reason": "Identity changes may persist and the wire address and restore semantics are unverified."
+}

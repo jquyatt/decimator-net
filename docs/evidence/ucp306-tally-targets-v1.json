@@ -1,0 +1,599 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "constructor": "0x1006b3d94",
+  "menu": {
+    "routine": "0x1006b9dc0",
+    "labels": [
+      "0x100828320",
+      "0x100828340",
+      "0x100828380"
+    ],
+    "rule": "Border and Tally Boxes are always added for a visible selector. Outside Safe Action is omitted when panel flag 0x54 or 0x55 is set."
+  },
+  "refresh": {
+    "routine": "0x1006bbe84",
+    "mask_read": "0x1006bd17c",
+    "semantics": "Stock refresh selects register 0x57 bit 0 when visible and idle; bit 1 is discarded.",
+    "trace": "ucp306-tally-refresh-v1.json"
+  },
+  "write": {
+    "handler": "0x1006c2aa4",
+    "semantics": "Stock writes the masked menu index as a full byte.",
+    "offline_semantics": "Preserve bits outside the mask in the fixture."
+  },
+  "refresh_projection": "Stock refresh uses bit 0. A successful write of index 2 can display Border on a later refresh. The raw register and fixture selection remain separate.",
+  "mask_rule": "Mask 1 when any panel flag at 0x54, 0x55 or 0x57 is set; otherwise 3.",
+  "visibility_gates": {
+    "evidence": "ucp306-tally-menu-gates-v1.json",
+    "rule": "At least one of 0x54, 0x55, 0x53, 0x57 and at least one of 0x54, 0x55, 0x4f, 0x50, 0x51 must be set.",
+    "short_menu": "When 0x54 or 0x55 is set, omit Outside Safe Action."
+  },
+  "scope": "Static UCP menu mapping. Physical behavior and firmware gates remain unverified.",
+  "models": {
+    "CLA": {
+      "model": "MD-HX",
+      "label": null,
+      "status": "not-present",
+      "address": null,
+      "mask": null,
+      "options": [],
+      "offline_editable": false,
+      "firmware_gate": null,
+      "hardware_evidence": "none"
+    },
+    "CLB": {
+      "model": "MD-HX",
+      "label": null,
+      "status": "not-present",
+      "address": null,
+      "mask": null,
+      "options": [],
+      "offline_editable": false,
+      "firmware_gate": null,
+      "hardware_evidence": "none"
+    },
+    "CLC": {
+      "model": "MD-HX",
+      "label": null,
+      "status": "not-present",
+      "address": null,
+      "mask": null,
+      "options": [],
+      "offline_editable": false,
+      "firmware_gate": null,
+      "hardware_evidence": "none"
+    },
+    "CLD": {
+      "model": "MD-HX",
+      "label": null,
+      "status": "not-present",
+      "address": null,
+      "mask": null,
+      "options": [],
+      "offline_editable": false,
+      "firmware_gate": null,
+      "hardware_evidence": "none"
+    },
+    "CLE": {
+      "model": "MD-HX",
+      "label": null,
+      "status": "not-present",
+      "address": null,
+      "mask": null,
+      "options": [],
+      "offline_editable": false,
+      "firmware_gate": null,
+      "hardware_evidence": "none"
+    },
+    "CLF": {
+      "model": "MX-HX",
+      "label": null,
+      "status": "not-present",
+      "address": null,
+      "mask": null,
+      "options": [],
+      "offline_editable": false,
+      "firmware_gate": null,
+      "hardware_evidence": "none"
+    },
+    "CPA": {
+      "model": "MD-CROSS",
+      "label": null,
+      "status": "not-present",
+      "address": null,
+      "mask": null,
+      "options": [],
+      "offline_editable": false,
+      "firmware_gate": null,
+      "hardware_evidence": "none"
+    },
+    "CPB": {
+      "model": "MD-CROSS 2",
+      "label": null,
+      "status": "not-present",
+      "address": null,
+      "mask": null,
+      "options": [],
+      "offline_editable": false,
+      "firmware_gate": null,
+      "hardware_evidence": "none"
+    },
+    "CPC": {
+      "model": "MD-CROSS 2",
+      "label": null,
+      "status": "not-present",
+      "address": null,
+      "mask": null,
+      "options": [],
+      "offline_editable": false,
+      "firmware_gate": null,
+      "hardware_evidence": "none"
+    },
+    "CPE": {
+      "model": "MD-CROSS 2",
+      "label": null,
+      "status": "not-present",
+      "address": null,
+      "mask": null,
+      "options": [],
+      "offline_editable": false,
+      "firmware_gate": null,
+      "hardware_evidence": "none"
+    },
+    "LXA": {
+      "model": "MD-LX",
+      "label": null,
+      "status": "not-present",
+      "address": null,
+      "mask": null,
+      "options": [],
+      "offline_editable": false,
+      "firmware_gate": null,
+      "hardware_evidence": "none"
+    },
+    "LXB": {
+      "model": "MD-LX",
+      "label": null,
+      "status": "not-present",
+      "address": null,
+      "mask": null,
+      "options": [],
+      "offline_editable": false,
+      "firmware_gate": null,
+      "hardware_evidence": "none"
+    },
+    "LXC": {
+      "model": "MD-LX",
+      "label": null,
+      "status": "not-present",
+      "address": null,
+      "mask": null,
+      "options": [],
+      "offline_editable": false,
+      "firmware_gate": null,
+      "hardware_evidence": "none"
+    },
+    "LXD": {
+      "model": "MD-LX",
+      "label": null,
+      "status": "not-present",
+      "address": null,
+      "mask": null,
+      "options": [],
+      "offline_editable": false,
+      "firmware_gate": null,
+      "hardware_evidence": "none"
+    },
+    "MQC": {
+      "model": "MD-QUAD 3",
+      "label": "Apply Tally to",
+      "status": "static-only",
+      "address": 87,
+      "mask": 1,
+      "options": [
+        {
+          "label": "Border",
+          "index": 0,
+          "code": 0,
+          "stock_refresh_index": 0,
+          "stock_refresh_label": "Border",
+          "stock_refresh_matches": true
+        },
+        {
+          "label": "Tally Boxes",
+          "index": 1,
+          "code": 1,
+          "stock_refresh_index": 1,
+          "stock_refresh_label": "Tally Boxes",
+          "stock_refresh_matches": true
+        }
+      ],
+      "offline_editable": true,
+      "firmware_gate": "unverified",
+      "hardware_evidence": "none"
+    },
+    "MQD": {
+      "model": "DMON-QUAD",
+      "label": "Apply Tally to",
+      "status": "static-only",
+      "address": 87,
+      "mask": 1,
+      "options": [
+        {
+          "label": "Border",
+          "index": 0,
+          "code": 0,
+          "stock_refresh_index": 0,
+          "stock_refresh_label": "Border",
+          "stock_refresh_matches": true
+        },
+        {
+          "label": "Tally Boxes",
+          "index": 1,
+          "code": 1,
+          "stock_refresh_index": 1,
+          "stock_refresh_label": "Tally Boxes",
+          "stock_refresh_matches": true
+        }
+      ],
+      "offline_editable": true,
+      "firmware_gate": "unverified",
+      "hardware_evidence": "none"
+    },
+    "MDA": {
+      "model": "DMON-4S",
+      "label": null,
+      "status": "not-present",
+      "address": null,
+      "mask": null,
+      "options": [],
+      "offline_editable": false,
+      "firmware_gate": null,
+      "hardware_evidence": "none"
+    },
+    "MDB": {
+      "model": "DMON-4S",
+      "label": null,
+      "status": "not-present",
+      "address": null,
+      "mask": null,
+      "options": [],
+      "offline_editable": false,
+      "firmware_gate": null,
+      "hardware_evidence": "none"
+    },
+    "VFA": {
+      "model": "DMON-6S",
+      "label": "Apply Tally to",
+      "status": "static-only",
+      "address": 87,
+      "mask": 3,
+      "options": [
+        {
+          "label": "Border",
+          "index": 0,
+          "code": 0,
+          "stock_refresh_index": 0,
+          "stock_refresh_label": "Border",
+          "stock_refresh_matches": true
+        },
+        {
+          "label": "Outside Safe Action",
+          "index": 1,
+          "code": 1,
+          "stock_refresh_index": 1,
+          "stock_refresh_label": "Outside Safe Action",
+          "stock_refresh_matches": true
+        },
+        {
+          "label": "Tally Boxes",
+          "index": 2,
+          "code": 2,
+          "stock_refresh_index": 0,
+          "stock_refresh_label": "Border",
+          "stock_refresh_matches": false
+        }
+      ],
+      "offline_editable": true,
+      "firmware_gate": "unverified",
+      "hardware_evidence": "none"
+    },
+    "VFB": {
+      "model": "DMON-6S",
+      "label": "Apply Tally to",
+      "status": "static-only",
+      "address": 87,
+      "mask": 3,
+      "options": [
+        {
+          "label": "Border",
+          "index": 0,
+          "code": 0,
+          "stock_refresh_index": 0,
+          "stock_refresh_label": "Border",
+          "stock_refresh_matches": true
+        },
+        {
+          "label": "Outside Safe Action",
+          "index": 1,
+          "code": 1,
+          "stock_refresh_index": 1,
+          "stock_refresh_label": "Outside Safe Action",
+          "stock_refresh_matches": true
+        },
+        {
+          "label": "Tally Boxes",
+          "index": 2,
+          "code": 2,
+          "stock_refresh_index": 0,
+          "stock_refresh_label": "Border",
+          "stock_refresh_matches": false
+        }
+      ],
+      "offline_editable": true,
+      "firmware_gate": "unverified",
+      "hardware_evidence": "none"
+    },
+    "VLA": {
+      "model": "DMON-12S",
+      "label": "Apply Tally to",
+      "status": "static-only",
+      "address": 87,
+      "mask": 3,
+      "options": [
+        {
+          "label": "Border",
+          "index": 0,
+          "code": 0,
+          "stock_refresh_index": 0,
+          "stock_refresh_label": "Border",
+          "stock_refresh_matches": true
+        },
+        {
+          "label": "Outside Safe Action",
+          "index": 1,
+          "code": 1,
+          "stock_refresh_index": 1,
+          "stock_refresh_label": "Outside Safe Action",
+          "stock_refresh_matches": true
+        },
+        {
+          "label": "Tally Boxes",
+          "index": 2,
+          "code": 2,
+          "stock_refresh_index": 0,
+          "stock_refresh_label": "Border",
+          "stock_refresh_matches": false
+        }
+      ],
+      "offline_editable": true,
+      "firmware_gate": "unverified",
+      "hardware_evidence": "none"
+    },
+    "VLB": {
+      "model": "DMON-12S",
+      "label": "Apply Tally to",
+      "status": "static-only",
+      "address": 87,
+      "mask": 3,
+      "options": [
+        {
+          "label": "Border",
+          "index": 0,
+          "code": 0,
+          "stock_refresh_index": 0,
+          "stock_refresh_label": "Border",
+          "stock_refresh_matches": true
+        },
+        {
+          "label": "Outside Safe Action",
+          "index": 1,
+          "code": 1,
+          "stock_refresh_index": 1,
+          "stock_refresh_label": "Outside Safe Action",
+          "stock_refresh_matches": true
+        },
+        {
+          "label": "Tally Boxes",
+          "index": 2,
+          "code": 2,
+          "stock_refresh_index": 0,
+          "stock_refresh_label": "Border",
+          "stock_refresh_matches": false
+        }
+      ],
+      "offline_editable": true,
+      "firmware_gate": "unverified",
+      "hardware_evidence": "none"
+    },
+    "VPA": {
+      "model": "DMON-16S",
+      "label": "Apply Tally to",
+      "status": "static-only",
+      "address": 87,
+      "mask": 3,
+      "options": [
+        {
+          "label": "Border",
+          "index": 0,
+          "code": 0,
+          "stock_refresh_index": 0,
+          "stock_refresh_label": "Border",
+          "stock_refresh_matches": true
+        },
+        {
+          "label": "Outside Safe Action",
+          "index": 1,
+          "code": 1,
+          "stock_refresh_index": 1,
+          "stock_refresh_label": "Outside Safe Action",
+          "stock_refresh_matches": true
+        },
+        {
+          "label": "Tally Boxes",
+          "index": 2,
+          "code": 2,
+          "stock_refresh_index": 0,
+          "stock_refresh_label": "Border",
+          "stock_refresh_matches": false
+        }
+      ],
+      "offline_editable": true,
+      "firmware_gate": "unverified",
+      "hardware_evidence": "none"
+    },
+    "VPB": {
+      "model": "DMON-16S",
+      "label": "Apply Tally to",
+      "status": "static-only",
+      "address": 87,
+      "mask": 3,
+      "options": [
+        {
+          "label": "Border",
+          "index": 0,
+          "code": 0,
+          "stock_refresh_index": 0,
+          "stock_refresh_label": "Border",
+          "stock_refresh_matches": true
+        },
+        {
+          "label": "Outside Safe Action",
+          "index": 1,
+          "code": 1,
+          "stock_refresh_index": 1,
+          "stock_refresh_label": "Outside Safe Action",
+          "stock_refresh_matches": true
+        },
+        {
+          "label": "Tally Boxes",
+          "index": 2,
+          "code": 2,
+          "stock_refresh_index": 0,
+          "stock_refresh_label": "Border",
+          "stock_refresh_matches": false
+        }
+      ],
+      "offline_editable": true,
+      "firmware_gate": "unverified",
+      "hardware_evidence": "none"
+    },
+    "MPA": {
+      "model": "DMON-16SL",
+      "label": null,
+      "status": "not-present",
+      "address": null,
+      "mask": null,
+      "options": [],
+      "offline_editable": false,
+      "firmware_gate": null,
+      "hardware_evidence": "none"
+    },
+    "MPB": {
+      "model": "DMON-16SL",
+      "label": null,
+      "status": "not-present",
+      "address": null,
+      "mask": null,
+      "options": [],
+      "offline_editable": false,
+      "firmware_gate": null,
+      "hardware_evidence": "none"
+    },
+    "KPA": {
+      "model": "12G-CROSS",
+      "label": null,
+      "status": "not-present",
+      "address": null,
+      "mask": null,
+      "options": [],
+      "offline_editable": false,
+      "firmware_gate": null,
+      "hardware_evidence": "none"
+    },
+    "KPB": {
+      "model": "12G-CROSS",
+      "label": null,
+      "status": "not-present",
+      "address": null,
+      "mask": null,
+      "options": [],
+      "offline_editable": false,
+      "firmware_gate": null,
+      "hardware_evidence": "none"
+    },
+    "OAA": {
+      "model": "MC-DMON-9S",
+      "label": "Apply Tally to",
+      "status": "static-only",
+      "address": 87,
+      "mask": 3,
+      "options": [
+        {
+          "label": "Border",
+          "index": 0,
+          "code": 0,
+          "stock_refresh_index": 0,
+          "stock_refresh_label": "Border",
+          "stock_refresh_matches": true
+        },
+        {
+          "label": "Outside Safe Action",
+          "index": 1,
+          "code": 1,
+          "stock_refresh_index": 1,
+          "stock_refresh_label": "Outside Safe Action",
+          "stock_refresh_matches": true
+        },
+        {
+          "label": "Tally Boxes",
+          "index": 2,
+          "code": 2,
+          "stock_refresh_index": 0,
+          "stock_refresh_label": "Border",
+          "stock_refresh_matches": false
+        }
+      ],
+      "offline_editable": true,
+      "firmware_gate": "unverified",
+      "hardware_evidence": "none"
+    },
+    "OBA": {
+      "model": "MC-DMON-QUAD",
+      "label": "Apply Tally to",
+      "status": "ambiguous",
+      "address": 87,
+      "mask": 1,
+      "options": [
+        {
+          "label": "Border",
+          "index": 0,
+          "code": 0,
+          "stock_refresh_index": 0,
+          "stock_refresh_label": "Border",
+          "stock_refresh_matches": true
+        },
+        {
+          "label": "Outside Safe Action",
+          "index": 1,
+          "code": 1,
+          "stock_refresh_index": 1,
+          "stock_refresh_label": "Outside Safe Action",
+          "stock_refresh_matches": true
+        },
+        {
+          "label": "Tally Boxes",
+          "index": 2,
+          "code": 0,
+          "stock_refresh_index": 0,
+          "stock_refresh_label": "Border",
+          "stock_refresh_matches": false
+        }
+      ],
+      "offline_editable": false,
+      "firmware_gate": "unverified",
+      "hardware_evidence": "none"
+    }
+  }
+}

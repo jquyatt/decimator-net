@@ -30,8 +30,9 @@ MIME = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
 
 
 class SnapshotStore:
-    def __init__(self, fixture=None):
+    def __init__(self, fixture=None, ucp_session=None):
         self.fixture = fixture
+        self.ucp_session = ucp_session
         self.lock = threading.Lock()
         self.usb_lock = threading.RLock()
         self.known = {}
@@ -39,13 +40,16 @@ class SnapshotStore:
 
     def refresh(self):
         with self.usb_lock:
-            if self.fixture:
+            if self.ucp_session:
+                from .ucp_web import fixture_status
+                snapshot = fixture_status(self.ucp_session)
+            elif self.fixture:
                 snapshot = json.loads(self.fixture.read_text(encoding="utf-8"))
             else:
                 with self.lock:
                     known = dict(self.known)
-                snapshot = poll(known)
-            snapshot["source"] = "fixture" if self.fixture else "usb"
+                snapshot = poll(known, expanded=True)
+            snapshot["source"] = "ucp-offline-fixture" if self.ucp_session else "fixture" if self.fixture else "usb"
             with self.lock:
                 self.snapshot = snapshot
                 self.known = {device["serial"]: device for device in snapshot["devices"]}
@@ -54,6 +58,14 @@ class SnapshotStore:
         with self.lock:
             return self.snapshot
 
+    def change_ucp_fixture(self, serial, field, value):
+        if not self.ucp_session:
+            raise ValueError("UCP controls can only be changed in explicit offline fixture mode")
+        with self.usb_lock:
+            result = self.ucp_session.change(serial, field, value)
+            self.refresh()
+            return result
+
     def export_profile(self, serial):
         device = next((item for item in self.get().get("devices", []) if item.get("serial") == serial), None)
         if not device or not device.get("online"):
@@ -61,8 +73,11 @@ class SnapshotStore:
         return export_profile(device)
 
     def apply_control(self, path, serial, value):
-        if self.fixture:
+        if self.fixture or self.ucp_session:
             raise ValueError("fixture preview cannot write to hardware")
+        if ((path.startswith("/api/hx/") and serial[:3] not in {"CLD", "CLE"})
+                or (path.startswith("/api/lx/") and serial[:3] not in {"LXA", "LXB", "LXC", "LXD"})):
+            raise ValueError("legacy controls are not available for this model")
         actions = {
             "/api/lx/output-mode": set_lx_output_mode,
             "/api/hx/hdmi-output-source": set_hx_hdmi_output_source,
@@ -128,7 +143,7 @@ class SnapshotStore:
         return result
 
     def apply_profile(self, serial, profile):
-        if self.fixture:
+        if self.fixture or self.ucp_session:
             raise ValueError("fixture preview cannot write to hardware")
         if (not isinstance(profile, dict) or profile.get("format") != "decimator-net-profile"
                 or type(profile.get("version")) is not int or profile["version"] != 1):
@@ -285,6 +300,15 @@ def api_token_from_environment(environ=None):
 def handler_for(store, api_token=None):
     class Handler(BaseHTTPRequestHandler):
         def authorize_api(self, path):
+            if store.ucp_session:
+                # Prevent an arbitrary DNS-rebound host from reaching local fixture data.
+                try:
+                    host = urlsplit("//" + self.headers.get("Host", "")).hostname or ""
+                except ValueError:
+                    host = ""
+                if not is_loopback_host(host):
+                    self.respond(b'{"error":"fixture host must be loopback"}', "application/json", 403)
+                    return False
             if not path.startswith("/api/") or not api_token:
                 return True
             supplied = self.headers.get("Authorization", "")
@@ -305,6 +329,24 @@ def handler_for(store, api_token=None):
         def do_POST(self):
             path = urlsplit(self.path).path
             if not self.authorize_api(path):
+                return
+            if path == "/api/ucp/fixture/control":
+                # Same-origin browser or non-browser local clients only, even with a token.
+                origin = self.headers.get("Origin")
+                if (origin and origin != "http://" + self.headers.get("Host", "")
+                        or self.headers.get_content_type() != "application/json"):
+                    self.respond(b'{"error":"same-origin JSON requests only"}', "application/json", 403)
+                    return
+                try:
+                    length = int(self.headers.get("Content-Length", "0"))
+                    if not 0 < length <= 4096:
+                        raise ValueError("invalid request length")
+                    data = json.loads(self.rfile.read(length))
+                    result = store.change_ucp_fixture(data["serial"], data["field"], data["value"])
+                except (ValueError, KeyError, TypeError, RuntimeError) as exc:
+                    self.respond(json.dumps({"error": str(exc)}).encode(), "application/json", 400)
+                    return
+                self.respond(json.dumps(result).encode(), "application/json")
                 return
             if path == "/api/profile/apply":
                 if (self.headers.get("Content-Type", "").split(";", 1)[0].strip() != "application/json"
@@ -374,7 +416,7 @@ def handler_for(store, api_token=None):
             if path == "/":
                 path = "/index.html"
             if path not in {"/index.html", "/style.css", "/app.js", "/squashed-spider.svg",
-                            "/md-hx-observed-defaults.json", "/md-lx-observed-defaults.json"}:
+                            "/md-hx-observed-defaults.json", "/md-lx-observed-defaults.json", "/ucp-web.js", "/connection-status.js"}:
                 self.send_error(404)
                 return
             target = STATIC / path.lstrip("/")
@@ -417,7 +459,13 @@ def main(argv=None):
     parser.add_argument("--port", type=int, default=8765, help="HTTP port (default: 8765)")
     parser.add_argument("--interval", type=float, default=2.0, help="USB poll interval in seconds")
     parser.add_argument("--fixture", type=Path, help="JSON snapshot for UI development without USB")
+    from .ucp_fixture import add_fixture_args, load_fixture_session
+    add_fixture_args(parser, required=False)
     args = parser.parse_args(argv)
+    if args.fixture and args.image:
+        parser.error("--fixture and --image are mutually exclusive")
+    if not args.image and (args.layout or args.layout_catalog or args.identity_eeprom):
+        parser.error("UCP layout and identity fixtures require --image")
     if args.interval <= 0:
         parser.error("--interval must be positive")
     try:
@@ -433,12 +481,15 @@ def main(argv=None):
         validate_api_binding(args.host, api_token)
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
-    if not args.fixture:
+    if args.image and not is_loopback_host(args.host):
+        parser.error("--image fixture mode requires loopback binding")
+    session = load_fixture_session(args, parser) if args.image else None
+    if not args.fixture and not session:
         apply_decimctl_04_fixes()
-    store = SnapshotStore(args.fixture)
+    store = SnapshotStore(args.fixture, session)
     for attempt in range(3):
         store.refresh()
-        if args.fixture or store.get()["devices"] or attempt == 2:
+        if args.fixture or session or store.get()["devices"] or attempt == 2:
             break
         time.sleep(0.5)
     server = ThreadingHTTPServer((args.host, args.port), handler_for(store, api_token))

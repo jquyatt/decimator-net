@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "scope": "Static ARM64 GPI Configuration UI and write trace. Hardware effects and firmware gates are unverified. Keep writes disabled.",
+  "ranges": {
+    "constructor": {
+      "address": "0x1006b91ac",
+      "length": 152,
+      "sha256": "4f8632a934a0ee24fa9e5c383d21127a0932e243c3652d517175f7b9539e3ae2"
+    },
+    "menu_refresh": {
+      "address": "0x1006bb9c4",
+      "length": 1184,
+      "sha256": "1cac67be18cd7eab62beb7aa2ec39cde9547e78e7fd14aeb933e47835a7dee57"
+    },
+    "readback": {
+      "address": "0x1006beea0",
+      "length": 188,
+      "sha256": "0ceae2410875de862842424e73647ca37d2633ec3790fa3dc46c670c244dfc96"
+    },
+    "write": {
+      "address": "0x1006cd268",
+      "length": 320,
+      "sha256": "ee0d6dccd1d76b9df6ec47b754ccfc4d6ca02c683a6f00ab074325b0d66f8173"
+    },
+    "model_flags": {
+      "address": "0x1006bbfac",
+      "length": 120,
+      "sha256": "05ce7aba8fc10967be36308d46887ef9f975b6e7f11fb850afd27d582a2c9e85"
+    }
+  },
+  "label": "GPI Configuration",
+  "tooltip": "Enable the Function of the GPI Pin by connecting it to Ground",
+  "constructor": "0x1006b91e8",
+  "handler": "0x1006cd268",
+  "write_call": "0x1006cd360",
+  "refresh": "0x1006beea0",
+  "register": 86,
+  "write_length": 1,
+  "stock_write": "Writes the selected index masked to 1 or 3 as a full byte when changed. No adjacent-bit merge is visible.",
+  "visibility": {
+    "count4_variants": [
+      0,
+      2
+    ],
+    "count12_variants": [
+      0,
+      1
+    ],
+    "count16_variants": [
+      0
+    ]
+  },
+  "three_choice_args": [
+    16,
+    0
+  ],
+  "other_visible_choices": 2,
+  "three_choices": 3,
+  "menu_evidence": "The refresh generates sequential numeric entries, two for flags 0x54/0x55/0x50 and three for flag 0x51. The handler masks to 1 or 3 respectively.",
+  "limitations": [
+    "Numeric menu entries do not establish the electrical function of each setting.",
+    "No hardware readback or firmware gate has been verified.",
+    "Hidden or unverified settings remain disabled."
+  ]
+}

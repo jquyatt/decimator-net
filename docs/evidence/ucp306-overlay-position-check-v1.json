@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "range": [
+    "0x1006b0de4",
+    "0x1006b1084"
+  ],
+  "range_sha256": "99f4ba897ae8ed37242348b7436fee4d3057c4d3ad7860428c7826c3d50c6b4e",
+  "windows_checked": 3250,
+  "differences": 0,
+  "scope": "Isolated native overlay position clamp across four frame modes."
+}

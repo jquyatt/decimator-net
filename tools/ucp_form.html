@@ -1,0 +1,248 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>UCP · Form inspector</title>
+<style>
+*{box-sizing:border-box}body{background:#141619;color:#eeeff2;font:14px system-ui;margin:auto;max-width:1320px;padding:22px}
+header,nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:23px;margin:0}
+p,small{color:#b8bfc8}button,select,input{font:inherit;background:#272b32;color:inherit;border:1px solid #494e56;border-radius:5px;padding:8px;cursor:pointer}
+button:hover,button:focus{border-color:#f17869;background:#383d47}main{display:grid;grid-template-columns:minmax(730px,2fr) minmax(270px,1fr);gap:18px}
+section,aside{background:#1d2025;border:1px solid #393d44;border-radius:9px;padding:14px;overflow:auto}
+#form{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#list,#nodes{overflow:auto;height:390px;margin-top:12px}
+#list div{display:flex;padding:8px;gap:18px;border-bottom:1px solid #34383e}code{color:#e99585}
+#nodes button{width:100%;text-align:left;margin-bottom:3px}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#c8dfea}
+#image{max-width:100%}summary{cursor:pointer}details{position:relative}details div{position:absolute;z-index:5;background:#23262b;padding:8px;width:260px}details button{width:100%;text-align:left}
+@media(max-width:1060px){main{display:block}aside{margin-top:12px}}
+</style>
+<header><h1>UCP <small> / ARM 3.0.6</small></h1><strong>Offline form inspector</strong></header>
+<p>Component inventory. Select a component to inspect its properties. Device commands are inactive.</p>
+<main><section><nav id="menu"></nav><div id="form"></div>
+<h2>Runtime strings</h2>
+<nav><select id="family" aria-label="String neighborhood"><option value="all">All regions</option><option value="CPA">CPA · HX / LX / CROSS</option><option value="VFA">VFA · QUAD / DMON</option><option value="KPA">KPA · 12G-CROSS</option><option value="other">Other</option></select><input id="query" type="search" placeholder="Search labels or options" aria-label="Search strings"><span id="count"></span></nav>
+<p>Regions group nearby strings by address. Shared options and device-specific visibility require runtime verification.</p>
+<div id="list"></div></section><aside><b id="title"></b><pre id="props"></pre><h3 id="tree"></h3><div id="nodes"></div></aside></main>
+<script>
+const data=/*DATA*/, $=id=>document.getElementById(id);
+function add(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
+function inspect(n){
+ $('title').textContent=n.name||n.kind;
+ $('props').textContent=n.kind+' · 0x'+n.offset.toString(16)+'\n'+JSON.stringify(n.props,null,2);
+}
+$('tree').textContent=data.nodes.length+' form components';
+for(const n of data.nodes){
+ const p=n.props, label=(p.Text||n.name||n.kind).replaceAll('&','');
+ const btn=add($('nodes'),'button',n.name||label);btn.onclick=()=>inspect(n);
+ if(n.parent==='MenuBar1'){
+  const d=add($('menu'),'details','');add(d,'summary',label);const panel=add(d,'div','');
+  for(const item of data.nodes.filter(c=>c.parent===n.name)){
+   add(panel,'button',item.props.Text.replaceAll('&','')).onclick=()=>{inspect(item);d.open=false}
+  }
+ }
+ if(!['MFScaledLayout','DevicesGroupBox'].includes(n.parent))continue;
+ add($('form'),'button',label).onclick=()=>inspect(n);
+}
+function draw(){
+ $('list').replaceChildren();let count=0;
+ for(const [a,s] of data.strings){
+  const group=a<0x81e31c?'other':a<0x82417c?'CPA':a<0x82adbc?'VFA':a<0x8311ac?'KPA':'other';
+  if($('family').value!=='all'&&$('family').value!==group||!s.toLowerCase().includes($('query').value.toLowerCase()))continue;
+  const row=add($('list'),'div','');add(row,'code','0x'+a.toString(16));add(row,'span',s);count++
+ }
+ $('count').textContent=count+' entries'
+}
+$('query').oninput=draw;$('family').onchange=draw;draw();inspect(data.nodes[0])
+</script><style>
+#dynamic{margin-top:18px}
+#geometry{max-width:760px;margin:16px auto}
+#canvas{position:relative;aspect-ratio:16/9;background:#0c1015;overflow:hidden}
+#canvas button{position:absolute;border:2px solid #82b1c8;background:#204456cc;border-radius:0;white-space:pre-line;overflow:hidden}
+#canvas button:focus{border-color:#ff9584;background:#5f302bcc}
+#geometry input{width:86px;margin:5px}#dynamic nav{gap:6px}#dynamic button.active{background:#8c322d;border-color:#eb786b}
+#panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:6px;margin:12px 0}
+.field{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#26292e;border-radius:5px;padding:9px;min-height:44px}
+.field select,.field input{max-width:55%}.field small{font:11px monospace}.field label{display:flex;align-items:center;gap:3px}
+.field span{display:flex;flex-wrap:wrap;gap:6px}.field button{padding:4px 7px}
+</style>
+<section id="dynamic"><header><h2>Device panels</h2><select id="model" aria-label="Model family preview"></select></header>
+<p id="scope"></p><nav id="tabs"></nav><div id="geometry" hidden></div><div id="panel"></div><pre id="site"></pre></section>
+<script>
+document.querySelector('main').before($('dynamic'));
+for(const [prefix,v] of Object.entries(data.variants)){
+ const option=add($('model'),'option',v.model+' · '+prefix);option.value=prefix
+}
+function address(n){return '0x'+(4294967296+n).toString(16)}
+function describe(c){
+ const lines=[c.kind+' at '+address(c.pc)];
+ if(c.field)lines.push(c.field+(c.value?' · '+c.value:''));
+ if(c.layout_writer){
+ const start=data.variants[$('model').value].args[0]===4?0x1f3:0x220;
+ const delta=({0x6b5344:0,0x6b53b8:11,0x6b542c:22})[c.pc];
+ lines.push('Layout buffer · bit '+(start+delta)+' · width '+(delta===22?6:11));
+ lines.push('SPI layout writer '+address(c.layout_writer));
+ }
+ if(c.window!==undefined){
+ const w=c.window, reg=({0x6b5ecc:0x38+(w>>1),0x6b6190:0x63+(w>>3),0x6b6204:0x100+16*w,0x6b6280:0x40+w,0x6b62fc:0x300+(w>>3),0x6b82ec:10+(w>>3),0x6b8348:12+(w>>3)})[c.pc];
+ lines.push('Window '+(w+1)+(reg===undefined?'':' · register 0x'+reg.toString(16)))
+ const graticule=({0x6b79d4:0,0x6b7a30:1,0x6b7a8c:2})[c.pc];
+ if(graticule!==undefined)lines.push('Register 0x'+(0x69+2*graticule+(w>>3)).toString(16)+' · bit '+(w&7));
+ if(c.pc>=0x6b7c10&&c.pc<=0x6b7fac&&(c.pc-0x6b7c10)%0x84===0){
+ const offset=(c.pc-0x6b7c10)/0x84;
+ lines.push('Register 0x'+(0x80+8*w+offset).toString(16)+' · half-percent units');
+ }
+ }
+ if(c.register!==undefined)lines.push('Register 0x'+c.register.toString(16));
+ if(c.mask!==undefined)lines.push('Mask 0x'+c.mask.toString(16));
+ if(c.handler)lines.push('Candidate event handler '+address(c.handler));
+ for(const a of c.calls||[]){
+ const [r,n]=data.writes[a]||[],[x,y]=data.expressions[a]||[],reg=r||x,len=n||y;lines.push('Write at '+address(a)+' · register '+(reg||'computed')+' · length '+(len||'computed'))
+ }
+ $('site').textContent=lines.join('\n')
+}
+function geometry(enabled){
+ const root=$('geometry');root.replaceChildren();root.hidden=!enabled;if(!enabled)return;
+ add(root,'h3','DMON-QUAD · Layout 2 · 1920 × 1080');
+ add(root,'p','Synthetic four-window example. Select a window to edit its bounds locally.');
+ const canvas=add(root,'div','');canvas.id='canvas';
+ const editor=add(root,'nav','');
+ let boxes=data.example.windows.map(w=>({...w}));
+ function show(index){
+ editor.replaceChildren();
+ const box=boxes[index];add(editor,'b','Window '+(index+1));
+ for(const [key,max] of Object.entries({x:1920,y:1080,width:1920,height:1080})){
+ const label=add(editor,'label',key), input=add(label,'input','');
+ input.type='number';input.min=['x','y'].includes(key)?0:1;input.max=max;input.value=box[key];
+ input.onchange=()=>{
+ const next={...box,[key]:input.valueAsNumber};
+ if(!input.checkValidity()||!Number.isInteger(next[key])||next.x+next.width>1920||next.y+next.height>1080){input.value=box[key];return}
+ box[key]=next[key];paint()
+ }
+ }
+ add(editor,'button','Reset layout').onclick=()=>{boxes=data.example.windows.map(w=>({...w}));paint();show(0)}
+ }
+ function paint(){
+ canvas.replaceChildren();boxes.forEach((b,i)=>{
+ const tile=add(canvas,'button','Window '+(i+1)+'\n'+b.width+' × '+b.height);
+ Object.assign(tile.style,{left:b.x/19.2+'%',top:b.y/10.8+'%',width:b.width/19.2+'%',height:b.height/10.8+'%'});
+ tile.onclick=()=>show(i)
+ })
+ }
+ paint();show(0)
+}
+function renderPanel(rows){
+ geometry($('model').value==='MQD' && rows[0]?.tab==='Layouts');
+ $('panel').replaceChildren();$('site').textContent='Select a field to inspect its construction site.';
+ let field=null;
+ const variant=data.variants[$('model').value];
+ const copies=variant.family==='VFA'?variant.args[0]:1;
+ const loops=[[0x6b4750,0x6b49d4],[0x6b4da8,0x6b4ef8],[0x6b5304,0x6b542c],[0x6b5e90,0x6b5ecc],[0x6b6158,0x6b62fc],[0x6b6788,0x6b694c],[0x6b7990,0x6b7fac],[0x6b82a8,0x6b8348]];
+ const expanded=[];
+ for(let i=0;i<rows.length;i++){
+ const loop=loops.find(([a])=>a===rows[i].pc);
+ if(!loop){
+ const site=rows[i];
+ if(site.pc>=0x6b94b0&&site.pc<=0x6b961c&&!variant.panel_timers)continue;
+ if(site.pc>=0x6b2eb8&&site.pc<=0x6b33c0&&!variant.test_pattern)continue;
+ if([0x6b3424,0x6b3490].includes(site.pc)&&!variant.output_3g)continue;
+ const prefix=$('model').value,individual=['MDA','MDB'].includes(prefix);
+ if(site.pc===0x6b70c0||site.pc===0x6b7184){
+ expanded.push({...site,calls:[site.pc===0x6b70c0?0x6ca958:0x6cab34],range:[0,100,0.5]});
+ continue
+ }
+ if(site.pc===0x6b361c){
+ expanded.push({...site,options:variant.formats.map(([code,label])=>label+' (0x'+code.toString(16)+')')});
+ continue
+ }
+ if(site.pc===0x6b29a0||site.pc===0x6b2b40)continue;
+ if(site.pc===0x6b29f8){
+ if(!['OAA','OBA'].includes(prefix)){
+ expanded.push({pc:0x6b29a0,kind:'Label',text:'HDMI Output Type'});
+ expanded.push({...site,register:0x30});
+ if(individual)for(let output=1;output<=4;output++){
+ expanded.push({pc:0x6b29a0,kind:'Label',text:'HDMI Output '+output+' Type'});
+ expanded.push({...site,register:0x1f+output});
+ }
+ }
+ continue
+ }
+ if(site.pc===0x6b2be4){
+ if(individual)for(let output=1;output<=4;output++){
+ expanded.push({pc:0x6b2b40,kind:'Label',text:'HDMI Output '+output+' Source'});
+ expanded.push({...site,register:0x1f+output,calls:[0x6c19ac],radioGroup:'hdmi-source-'+output});
+ }
+ continue
+ }
+ if([0x6b2ce0,0x6b2d4c,0x6b2dd8,0x6b2e2c].includes(site.pc)&&!individual)continue;
+ expanded.push(site);continue
+ }
+ const end=rows.findIndex(c=>c.pc===loop[1]);
+ if(end<i){expanded.push(rows[i]);continue}
+ for(let w=0;w<copies;w++){
+ for(const c of rows.slice(i,end+1)){
+ const copy={...c,window:w};
+ if(c.pc===loop[0])copy.text='Window '+(w+1);
+ if(c.pc===0x6b5ecc){copy.options=Array.from({length:copies},(_,i)=>'Input '+(i+1));copy.calls=[0x6c8bf0]}
+ if(c.pc===0x6b6818||c.pc===0x6b694c){
+ const packed=copies===4||copies===16;
+ copy.options=Array.from({length:packed?3:5},(_,i)=>'Code '+i);
+ copy.register=0x70+(packed?w>>1:w);
+ copy.calls=[0x6ca020];
+ }
+ if(c.pc===0x6b6190)copy.calls=[0x6c8eb8];
+ if(c.pc===0x6b6204)copy.calls=[0x6c90d8];
+ if(c.pc===0x6b6280)copy.calls=[0x6c921c];
+ if([0x6b79d4,0x6b7a30,0x6b7a8c].includes(c.pc))copy.calls=[0x6cb8b4];
+ if([0x6b7ae4,0x6b7b44,0x6b7ba4].includes(c.pc))copy.calls=[0x6cbed0];
+ if(c.pc>=0x6b7c10&&c.pc<=0x6b7fac&&(c.pc-0x6b7c10)%0x84===0){
+ copy.calls=[0x6cc1b4];copy.range=[0,100,0.5];
+ }
+ if(c.pc===0x6b82ec||c.pc===0x6b8348)copy.calls=[0x6cc680];
+ expanded.push(copy)
+ }
+ }
+ i=end
+ }
+ for(const site of expanded){
+ const c=site.pc===0x6b3d94?{...site,options:variant.tally_targets,calls:[0x6c2b9c]}:site;
+ if((c.pc===0x6b3d60||c.pc===0x6b3d94)&&!variant.tally_targets?.length)continue;
+ if(!field||c.kind==='Label')field=add($('panel'),'div','');
+ field.className='field';field.title=c.kind+' '+address(c.pc);
+ field.onclick=()=>describe(c);
+ if(c.kind==='Label'){add(field,'div',c.text||'Dynamic label');continue}
+ if(c.field)add(field,'small',c.field+(c.value?' · '+c.value:''));
+ const caption=({0x6b6818:'Pairs on Left',0x6b694c:'Pairs on Right',0x6b6190:'Enable',0x6b6204:'UMD text',0x6b6280:'TSL address',0x6b79d4:'Anamorphic enable',0x6b7a30:'Letterbox enable',0x6b7a8c:'Pillarbox enable',0x6b82ec:'Horizontal',0x6b8348:'Vertical',0x6b4790:'Right margin',0x6b4804:'Bottom margin',0x6b4878:'X',0x6b48ec:'Y',0x6b4960:'Border X',0x6b49d4:'Border Y',0x6b4de8:'X',0x6b4e64:'Y',0x6b4ef8:'Size',0x6b5344:'Tally X',0x6b53b8:'Tally Y',0x6b542c:'Tally size'})[c.pc];
+ if(caption)add(field,'small','W'+(c.window+1)+' · '+caption);
+ if(c.pc>=0x6b7c10&&c.pc<=0x6b7fac&&(c.pc-0x6b7c10)%0x84===0){
+ const i=(c.pc-0x6b7c10)/0x84;
+ add(field,'small','Row '+(c.window+1)+' · Rectangle '+(1+(i>>2))+' · '+['X start','Y start','X end','Y end'][i%4]);
+ }
+ const label=field.firstChild?.textContent||c.text||c.kind;
+ if(c.kind==='ComboBox'){
+ const s=add(field,'select','');s.setAttribute('aria-label',label);
+ add(s,'option','—');c.options.forEach((v,i)=>add(s,'option',v||'Option '+i));
+ }else if(c.kind==='RadioButton'){
+ const group=add(field,'span','');
+ c.options.forEach((v,i)=>{const l=add(group,'label',v||String(i));const input=add(l,'input','');input.type='radio';input.name=c.radioGroup||String(c.pc)+(c.window===undefined?'':'-'+c.window)})
+ }else if(c.kind==='Button'){add(field,'button',c.text||'Dynamic button')}
+ else{
+ const input=add(field,'input','');input.type=c.kind==='CheckBox'?'checkbox':c.kind==='ComboTrackBar'?'number':'text';
+ if(c.pc===0x6b6204)input.maxLength=16;
+ if(c.range)[input.min,input.max,input.step]=c.range;
+ if(c.kind==='SpinBox'){input.type='number';[input.min,input.max,input.value]=c.limits}
+ input.placeholder=c.text||'—';input.setAttribute('aria-label',label)
+ }
+ field=null
+ }
+}
+function showFamily(){
+ const variant=data.variants[$('model').value],f=variant.family, rows=data.controls.filter(c=>variant.sites.includes(c.pc) && (c.tab!=='Flip'||variant.window_flip) && (c.tab!=='A.M.'||!['MPA','MPB'].includes($('model').value)));
+ $('scope').textContent=f+' · '+address(variant.call)+' · '+(f==='VFA'?variant.args[0]+' windows · flags '+variant.args.slice(1).join(', '):'variant '+variant.args[0])+' · '+rows.length+' construction sites. Offline preview. Visibility and geometry are approximate.';
+ $('tabs').replaceChildren();
+ for(const tab of new Set(rows.map(c=>c.tab))){
+ const button=add($('tabs'),'button',tab);button.onclick=()=>{
+ for(const b of $('tabs').children)b.classList.toggle('active',b===button);
+ renderPanel(rows.filter(c=>c.tab===tab))}
+ }
+ $('tabs').firstChild.click()
+}
+$('model').onchange=showFamily;showFamily()
+</script>
+</html>

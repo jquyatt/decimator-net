@@ -1,0 +1,877 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "count_helper": {
+    "address": "0x10068b4c0",
+    "instruction": "add w8, w8, #1"
+  },
+  "scope": "Native selector labels and counts. Physical signal behavior remains unverified.",
+  "panels": {
+    "CPA": {
+      "highest_index": 53,
+      "constructor_range": [
+        "0x100697ef0",
+        "0x100698280"
+      ],
+      "sha256": "c89e9e346423821c0fe358fe46a9dea82e56a139a638d05c6c3bca56c3d6ea9b",
+      "call": "0x10069827c",
+      "handler": "0x1006a0d5c",
+      "items": [
+        {
+          "index": 0,
+          "label": "1. SMPTE HD Bars",
+          "literal": "0x10082076c"
+        },
+        {
+          "index": 1,
+          "label": "2. Bars 100/0/100/0",
+          "literal": "0x10082079c"
+        },
+        {
+          "index": 2,
+          "label": "3. Bars 100/0/75/0",
+          "literal": "0x1008207dc"
+        },
+        {
+          "index": 3,
+          "label": "4. Bars 75/0/75/0",
+          "literal": "0x10082081c"
+        },
+        {
+          "index": 4,
+          "label": "5. Bars 100% & Red",
+          "literal": "0x10082084c"
+        },
+        {
+          "index": 5,
+          "label": "6. SMPTE EG 1 Bars",
+          "literal": "0x10082088c"
+        },
+        {
+          "index": 6,
+          "label": "7. Path Equalizer & PLL",
+          "literal": "0x1008208cc"
+        },
+        {
+          "index": 7,
+          "label": "8. Square on 4:3 Monitor",
+          "literal": "0x10082090c"
+        },
+        {
+          "index": 8,
+          "label": "9. Square on 16:9 Monitor",
+          "literal": "0x10082094c"
+        },
+        {
+          "index": 9,
+          "label": "10. 5 Step Y Staircase",
+          "literal": "0x10082098c"
+        },
+        {
+          "index": 10,
+          "label": "11. 5 Step UV Staircase",
+          "literal": "0x1008209cc"
+        },
+        {
+          "index": 11,
+          "label": "12. Y Sweep",
+          "literal": "0x100820a0c"
+        },
+        {
+          "index": 12,
+          "label": "13. UV Sweep",
+          "literal": "0x100820a3c"
+        },
+        {
+          "index": 13,
+          "label": "14. Y Multiburst",
+          "literal": "0x100820a6c"
+        },
+        {
+          "index": 14,
+          "label": "15. UV Multiburst",
+          "literal": "0x100820a9c"
+        },
+        {
+          "index": 15,
+          "label": "16. Y Ramp",
+          "literal": "0x100820acc"
+        },
+        {
+          "index": 16,
+          "label": "17. UV Ramp",
+          "literal": "0x100820afc"
+        },
+        {
+          "index": 17,
+          "label": "18. Pluge",
+          "literal": "0x100820b2c"
+        },
+        {
+          "index": 18,
+          "label": "19. Convergence",
+          "literal": "0x100820b4c"
+        },
+        {
+          "index": 19,
+          "label": "20. Tartan Bars",
+          "literal": "0x100820b7c"
+        },
+        {
+          "index": 20,
+          "label": "21. 1 Field in 8 White",
+          "literal": "0x100820bac"
+        },
+        {
+          "index": 21,
+          "label": "22. White 100%",
+          "literal": "0x100820bec"
+        },
+        {
+          "index": 22,
+          "label": "23. White 75%",
+          "literal": "0x100820c1c"
+        },
+        {
+          "index": 23,
+          "label": "24. Black",
+          "literal": "0x100820c4c"
+        },
+        {
+          "index": 24,
+          "label": "25. Red",
+          "literal": "0x100820c6c"
+        },
+        {
+          "index": 25,
+          "label": "26. Yellow",
+          "literal": "0x100820c8c"
+        },
+        {
+          "index": 26,
+          "label": "27. Green",
+          "literal": "0x100820cbc"
+        },
+        {
+          "index": 27,
+          "label": "28. Blue",
+          "literal": "0x100820cdc"
+        },
+        {
+          "index": 28,
+          "label": "29. Magenta",
+          "literal": "0x100820cfc"
+        },
+        {
+          "index": 29,
+          "label": "30. Cyan",
+          "literal": "0x100820d2c"
+        },
+        {
+          "index": 30,
+          "label": "31. Zone Plate Y Static X Low",
+          "literal": "0x100820d4c"
+        },
+        {
+          "index": 31,
+          "label": "32. Zone Plate Y Static X High",
+          "literal": "0x100820d9c"
+        },
+        {
+          "index": 32,
+          "label": "33. Zone Plate Y Static Y",
+          "literal": "0x100820dec"
+        },
+        {
+          "index": 33,
+          "label": "34. Zone Plate Y Moving Left X",
+          "literal": "0x100820e2c"
+        },
+        {
+          "index": 34,
+          "label": "35. Zone Plate Y Moving Right X",
+          "literal": "0x100820e7c"
+        },
+        {
+          "index": 35,
+          "label": "36. Zone Plate Y Moving Up Y",
+          "literal": "0x100820ecc"
+        },
+        {
+          "index": 36,
+          "label": "37. Zone Plate Y Moving Down Y",
+          "literal": "0x100820f1c"
+        },
+        {
+          "index": 37,
+          "label": "38. Zone Plate Y Moving Up XY",
+          "literal": "0x100820f6c"
+        },
+        {
+          "index": 38,
+          "label": "39. Zone Plate Y Moving Down XY",
+          "literal": "0x100820fbc"
+        },
+        {
+          "index": 39,
+          "label": "40. Zone Plate Y Static C",
+          "literal": "0x10082100c"
+        },
+        {
+          "index": 40,
+          "label": "41. Zone Plate Y Moving In C",
+          "literal": "0x10082104c"
+        },
+        {
+          "index": 41,
+          "label": "42. Zone Plate Y Moving Out C",
+          "literal": "0x10082109c"
+        },
+        {
+          "index": 42,
+          "label": "43. Zone Plate UV Static X Low",
+          "literal": "0x1008210ec"
+        },
+        {
+          "index": 43,
+          "label": "44. Zone Plate UV Static X High",
+          "literal": "0x10082113c"
+        },
+        {
+          "index": 44,
+          "label": "45. Zone Plate UV Static Y",
+          "literal": "0x10082118c"
+        },
+        {
+          "index": 45,
+          "label": "46. Zone Plate UV Moving Left X",
+          "literal": "0x1008211dc"
+        },
+        {
+          "index": 46,
+          "label": "47. Zone Plate UV Moving Right X",
+          "literal": "0x10082122c"
+        },
+        {
+          "index": 47,
+          "label": "48. Zone Plate UV Moving Up Y",
+          "literal": "0x10082127c"
+        },
+        {
+          "index": 48,
+          "label": "49. Zone Plate UV Moving Down Y",
+          "literal": "0x1008212cc"
+        },
+        {
+          "index": 49,
+          "label": "50. Zone Plate UV Moving Up XY",
+          "literal": "0x10082131c"
+        },
+        {
+          "index": 50,
+          "label": "51. Zone Plate UV Moving Down XY",
+          "literal": "0x10082136c"
+        },
+        {
+          "index": 51,
+          "label": "52. Zone Plate UV Static Circular",
+          "literal": "0x1008213bc"
+        },
+        {
+          "index": 52,
+          "label": "53. Zone Plate UV Moving In Circular",
+          "literal": "0x10082140c"
+        },
+        {
+          "index": 53,
+          "label": "54. Zone Plate UV Moving Out Circular",
+          "literal": "0x10082146c"
+        }
+      ]
+    },
+    "KPA": {
+      "highest_index": 57,
+      "constructor_range": [
+        "0x1006d06f0",
+        "0x1006d0d50"
+      ],
+      "sha256": "7ed8e713e4929cac6030774ea7fb5518df409c95e741329ad6ee1585c0bc644e",
+      "call": "0x1006d0d4c",
+      "handler": "0x1006e2418",
+      "items": [
+        {
+          "index": 0,
+          "label": "1. SMPTE HD Bars",
+          "literal": "0x10082c6ac"
+        },
+        {
+          "index": 1,
+          "label": "2. Bars 100/0/100/0",
+          "literal": "0x10082c6dc"
+        },
+        {
+          "index": 2,
+          "label": "3. Bars 100/0/75/0",
+          "literal": "0x10082c71c"
+        },
+        {
+          "index": 3,
+          "label": "4. Bars 75/0/75/0",
+          "literal": "0x10082c75c"
+        },
+        {
+          "index": 4,
+          "label": "5. Bars 100% & Red",
+          "literal": "0x10082c78c"
+        },
+        {
+          "index": 5,
+          "label": "6. SMPTE EG 1 Bars",
+          "literal": "0x10082c7cc"
+        },
+        {
+          "index": 6,
+          "label": "7. Path Equalizer & PLL",
+          "literal": "0x10082c80c"
+        },
+        {
+          "index": 7,
+          "label": "8. Equalizer",
+          "literal": "0x10082c84c"
+        },
+        {
+          "index": 8,
+          "label": "9. PLL",
+          "literal": "0x10082c87c"
+        },
+        {
+          "index": 9,
+          "label": "10. Square on 4:3 Monitor",
+          "literal": "0x10082c89c"
+        },
+        {
+          "index": 10,
+          "label": "11. Square on 16:9 Monitor",
+          "literal": "0x10082c8dc"
+        },
+        {
+          "index": 11,
+          "label": "12. 5 Step Y Staircase",
+          "literal": "0x10082c92c"
+        },
+        {
+          "index": 12,
+          "label": "13. 5 Step UV Staircase",
+          "literal": "0x10082c96c"
+        },
+        {
+          "index": 13,
+          "label": "14. Y Ramp",
+          "literal": "0x10082c9ac"
+        },
+        {
+          "index": 14,
+          "label": "15. UV Ramp",
+          "literal": "0x10082c9dc"
+        },
+        {
+          "index": 15,
+          "label": "16. Pluge",
+          "literal": "0x10082ca0c"
+        },
+        {
+          "index": 16,
+          "label": "17. Convergence",
+          "literal": "0x10082ca2c"
+        },
+        {
+          "index": 17,
+          "label": "18. Tartan Bars",
+          "literal": "0x10082ca5c"
+        },
+        {
+          "index": 18,
+          "label": "19. 1 Field in 8 White",
+          "literal": "0x10082ca8c"
+        },
+        {
+          "index": 19,
+          "label": "20. White 100%",
+          "literal": "0x10082cacc"
+        },
+        {
+          "index": 20,
+          "label": "21. White 75%",
+          "literal": "0x10082cafc"
+        },
+        {
+          "index": 21,
+          "label": "22. Black",
+          "literal": "0x10082cb2c"
+        },
+        {
+          "index": 22,
+          "label": "23. Red 100%",
+          "literal": "0x10082cb4c"
+        },
+        {
+          "index": 23,
+          "label": "24. Red 75%",
+          "literal": "0x10082cb7c"
+        },
+        {
+          "index": 24,
+          "label": "25. Yellow 100%",
+          "literal": "0x10082cbac"
+        },
+        {
+          "index": 25,
+          "label": "26. Yellow 75%",
+          "literal": "0x10082cbdc"
+        },
+        {
+          "index": 26,
+          "label": "27. Green 100%",
+          "literal": "0x10082cc0c"
+        },
+        {
+          "index": 27,
+          "label": "28. Green 75%",
+          "literal": "0x10082cc3c"
+        },
+        {
+          "index": 28,
+          "label": "29. Blue 100%",
+          "literal": "0x10082cc6c"
+        },
+        {
+          "index": 29,
+          "label": "30. Blue 75%",
+          "literal": "0x10082cc9c"
+        },
+        {
+          "index": 30,
+          "label": "31. Magenta 100%",
+          "literal": "0x10082cccc"
+        },
+        {
+          "index": 31,
+          "label": "32. Magenta 75%",
+          "literal": "0x10082ccfc"
+        },
+        {
+          "index": 32,
+          "label": "33. Cyan 100%",
+          "literal": "0x10082cd2c"
+        },
+        {
+          "index": 33,
+          "label": "34. Cyan 75%",
+          "literal": "0x10082cd5c"
+        },
+        {
+          "index": 34,
+          "label": "35. Zone Plate Y Static X Low",
+          "literal": "0x10082cd8c"
+        },
+        {
+          "index": 35,
+          "label": "36. Zone Plate Y Static X High",
+          "literal": "0x10082cddc"
+        },
+        {
+          "index": 36,
+          "label": "37. Zone Plate Y Static Y",
+          "literal": "0x10082ce2c"
+        },
+        {
+          "index": 37,
+          "label": "38. Zone Plate Y Moving Left X",
+          "literal": "0x10082ce6c"
+        },
+        {
+          "index": 38,
+          "label": "39. Zone Plate Y Moving Right X",
+          "literal": "0x10082cebc"
+        },
+        {
+          "index": 39,
+          "label": "40. Zone Plate Y Moving Up Y",
+          "literal": "0x10082cf0c"
+        },
+        {
+          "index": 40,
+          "label": "41. Zone Plate Y Moving Down Y",
+          "literal": "0x10082cf5c"
+        },
+        {
+          "index": 41,
+          "label": "42. Zone Plate Y Moving Up XY",
+          "literal": "0x10082cfac"
+        },
+        {
+          "index": 42,
+          "label": "43. Zone Plate Y Moving Down XY",
+          "literal": "0x10082cffc"
+        },
+        {
+          "index": 43,
+          "label": "44. Zone Plate Y Static C",
+          "literal": "0x10082d04c"
+        },
+        {
+          "index": 44,
+          "label": "45. Zone Plate Y Moving In C",
+          "literal": "0x10082d08c"
+        },
+        {
+          "index": 45,
+          "label": "46. Zone Plate Y Moving Out C",
+          "literal": "0x10082d0dc"
+        },
+        {
+          "index": 46,
+          "label": "47. Zone Plate UV Static X Low",
+          "literal": "0x10082d12c"
+        },
+        {
+          "index": 47,
+          "label": "48. Zone Plate UV Static X High",
+          "literal": "0x10082d17c"
+        },
+        {
+          "index": 48,
+          "label": "49. Zone Plate UV Static Y",
+          "literal": "0x10082d1cc"
+        },
+        {
+          "index": 49,
+          "label": "50. Zone Plate UV Moving Left X",
+          "literal": "0x10082d21c"
+        },
+        {
+          "index": 50,
+          "label": "51. Zone Plate UV Moving Right X",
+          "literal": "0x10082d26c"
+        },
+        {
+          "index": 51,
+          "label": "52. Zone Plate UV Moving Up Y",
+          "literal": "0x10082d2bc"
+        },
+        {
+          "index": 52,
+          "label": "53. Zone Plate UV Moving Down Y",
+          "literal": "0x10082d30c"
+        },
+        {
+          "index": 53,
+          "label": "54. Zone Plate UV Moving Up XY",
+          "literal": "0x10082d35c"
+        },
+        {
+          "index": 54,
+          "label": "55. Zone Plate UV Moving Down XY",
+          "literal": "0x10082d3ac"
+        },
+        {
+          "index": 55,
+          "label": "56. Zone Plate UV Static Circular",
+          "literal": "0x10082d3fc"
+        },
+        {
+          "index": 56,
+          "label": "57. Zone Plate UV Moving In Circular",
+          "literal": "0x10082d44c"
+        },
+        {
+          "index": 57,
+          "label": "58. Zone Plate UV Moving Out Circular",
+          "literal": "0x10082d4ac"
+        }
+      ]
+    },
+    "VFA": {
+      "highest_index": 53,
+      "constructor_range": [
+        "0x1006b2ee8",
+        "0x1006b32e4"
+      ],
+      "sha256": "b6de112b2cd4a20794661aa5d1474f64d8b458eb877108ed2642c7b8b7ecd665",
+      "call": "0x1006b32e0",
+      "handler": "0x1006c1d60",
+      "items": [
+        {
+          "index": 0,
+          "label": "1. SMPTE HD Bars",
+          "literal": "0x10082440c"
+        },
+        {
+          "index": 1,
+          "label": "2. Bars 100/0/100/0",
+          "literal": "0x10082443c"
+        },
+        {
+          "index": 2,
+          "label": "3. Bars 100/0/75/0",
+          "literal": "0x10082447c"
+        },
+        {
+          "index": 3,
+          "label": "4. Bars 75/0/75/0",
+          "literal": "0x1008244bc"
+        },
+        {
+          "index": 4,
+          "label": "5. Bars 100% & Red",
+          "literal": "0x1008244ec"
+        },
+        {
+          "index": 5,
+          "label": "6. SMPTE EG 1 Bars",
+          "literal": "0x10082452c"
+        },
+        {
+          "index": 6,
+          "label": "7. Path Equalizer & PLL",
+          "literal": "0x10082456c"
+        },
+        {
+          "index": 7,
+          "label": "8. Square on 4:3 Monitor",
+          "literal": "0x1008245ac"
+        },
+        {
+          "index": 8,
+          "label": "9. Square on 16:9 Monitor",
+          "literal": "0x1008245ec"
+        },
+        {
+          "index": 9,
+          "label": "10. 5 Step Y Staircase",
+          "literal": "0x10082462c"
+        },
+        {
+          "index": 10,
+          "label": "11. 5 Step UV Staircase",
+          "literal": "0x10082466c"
+        },
+        {
+          "index": 11,
+          "label": "12. Y Sweep",
+          "literal": "0x1008246ac"
+        },
+        {
+          "index": 12,
+          "label": "13. UV Sweep",
+          "literal": "0x1008246dc"
+        },
+        {
+          "index": 13,
+          "label": "14. Y Multiburst",
+          "literal": "0x10082470c"
+        },
+        {
+          "index": 14,
+          "label": "15. UV Multiburst",
+          "literal": "0x10082473c"
+        },
+        {
+          "index": 15,
+          "label": "16. Y Ramp",
+          "literal": "0x10082476c"
+        },
+        {
+          "index": 16,
+          "label": "17. UV Ramp",
+          "literal": "0x10082479c"
+        },
+        {
+          "index": 17,
+          "label": "18. Pluge",
+          "literal": "0x1008247cc"
+        },
+        {
+          "index": 18,
+          "label": "19. Convergence",
+          "literal": "0x1008247ec"
+        },
+        {
+          "index": 19,
+          "label": "20. Tartan Bars",
+          "literal": "0x10082481c"
+        },
+        {
+          "index": 20,
+          "label": "21. 1 Field in 8 White",
+          "literal": "0x10082484c"
+        },
+        {
+          "index": 21,
+          "label": "22. White 100%",
+          "literal": "0x10082488c"
+        },
+        {
+          "index": 22,
+          "label": "23. White 75%",
+          "literal": "0x1008248bc"
+        },
+        {
+          "index": 23,
+          "label": "24. Black",
+          "literal": "0x1008248ec"
+        },
+        {
+          "index": 24,
+          "label": "25. Red",
+          "literal": "0x10082490c"
+        },
+        {
+          "index": 25,
+          "label": "26. Yellow",
+          "literal": "0x10082492c"
+        },
+        {
+          "index": 26,
+          "label": "27. Green",
+          "literal": "0x10082495c"
+        },
+        {
+          "index": 27,
+          "label": "28. Blue",
+          "literal": "0x10082497c"
+        },
+        {
+          "index": 28,
+          "label": "29. Magenta",
+          "literal": "0x10082499c"
+        },
+        {
+          "index": 29,
+          "label": "30. Cyan",
+          "literal": "0x1008249cc"
+        },
+        {
+          "index": 30,
+          "label": "31. Zone Plate Y Static X Low",
+          "literal": "0x1008249ec"
+        },
+        {
+          "index": 31,
+          "label": "32. Zone Plate Y Static X High",
+          "literal": "0x100824a3c"
+        },
+        {
+          "index": 32,
+          "label": "33. Zone Plate Y Static Y",
+          "literal": "0x100824a8c"
+        },
+        {
+          "index": 33,
+          "label": "34. Zone Plate Y Moving Left X",
+          "literal": "0x100824acc"
+        },
+        {
+          "index": 34,
+          "label": "35. Zone Plate Y Moving Right X",
+          "literal": "0x100824b1c"
+        },
+        {
+          "index": 35,
+          "label": "36. Zone Plate Y Moving Up Y",
+          "literal": "0x100824b6c"
+        },
+        {
+          "index": 36,
+          "label": "37. Zone Plate Y Moving Down Y",
+          "literal": "0x100824bbc"
+        },
+        {
+          "index": 37,
+          "label": "38. Zone Plate Y Moving Up XY",
+          "literal": "0x100824c0c"
+        },
+        {
+          "index": 38,
+          "label": "39. Zone Plate Y Moving Down XY",
+          "literal": "0x100824c5c"
+        },
+        {
+          "index": 39,
+          "label": "40. Zone Plate Y Static C",
+          "literal": "0x100824cac"
+        },
+        {
+          "index": 40,
+          "label": "41. Zone Plate Y Moving In C",
+          "literal": "0x100824cec"
+        },
+        {
+          "index": 41,
+          "label": "42. Zone Plate Y Moving Out C",
+          "literal": "0x100824d3c"
+        },
+        {
+          "index": 42,
+          "label": "43. Zone Plate UV Static X Low",
+          "literal": "0x100824d8c"
+        },
+        {
+          "index": 43,
+          "label": "44. Zone Plate UV Static X High",
+          "literal": "0x100824ddc"
+        },
+        {
+          "index": 44,
+          "label": "45. Zone Plate UV Static Y",
+          "literal": "0x100824e2c"
+        },
+        {
+          "index": 45,
+          "label": "46. Zone Plate UV Moving Left X",
+          "literal": "0x100824e7c"
+        },
+        {
+          "index": 46,
+          "label": "47. Zone Plate UV Moving Right X",
+          "literal": "0x100824ecc"
+        },
+        {
+          "index": 47,
+          "label": "48. Zone Plate UV Moving Up Y",
+          "literal": "0x100824f1c"
+        },
+        {
+          "index": 48,
+          "label": "49. Zone Plate UV Moving Down Y",
+          "literal": "0x100824f6c"
+        },
+        {
+          "index": 49,
+          "label": "50. Zone Plate UV Moving Up XY",
+          "literal": "0x100824fbc"
+        },
+        {
+          "index": 50,
+          "label": "51. Zone Plate UV Moving Down XY",
+          "literal": "0x10082500c"
+        },
+        {
+          "index": 51,
+          "label": "52. Zone Plate UV Static Circular",
+          "literal": "0x10082505c"
+        },
+        {
+          "index": 52,
+          "label": "53. Zone Plate UV Moving In Circular",
+          "literal": "0x1008250ac"
+        },
+        {
+          "index": 53,
+          "label": "54. Zone Plate UV Moving Out Circular",
+          "literal": "0x10082510c"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# Standalone web b75 checkpoint
+
+The earlier combined b74 checkpoint remains unchanged. This is an isolated b75 gateway milestone. The model-aware web panel uses the same UCP catalog, fixture rows and FixtureSession as Companion, and the same read-only fleet data path for discovered nonlegacy devices. Existing live HX V2/LX panels remain separate; only their established prefixes are allowed through legacy write endpoints. Fixture mode is loopback-only, verifies the request host and same-origin JSON, never contacts USB or changes supplied files. Expanded physical writes, firmware, EEPROM, factory reset and bank transfers remain out of scope.
+
+Evidence: 279 Python tests discovered, 263 passed, 16 optional native-evidence tests skipped. Exact existing Companion package: 8 cross-project integration tests passed, 2,540 action round trips and 4,496 feedback definitions across all 30 prefixes. Actual standalone web UI: 46 full-page priority-model tabs (CLD, LXA, KPA, MQD, MQC), two additional border/aspect preview screenshots, 15 edit/readback/restore checks, zero JS exceptions, all using synthetic local fixtures. All 30 prefixes covered by shared catalog test. Physical effects, firmware-specific live reads and unobserved field mappings still require separate verification; no hardware parity claim.
+
+Companion package 0.1.74-beta.1 remains unchanged and reports candidate b74 by default; b75 gateway reports b75. No combined bundle or publication until the release metadata is synchronized.

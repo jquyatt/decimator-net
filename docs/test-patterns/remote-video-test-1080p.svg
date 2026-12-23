@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <rect width="1920" height="1080" fill="#101216"/>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #f5f5f5; }
+    .small { font-size: 18px; letter-spacing: 1px; }
+    .label { font-size: 22px; font-weight: bold; letter-spacing: 1.5px; }
+    .section { font-size: 20px; font-weight: bold; fill: #80d8ff; letter-spacing: 2px; }
+  </style>
+  <text x="96" y="62" font-size="30" font-weight="bold" letter-spacing="2">REMOTE VIDEO CHECK — 1920 × 1080 / 16:9</text>
+  <text x="1824" y="60" text-anchor="end" class="small">STATIC SDR VISUAL AID · NOT A CALIBRATION STANDARD</text>
+
+  <text x="96" y="112" class="section">FULL-RANGE RGB PATCHES — CHECK ORDER, CLIPPING, AND GROSS COLOR SHIFTS</text>
+  <g transform="translate(96 132)">
+    <rect x="0" y="0" width="216" height="118" fill="#ffffff"/><rect x="216" y="0" width="216" height="118" fill="#ffff00"/>
+    <rect x="432" y="0" width="216" height="118" fill="#00ffff"/><rect x="648" y="0" width="216" height="118" fill="#00ff00"/>
+    <rect x="864" y="0" width="216" height="118" fill="#ff00ff"/><rect x="1080" y="0" width="216" height="118" fill="#ff0000"/>
+    <rect x="1296" y="0" width="216" height="118" fill="#0000ff"/><rect x="1512" y="0" width="216" height="118" fill="#000000"/>
+    <g class="small" text-anchor="middle" fill="#111"><text x="108" y="146" fill="#f5f5f5">WHITE</text><text x="324" y="146" fill="#f5f5f5">YELLOW</text><text x="540" y="146">CYAN</text><text x="756" y="146" fill="#f5f5f5">GREEN</text><text x="972" y="146" fill="#f5f5f5">MAGENTA</text><text x="1188" y="146" fill="#f5f5f5">RED</text><text x="1404" y="146" fill="#f5f5f5">BLUE</text><text x="1620" y="146" fill="#f5f5f5">BLACK</text></g>
+  </g>
+
+  <text x="96" y="326" class="section">NEUTRAL GRAY RAMP — 0 / 10 / 20 … 100%</text>
+  <g transform="translate(96 344)">
+    <rect x="0" y="0" width="157.09" height="82" fill="#000000"/><rect x="157.09" y="0" width="157.09" height="82" fill="#1a1a1a"/>
+    <rect x="314.18" y="0" width="157.09" height="82" fill="#333333"/><rect x="471.27" y="0" width="157.09" height="82" fill="#4d4d4d"/>
+    <rect x="628.36" y="0" width="157.09" height="82" fill="#666666"/><rect x="785.45" y="0" width="157.09" height="82" fill="#808080"/>
+    <rect x="942.54" y="0" width="157.09" height="82" fill="#999999"/><rect x="1099.63" y="0" width="157.09" height="82" fill="#b3b3b3"/>
+    <rect x="1256.72" y="0" width="157.09" height="82" fill="#cccccc"/><rect x="1413.81" y="0" width="157.09" height="82" fill="#e6e6e6"/>
+    <rect x="1570.9" y="0" width="157.09" height="82" fill="#ffffff"/>
+    <g class="small" text-anchor="middle"><text x="78.5" y="112">0%</text><text x="235.6" y="112">10</text><text x="392.7" y="112">20</text><text x="549.8" y="112">30</text><text x="706.9" y="112">40</text><text x="864" y="112">50</text><text x="1021.1" y="112">60</text><text x="1178.2" y="112">70</text><text x="1335.3" y="112">80</text><text x="1492.4" y="112">90</text><text x="1649.5" y="112">100%</text></g>
+  </g>
+
+  <text x="96" y="504" class="section">GEOMETRY / FRAMING — KEEP THE OUTER BORDER, CORNERS, AND CENTER TARGET VISIBLE</text>
+  <g transform="translate(96 524)">
+    <rect x="0" y="0" width="1728" height="360" fill="#171a20" stroke="#f5f5f5" stroke-width="3"/>
+    <rect x="86.4" y="18" width="1555.2" height="324" fill="none" stroke="#9ca3af" stroke-width="2" stroke-dasharray="10 8"/>
+    <line x1="864" y1="0" x2="864" y2="360" stroke="#5c6572" stroke-width="2" stroke-dasharray="8 8"/>
+    <line x1="0" y1="180" x2="1728" y2="180" stroke="#5c6572" stroke-width="2" stroke-dasharray="8 8"/>
+    <circle cx="864" cy="180" r="130" fill="none" stroke="#f5f5f5" stroke-width="3"/>
+    <circle cx="864" cy="180" r="4" fill="#ff4040"/>
+    <line x1="814" y1="180" x2="914" y2="180" stroke="#ff4040" stroke-width="3"/>
+    <line x1="864" y1="130" x2="864" y2="230" stroke="#ff4040" stroke-width="3"/>
+    <path d="M 0 0 h 64 M 0 0 v 64 M 1728 0 h -64 M 1728 0 v 64 M 0 360 h 64 M 0 360 v -64 M 1728 360 h -64 M 1728 360 v -64" fill="none" stroke="#ffd740" stroke-width="5"/>
+    <g class="label"><text x="22" y="36">TOP LEFT</text><text x="1706" y="36" text-anchor="end">TOP RIGHT</text><text x="22" y="340">BOTTOM LEFT</text><text x="1706" y="340" text-anchor="end">BOTTOM RIGHT</text></g>
+    <text x="864" y="52" text-anchor="middle" class="small">CENTER</text>
+  </g>
+
+  <text x="96" y="928" class="section">FINE DETAIL — LOOK FOR SOFTENING, ALIASING, OR UNEVEN SCALING</text>
+  <g transform="translate(96 950)">
+    <rect x="0" y="0" width="520" height="72" fill="#f5f5f5"/>
+    <path d="M0 0v72 M4 0v72 M8 0v72 M12 0v72 M16 0v72 M20 0v72 M24 0v72 M28 0v72 M32 0v72 M36 0v72 M40 0v72 M44 0v72 M48 0v72 M52 0v72 M56 0v72 M60 0v72 M64 0v72 M68 0v72 M72 0v72 M76 0v72 M80 0v72 M84 0v72 M88 0v72 M92 0v72 M96 0v72 M100 0v72 M104 0v72 M108 0v72 M112 0v72 M116 0v72 M120 0v72 M124 0v72 M128 0v72 M132 0v72 M136 0v72 M140 0v72 M144 0v72 M148 0v72 M152 0v72 M156 0v72 M160 0v72 M164 0v72 M168 0v72 M172 0v72 M176 0v72 M180 0v72 M184 0v72 M188 0v72 M192 0v72 M196 0v72 M200 0v72 M204 0v72 M208 0v72 M212 0v72 M216 0v72 M220 0v72 M224 0v72 M228 0v72 M232 0v72 M236 0v72 M240 0v72 M244 0v72 M248 0v72 M252 0v72 M256 0v72 M260 0v72 M264 0v72 M268 0v72 M272 0v72 M276 0v72 M280 0v72 M284 0v72 M288 0v72 M292 0v72 M296 0v72 M300 0v72 M304 0v72 M308 0v72 M312 0v72 M316 0v72 M320 0v72 M324 0v72 M328 0v72 M332 0v72 M336 0v72 M340 0v72 M344 0v72 M348 0v72 M352 0v72 M356 0v72 M360 0v72 M364 0v72 M368 0v72 M372 0v72 M376 0v72 M380 0v72 M384 0v72 M388 0v72 M392 0v72 M396 0v72 M400 0v72 M404 0v72 M408 0v72 M412 0v72 M416 0v72 M420 0v72 M424 0v72 M428 0v72 M432 0v72 M436 0v72 M440 0v72 M444 0v72 M448 0v72 M452 0v72 M456 0v72 M460 0v72 M464 0v72 M468 0v72 M472 0v72 M476 0v72 M480 0v72 M484 0v72 M488 0v72 M492 0v72 M496 0v72 M500 0v72 M504 0v72 M508 0v72 M512 0v72 M516 0v72" stroke="#111" stroke-width="2"/>
+    <text x="544" y="30" class="label">2 PX BLACK / 2 PX WHITE LINES</text><text x="544" y="60" class="small">At native 1080p, inspect line separation and edge stability.</text>
+    <rect x="1000" y="0" width="180" height="72" fill="#fff"/><path d="M1000 0h180v72z" fill="#111"/><text x="1200" y="30" class="label">DIAGONAL</text><text x="1200" y="60" class="small">Check jagged edges.</text>
+  </g>
+  <text x="96" y="1062" class="small" fill="#aeb7c2">To display: open this SVG in a browser at 100% / fullscreen. Use a known 1080p progressive output first; verify format separately in device status.</text>
+</svg>

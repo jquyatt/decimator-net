@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>decimator-net — Unofficial Control Panel</title>
   <link rel="stylesheet" href="/style.css">
+  <script src="/connection-status.js" defer></script>
+  <script src="/ucp-web.js" defer></script>
   <script src="/app.js" defer></script>
 </head>
 <body>
@@ -26,6 +28,10 @@
         </fieldset>
         <div class="brand"><img src="/squashed-spider.svg" alt="Placeholder illustration of a squashed spider"><span>UNOFFICIAL PROJECT</span><small>Not affiliated with Decimator Design</small></div>
       </div>
+      <aside id="connection-indicator" class="connection-indicator" data-tone="warning" role="status" aria-live="polite">
+        <div class="connection-dot" aria-hidden="true"></div>
+        <div><strong id="connection-heading">Connecting to gateway…</strong><span id="connection-detail">Waiting for the first response.</span></div>
+      </aside>
       <nav id="tabs" class="tabs" aria-label="Device pages"></nav>
       <main id="panel" class="panel" aria-live="polite"></main>
     </div>

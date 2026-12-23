@@ -30,7 +30,7 @@ class WebPanelTests(unittest.TestCase):
                 rejected.exception.close()
 
             request = Request(base + "/api/hx/hdmi-output-source",
-                              json.dumps({"serial": "CLD07151", "source": 1}).encode(),
+                              json.dumps({"serial": "CLD001", "source": 1}).encode(),
                               {"Content-Type": "application/json"}, method="POST")
             with patch.object(store, "apply_control") as write:
                 with self.assertRaises(HTTPError) as rejected:
@@ -52,15 +52,15 @@ class WebPanelTests(unittest.TestCase):
                 self.assertEqual(response.status, 204)
                 self.assertIn("Authorization", response.headers["Access-Control-Allow-Headers"])
 
-            body = json.dumps({"serial": "CLD07151", "source": 1}).encode()
+            body = json.dumps({"serial": "CLD001", "source": 1}).encode()
             request = Request(base + "/api/hx/hdmi-output-source", body,
                               {"Authorization": f"Bearer {token}",
                                "Content-Type": "application/json", "Origin": "http://companion.example"},
                               method="POST")
-            with patch.object(store, "apply_control", return_value={"serial": "CLD07151"}) as write:
+            with patch.object(store, "apply_control", return_value={"serial": "CLD001"}) as write:
                 with urlopen(request) as response:
-                    self.assertEqual(json.load(response)["serial"], "CLD07151")
-                write.assert_called_once_with("/api/hx/hdmi-output-source", "CLD07151", 1)
+                    self.assertEqual(json.load(response)["serial"], "CLD001")
+                write.assert_called_once_with("/api/hx/hdmi-output-source", "CLD001", 1)
 
             with urlopen(base + "/") as response:
                 self.assertIn(b"Network access passphrase", response.read())
@@ -123,18 +123,18 @@ class WebPanelTests(unittest.TestCase):
         self.assertEqual(bundled, profile)
 
         store = SnapshotStore()
-        store.snapshot = {"devices": [{"model": "MD-LX", "serial": "LXAEG554", "online": True}]}
-        with patch.object(store, "apply_control", return_value={"serial": "LXAEG554"}) as write:
-            result, status = store.apply_profile("LXAEG554", profile)
+        store.snapshot = {"devices": [{"model": "MD-LX", "serial": "LXA001", "online": True}]}
+        with patch.object(store, "apply_control", return_value={"serial": "LXA001"}) as write:
+            result, status = store.apply_profile("LXA001", profile)
 
         self.assertEqual(status, 200)
         self.assertTrue(result["ok"])
         self.assertEqual(result["applied"], [{"control": "/api/lx/output-mode", "ok": True}])
-        write.assert_called_once_with("/api/lx/output-mode", "LXAEG554", 0)
+        write.assert_called_once_with("/api/lx/output-mode", "LXA001", 0)
 
     def test_malformed_later_profile_step_prevents_all_writes(self):
         store = SnapshotStore()
-        serial = "CLD07151"
+        serial = "CLD001"
         store.snapshot = {"devices": [{"model": "MD-HX", "serial": serial, "online": True}]}
         profile = {
             "format": "decimator-net-profile",
@@ -180,7 +180,7 @@ class WebPanelTests(unittest.TestCase):
                 self.assertEqual(profile["model"], "MD-LX")
                 self.assertEqual(profile["steps"], [{"control": "/api/lx/output-mode", "payload": {"mode": 0}}])
             request = Request(base + "/api/lx/output-mode",
-                              json.dumps({"serial": "LXAEG554", "mode": 3}).encode(),
+                              json.dumps({"serial": "LXA001", "mode": 3}).encode(),
                               {"Content-Type": "application/json"}, method="POST")
             with self.assertRaises(HTTPError) as rejected:
                 urlopen(request)
@@ -188,13 +188,13 @@ class WebPanelTests(unittest.TestCase):
             self.assertEqual(json.load(rejected.exception)["error"],
                              "fixture preview cannot write to hardware")
             rejected.exception.close()
-            with patch.object(store, "apply_control", return_value={"serial": "CLD07151"}) as write:
+            with patch.object(store, "apply_control", return_value={"serial": "CLD001"}) as write:
                 request = Request(base + "/api/hx/hdmi-output-source",
-                                  json.dumps({"serial": "CLD07151", "source": 1}).encode(),
+                                  json.dumps({"serial": "CLD001", "source": 1}).encode(),
                                   {"Content-Type": "application/json"}, method="POST")
                 with urlopen(request) as response:
-                    self.assertEqual(json.load(response)["serial"], "CLD07151")
-                write.assert_called_once_with("/api/hx/hdmi-output-source", "CLD07151", 1)
+                    self.assertEqual(json.load(response)["serial"], "CLD001")
+                write.assert_called_once_with("/api/hx/hdmi-output-source", "CLD001", 1)
         finally:
             server.shutdown()
             server.server_close()

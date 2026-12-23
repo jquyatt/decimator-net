@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "scope": "Static ARM64 clear masks and single-byte write addresses; hardware unverified.",
+  "handlers": {
+    "sdi-input-3g-colour": {
+      "handler": "0x1006e97d4",
+      "clear_instruction": "0x1006e9890",
+      "write_call": "0x1006e98c4",
+      "address": 32,
+      "mask": 2,
+      "handler_through_write_sha256": "0c9aff395c6837835d7eecb39e9bbb0a4d59b8cfd0ff72804b8d332d4c898cb7"
+    },
+    "sdi-input-3g-colour-use-always": {
+      "handler": "0x1006e98fc",
+      "clear_instruction": "0x1006e99b4",
+      "write_call": "0x1006e99e8",
+      "address": 32,
+      "mask": 32,
+      "handler_through_write_sha256": "b2f59834d54a5088c4b7b85cf383cb2272873690c00cada9389133427934a5ff"
+    },
+    "sdi-input-6g-colour": {
+      "handler": "0x1006e9a20",
+      "clear_instruction": "0x1006e9adc",
+      "write_call": "0x1006e9b10",
+      "address": 32,
+      "mask": 4,
+      "handler_through_write_sha256": "55f1a5b5249290d01ce3825e7ed9faaf09b6b2e81ff19439243197b091c814c3"
+    },
+    "sdi-input-6g-colour-use-always": {
+      "handler": "0x1006e9b48",
+      "clear_instruction": "0x1006e9c00",
+      "write_call": "0x1006e9c34",
+      "address": 32,
+      "mask": 64,
+      "handler_through_write_sha256": "362333019c17ddae86d8a82b2df1d943cc550876aa2439d01f849d5271c0256b"
+    },
+    "hdmi-input-3g-colour": {
+      "handler": "0x1006e9c6c",
+      "clear_instruction": "0x1006e9d28",
+      "write_call": "0x1006e9d5c",
+      "address": 33,
+      "mask": 1,
+      "handler_through_write_sha256": "2238789a8b45d26f5cd0b11dc00635ad55862ec22884333876786d4e637033e1"
+    },
+    "hdmi-input-3g-colour-use-always": {
+      "handler": "0x1006e9d94",
+      "clear_instruction": "0x1006e9e4c",
+      "write_call": "0x1006e9e80",
+      "address": 33,
+      "mask": 16,
+      "handler_through_write_sha256": "62260e8d4d1da49f69a1b6e72d324e68559adf81bdb81658cf772123fa218c01"
+    },
+    "hdmi-input-6g-colour": {
+      "handler": "0x1006e9eb8",
+      "clear_instruction": "0x1006e9f74",
+      "write_call": "0x1006e9fa8",
+      "address": 33,
+      "mask": 2,
+      "handler_through_write_sha256": "c2f3eedb28484f7e66b628f48eeb3d4fd5c203ec45554cd970d075fab15815e8"
+    },
+    "hdmi-input-6g-colour-use-always": {
+      "handler": "0x1006e9fe0",
+      "clear_instruction": "0x1006ea098",
+      "write_call": "0x1006ea0cc",
+      "address": 33,
+      "mask": 32,
+      "handler_through_write_sha256": "1f96bb000dadecb6a4703a390b84726e5dda8857b945b14d718e32e83a6efe6d"
+    },
+    "hdmi-input-vesa-colour": {
+      "handler": "0x1006ea104",
+      "clear_instruction": "0x1006ea1e0",
+      "write_call": "0x1006ea214",
+      "address": 33,
+      "mask": 12,
+      "handler_through_write_sha256": "73f9f312612eadf4105cf60db60cf4561702183730bef5daa69cb47d5d7d3e1f"
+    },
+    "hdmi-input-vesa-colour-use-always": {
+      "handler": "0x1006ea24c",
+      "clear_instruction": "0x1006ea304",
+      "write_call": "0x1006ea338",
+      "address": 33,
+      "mask": 64,
+      "handler_through_write_sha256": "486581ef987d3a5a2d51ceb6d56c147d1aa6d6d51f4f00b5046ee4e3418d3d2d"
+    },
+    "sdi-output-3g-colour": {
+      "handler": "0x1006ea370",
+      "clear_instruction": "0x1006ea42c",
+      "write_call": "0x1006ea460",
+      "address": 112,
+      "mask": 1,
+      "handler_through_write_sha256": "1946582ab6a062a2b4fa0868d819f8628ff935a704c238cb9435d3ca19fb6225"
+    },
+    "sdi-output-6g-colour": {
+      "handler": "0x1006ea498",
+      "clear_instruction": "0x1006ea554",
+      "write_call": "0x1006ea588",
+      "address": 112,
+      "mask": 2,
+      "handler_through_write_sha256": "29ae0f8fe07f39fbe721ece0518129a586577acb65b7aef1ed48c0545939fa2f"
+    },
+    "hdmi-output-3g-colour": {
+      "handler": "0x1006ea5c0",
+      "clear_instruction": "0x1006ea67c",
+      "write_call": "0x1006ea6b0",
+      "address": 113,
+      "mask": 1,
+      "handler_through_write_sha256": "e3c95366f9a685b3b64f34ef7d0c4c7133eeab16bb95b205ae0800ef81538780"
+    },
+    "hdmi-output-6g-colour": {
+      "handler": "0x1006ea6e8",
+      "clear_instruction": "0x1006ea7a4",
+      "write_call": "0x1006ea7d8",
+      "address": 113,
+      "mask": 2,
+      "handler_through_write_sha256": "622c098e48fa16378f9a4a69a4474c85cd49be772a4324dcf4635da3b0d23dd4"
+    },
+    "tpg-3g-colour": {
+      "handler": "0x1006eaa60",
+      "clear_instruction": "0x1006eab1c",
+      "write_call": "0x1006eab50",
+      "address": 114,
+      "mask": 1,
+      "handler_through_write_sha256": "a9a4012c9e6202c43ba924118910f5549338d167351b66266e31d1404f9cf038"
+    },
+    "tpg-6g-colour": {
+      "handler": "0x1006eab88",
+      "clear_instruction": "0x1006eac44",
+      "write_call": "0x1006eac78",
+      "address": 114,
+      "mask": 2,
+      "handler_through_write_sha256": "7acdcc761e258d32e47ef056f79e8095f857762a4cf71647bb67918aa4af8fac"
+    }
+  }
+}

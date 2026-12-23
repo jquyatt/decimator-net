@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "range": [
+    "0x1006caf80",
+    "0x1006cb158"
+  ],
+  "range_sha256": "86d86e971b5778b18ba681e0fe6d63a7e884bd972db3bcfde8e7c4f3cee2f4d8",
+  "cases": 3,
+  "differences": 0,
+  "scope": "Isolated native preset bytes only."
+}

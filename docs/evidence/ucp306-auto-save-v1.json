@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "paths": {
+    "CPA": {
+      "handler": "0x1006a5d1c",
+      "compare": "0x1006a5dd4",
+      "write": "0x1006a5df4",
+      "register": 47,
+      "length": 1,
+      "settings_call": "0x1006a5e10",
+      "refresh_load": "0x10069ca78",
+      "handler_sha256": "88dc011bc08f6dda4afbc66af8a01305f743aed301447eeb677b285587afbf51"
+    },
+    "KPA": {
+      "handler": "0x1006eacb0",
+      "compare": "0x1006ead68",
+      "write": "0x1006ead88",
+      "register": 47,
+      "length": 1,
+      "settings_call": "0x1006eada4",
+      "refresh_load": "0x1006d9694",
+      "handler_sha256": "c6cefb7b8c01b432079300b6b40a11dfdaec8d95ba5ef60a502350f8dbe3e934"
+    },
+    "VFA": {
+      "handler": "0x1006ce900",
+      "compare": "0x1006ce9bc",
+      "write": "0x1006ce9dc",
+      "register": 94,
+      "length": 1,
+      "settings_call": "0x1006ce9f8",
+      "refresh_load": "0x1006bf014",
+      "handler_sha256": "3c7abc4aee8a8690fc84cf2c03a2cafd4ddc431f945cdbdafb192cb440ad705f"
+    }
+  },
+  "scope": "Stock projects bit 0 and writes a full Boolean byte, then calls the settings helper. The offline interface exposes read-only feedback. Persistence remains unverified."
+}

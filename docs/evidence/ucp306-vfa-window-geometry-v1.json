@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "scope": "VFA layout buffer only. No device persistence or physical rendering verified.",
+  "evidence": {
+    "constructor": "0x1006b1e24",
+    "refresh": "0x1006bfc38",
+    "enter_handler": "0x1006c85a4",
+    "buffer_update": "0x1006bf7e0",
+    "serializer": "0x1006a6d10",
+    "scope": "Refresh loads runtime offsets 0, 4, 8, 12, 20 and 24 into the six sliders. The buffer update reads them in the same order. The serializer stores X, Y, X+width-1 and Y+height-1, then the border fields at model-dependent offsets."
+  },
+  "controls": [
+    {"site": "0x1006b4790", "field": "x", "runtime_offset": 0, "bits": [0], "encoding": "unsigned 11-bit X"},
+    {"site": "0x1006b4804", "field": "y", "runtime_offset": 4, "bits": [22], "encoding": "unsigned 11-bit Y"},
+    {"site": "0x1006b4878", "field": "width", "runtime_offset": 8, "bits": [11], "encoding": "right = X + width - 1"},
+    {"site": "0x1006b48ec", "field": "height", "runtime_offset": 12, "bits": [33], "encoding": "bottom = Y + height - 1"},
+    {"site": "0x1006b4960", "field": "border-x", "runtime_offset": 20, "bits_four": 429, "bits_other": 474, "encoding": "unsigned 11-bit"},
+    {"site": "0x1006b49d4", "field": "border-y", "runtime_offset": 24, "bits_four": 440, "bits_other": 485, "encoding": "unsigned 11-bit"}
+  ],
+  "labels": "X, Y, Width, Height, Border X and Border Y are descriptive names for unlabeled sliders.",
+  "limitations": "Native frame-size validation and border positioning may impose additional constraints. Fixture edits check representability and exact byte restoration only."
+}

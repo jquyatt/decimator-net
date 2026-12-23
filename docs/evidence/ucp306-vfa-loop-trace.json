@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "decompiled_sha256": {
+    "1006b1e24": "9a9fdd1b3b7b7f1ae46d11e0e814a704f61bd76f31d06ca96dc907e44eeaf2a0",
+    "1006bbe84": "0bb82e09216f182aae72fc6ac79a60a12e1668323e0bd7e02d43c5da7c700d68",
+    "1006c19ec": "3e686f66a1d534322b59effdf15cb28942d3604e17fb6dbf071dd98c8194132a",
+    "1006c1b14": "2e1a77f4138fc4aa698a2fa6ca895643d523cbfb520fed80ba5d3b1d711fa374"
+  },
+  "gate": {
+    "flag": "0x53",
+    "dispatch_args": [
+      4,
+      1
+    ],
+    "prefixes": [
+      "MDA",
+      "MDB"
+    ],
+    "source": "0x1006bbe84 sets flag when window count is 4 and variant is 1; 0x1006b9dc0 hides the groups otherwise"
+  },
+  "controls": [
+    {
+      "label": "Loop 1 to 2 Ouput Enable",
+      "site": "0x1006b2d4c",
+      "callback": "0x1006c19ec",
+      "mask": 1,
+      "register": "0x24"
+    },
+    {
+      "label": "Loop 3 to 4 Ouput Enable",
+      "site": "0x1006b2e2c",
+      "callback": "0x1006c1b14",
+      "mask": 2,
+      "register": "0x24"
+    }
+  ],
+  "refresh": "0x1006bbe84",
+  "menu": [
+    "No",
+    "Yes"
+  ],
+  "semantics": "Callbacks retain the other loop bit and write a full byte with upper bits cleared. The offline fixture conservatively preserves upper bits. Firmware and physical routing remain unverified."
+}

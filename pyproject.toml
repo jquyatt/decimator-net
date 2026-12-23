@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "decimator-net"
-version = "0.1.2"
-description = "Local status collector and web panel for Decimator MD-HX and MD-LX"
+version = "0.2.0b77"
+description = "Local status collector and model-aware web panel for Decimator devices"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
-dependencies = ["decimctl==0.4+decimatornet.1"]
+dependencies = ["decimctl==0.4+decimatornet.3"]
 
 [project.scripts]
 decimator-net = "decimator_net.cli:main"
@@ -20,4 +20,4 @@ decimator-net-setup-access = "decimator_net.setup_access:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-decimator_net = ["static/*"]
+decimator_net = ["static/*", "ucp_catalog.json", "kpa_formats.json", "kpa_preview.json", "kpa_preview_sync.json", "vfa_formats.json", "kpa_legacy_formats.json"]

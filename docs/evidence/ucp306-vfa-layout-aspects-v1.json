@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "ranges": {
+    "construct": {
+      "start": "0x1006b4a64",
+      "end_exclusive": "0x1006b4c68",
+      "sha256": "3ca02da7adc952d29bf54464db56ad6d0e0bdd2737f7fb997f32c313e0293c6e"
+    },
+    "refresh": {
+      "start": "0x1006c0424",
+      "end_exclusive": "0x1006c046c",
+      "sha256": "54d3b6d0506a6850561e5d69cc040fe87dea7b8ab841bd9d6c2a0469d398012d"
+    },
+    "collect": {
+      "start": "0x1006bf7e0",
+      "end_exclusive": "0x1006bfc38",
+      "sha256": "eec6955750b28a9d79d47e7492424f3768ff509aeb73ed5444db8767395a68d7"
+    },
+    "callback": {
+      "start": "0x1006c8428",
+      "end_exclusive": "0x1006c85a4",
+      "sha256": "d4b9e5768c8b79bbd88c68eb19846821abb440cc4e284861664d318fe449eb94"
+    },
+    "serialize": {
+      "start": "0x1006a6d10",
+      "end_exclusive": "0x1006a951c",
+      "sha256": "23f5cfebf147f9c1cc2d1cacb96992a234a9f11d8cf91a83dee9989bbbced862"
+    },
+    "window_controls": {
+      "start": "0x1006b4d34",
+      "end_exclusive": "0x1006b51f8",
+      "sha256": "4d633e4c52790d5c0dd06dd8b9f44bd4a7a5f1ad62721502ab1b2f5509f20638"
+    },
+    "size_control": {
+      "start": "0x1006b55e4",
+      "end_exclusive": "0x1006b59ec",
+      "sha256": "ced22cb441cc093ae539982cad4925d76c0185a31bca9e35c576394026771341"
+    }
+  },
+  "labels": [
+    "HD In Aspect",
+    "SD In Aspect",
+    "16:9",
+    "FILL",
+    "4:3"
+  ],
+  "fields": [
+    {
+      "site": "0x1006b4ba8",
+      "field": "window-10",
+      "bits": [
+        44,
+        2
+      ],
+      "refresh_read": "0x1006c0440",
+      "options": [
+        "16:9",
+        "FILL"
+      ]
+    },
+    {
+      "site": "0x1006b4c10",
+      "field": "window-11",
+      "bits": [
+        46,
+        2
+      ],
+      "refresh_read": "0x1006c0464",
+      "options": [
+        "16:9",
+        "FILL",
+        "4:3"
+      ]
+    }
+  ],
+  "unlabeled": [
+    {
+      "site": "0x1006b4de8",
+      "field": "window-1c",
+      "handler": "0x1006c85a4",
+      "callback_adr": "0x1006b4e10",
+      "bits_four": [
+        451,
+        11
+      ],
+      "bits_other": [
+        496,
+        11
+      ],
+      "label": null,
+      "editable": false
+    },
+    {
+      "site": "0x1006b4e64",
+      "field": "window-20",
+      "handler": "0x1006c85a4",
+      "callback_adr": "0x1006b4e8c",
+      "bits_four": [
+        462,
+        11
+      ],
+      "bits_other": [
+        507,
+        11
+      ],
+      "label": null,
+      "editable": false
+    },
+    {
+      "site": "0x1006b4ef8",
+      "field": "window-24",
+      "handler": "0x1006c85e4",
+      "callback_adr": "0x1006b4d34",
+      "bits_four": [
+        473,
+        2
+      ],
+      "bits_other": [
+        518,
+        2
+      ],
+      "label": null,
+      "editable": false
+    },
+    {
+      "site": "0x1006b5090",
+      "field": "window-28",
+      "handler": "0x1006c85a4",
+      "callback_adr": "0x1006b50b8",
+      "bits_four": [
+        475,
+        11
+      ],
+      "bits_other": [
+        520,
+        11
+      ],
+      "label": null,
+      "editable": false
+    },
+    {
+      "site": "0x1006b510c",
+      "field": "window-2c",
+      "handler": "0x1006c85a4",
+      "callback_adr": "0x1006b5134",
+      "bits_four": [
+        486,
+        11
+      ],
+      "bits_other": [
+        531,
+        11
+      ],
+      "label": null,
+      "editable": false
+    },
+    {
+      "site": "0x1006b51a0",
+      "field": "window-30",
+      "handler": "0x1006c85e4",
+      "callback_adr": "0x1006b4d34",
+      "bits_four": [
+        497,
+        2
+      ],
+      "bits_other": [
+        542,
+        2
+      ],
+      "label": null,
+      "editable": false
+    },
+    {
+      "site": "0x1006b5844",
+      "field": "window-54",
+      "handler": "0x1006c891c",
+      "callback_adr": "0x1006b55e4",
+      "bits_four": [
+        573,
+        11
+      ],
+      "bits_other": [
+        618,
+        11
+      ],
+      "label": null,
+      "editable": false
+    },
+    {
+      "site": "0x1006b5998",
+      "field": "window-59",
+      "handler": "0x1006c895c",
+      "callback_adr": "0x1006b55ec",
+      "bits_four": [
+        589,
+        4
+      ],
+      "bits_other": [
+        634,
+        4
+      ],
+      "label": null,
+      "editable": false
+    }
+  ],
+  "size_options": [
+    "50",
+    "100",
+    "150",
+    "200",
+    "250",
+    "300",
+    "350",
+    "400",
+    "450",
+    "500",
+    "550",
+    "600",
+    "650",
+    "700",
+    "750",
+    "800"
+  ],
+  "scope": "Stock collects combo indices into runtime offsets 0x10 and 0x11. The callback validates and copies 0x5c runtime bytes per window. The fixture edits only the selected serialized bits. No device writes."
+}

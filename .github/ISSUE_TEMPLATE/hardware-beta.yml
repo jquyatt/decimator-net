@@ -1,0 +1,60 @@
+name: Hardware beta report
+description: Report a reversible control test or an issue with the hardware beta.
+title: "[Hardware beta] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Redact serial numbers, credentials and identifying screenshots. Stop testing if exact restoration fails. Do not program flash or restore whole layout banks.
+  - type: input
+    id: version
+    attributes:
+      label: Candidate version and wheel SHA-256
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model prefix, hardware revision, firmware and UCP version
+    validations:
+      required: true
+  - type: textarea
+    id: control
+    attributes:
+      label: Control and reproduction steps
+      description: Include the UCP label, menu option, baseline and requested value.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Expected and observed results
+      description: Include independent readback or visual evidence, with sensitive details removed.
+    validations:
+      required: true
+  - type: dropdown
+    id: restore
+    attributes:
+      label: Exact restoration
+      options:
+        - Not tested
+        - Confirmed exact
+        - Failed
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - Inconclusive
+        - Pass
+        - Fail
+        - Not tested
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Optional redacted JSON report
+      description: Paste the output of decimator-net --beta-report report.json after reviewing it.

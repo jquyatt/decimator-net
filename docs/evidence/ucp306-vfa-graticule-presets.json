@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "constructor": {
+    "routine": "0x1006b1e24",
+    "decompiled_sha256": "9a9fdd1b3b7b7f1ae46d11e0e814a704f61bd76f31d06ca96dc907e44eeaf2a0",
+    "sites": {
+      "0x1006b7ae4": "Anamorphic",
+      "0x1006b7b44": "16:9 LB on 4:3",
+      "0x1006b7ba4": "4:3 PB on 16:9"
+    }
+  },
+  "callback": {
+    "routine": "0x1006cb8f4",
+    "decompiled_sha256": "ad44a99c53568df11b26c54cdabbfe28a7b1af14caf218c5d343b247e817dd81",
+    "write_call": "0x1006cbed0",
+    "window_index": "tag / 3",
+    "address": "0x80 + 8 * window_index",
+    "length": 8,
+    "tag_modulo_3_u64": {
+      "0": "0xb4b41414bebe0a0a",
+      "1": "0xa0b42814a7be200a",
+      "2": "0xb4a01428bea70a20"
+    },
+    "buffer_hex": {
+      "anamorphic": "0a0abebe1414b4b4",
+      "letterbox": "0a20bea71428b4a0",
+      "pillarbox": "200aa7be2814a0b4"
+    }
+  },
+  "confidence": "static ARM decompilation only; no hardware write or visual verification",
+  "restore": "Offline preset edits require a baseline matching a known preset for exact restoration. Custom geometry remains available through individual coordinate fields."
+}

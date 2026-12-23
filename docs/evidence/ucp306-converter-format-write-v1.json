@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "paths": {
+    "CPA": {
+      "handler": "0x1006a0034",
+      "selected_mask": "0x1006a00c8",
+      "old_mask": "0x1006a00dc",
+      "compare": "0x1006a00e4",
+      "address": "0x1006a00fc",
+      "write": "0x1006a0104",
+      "cache": "0x1006a0114",
+      "refresh": "0x10069d088",
+      "mask": 31,
+      "handler_sha256": "2ae067e7934b66e3a3876593e4625460c073d6c44a9ffee289dc66d04e8f279b",
+      "wire_address": 34
+    },
+    "KPA": {
+      "handler": "0x1006e1b18",
+      "selected_mask": "0x1006e1bac",
+      "old_mask": "0x1006e1bc0",
+      "compare": "0x1006e1bc8",
+      "address": "0x1006e1be0",
+      "write": "0x1006e1be8",
+      "cache": "0x1006e1bf8",
+      "refresh": "0x1006d9d58",
+      "mask": 63,
+      "handler_sha256": "fc7825c4d6179b66530dc9bc5ec8d12dd3180590c72c2d28382a9674f315525b",
+      "wire_address": 34
+    }
+  },
+  "scope": "Stock compares masked values and writes the selected masked byte on change. The offline fixture preserves bits outside the field. Hardware unverified."
+}

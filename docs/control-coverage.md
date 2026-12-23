@@ -1,5 +1,9 @@
 # MD-HX and MD-LX control coverage
 
+> Historical bench device IDs are anonymized aliases. Private network addresses, where shown, are TEST-NET documentation examples. Original records remain private.
+
+This is historical legacy HX/LX coverage, not the b76 model-aware fixture panel or the current live-support matrix. See [current model support](model-support.md) for prefix gates.
+
 This matrix tracks the web panel and Companion module against the public
 hardware documentation and the controls currently implemented in `decimctl`.
 It does not use UCP application internals as an evidence source.
@@ -10,7 +14,7 @@ path; no UCP binary internals are used for this mapping.
 
 ## Manual menu inventory
 
-The [MD-HX V2.0 operating manual](reference/MD-HX_HARDWARE_MANUAL_FV2.0.pdf)
+The MD-HX V2.0 operating manual (obtain from Decimator Design)
 lists nine main menus. Input Status is implemented as read-only status. Across
 the remaining menus, 81 of the 82 listed configurable entries have web controls
 and Companion actions. The single omitted entry is **Setup → Load Defaults**;
@@ -287,7 +291,7 @@ LX variable pages each reported `online=yes`; a contemporaneous Pi status
 read showed both serials online with no discovery error. This confirms current
 Tailnet service-to-Companion status delivery, not every action's behavior.
 
-At 11:25 PM CST, the Pi web panel at `100.92.216.70:8765` reported two
+At 11:25 PM CST, the Pi web panel at `192.0.2.10:8765` reported two
 available devices. Companion 5.1.3 showed both configured `decimator-net`
 connections enabled and OK on version 0.1.49. Their variables reported both
 devices online; the LX HDMI and SDI inputs were locked at
@@ -305,7 +309,7 @@ matching the web panel.
 On 2026-11-16, both configured Companion connections (`MD-HX` and `MD-LX`)
 showed green/OK status while the service reported both converters online. The
 Companion variable pages reported `online=yes` for both connections. The HX
-page also showed serial `CLD07151`, firmware 2.0, HDMI input locked, and the
+page also showed serial `CLD001`, firmware 2.0, HDMI input locked, and the
 same four aspect raw codes (`0, 0, 0, 31`) as the service snapshot. This
 verifies live status delivery and connection health; it does not validate all
 Companion write actions.
@@ -375,25 +379,25 @@ was cleared and verified empty.
 
 On 2026-11-16, a temporary Companion button applied a one-step JSON profile to
 reassert the live HX UMD foreground code `22`. The module reported
-`Applied 1 profile step(s) to CLD07151` with no error, and its variables showed
+`Applied 1 profile step(s) to CLD001` with no error, and its variables showed
 `Yellow (Transparent 0%)` / code `22` afterward. The temporary button was
 cleared after the check. This verifies the Companion profile action → service
 → HX write/readback path for a live profile step.
 
-A separate Companion profile check reasserted MD-LX `LXAEG554`'s current
+A separate Companion profile check reasserted MD-LX `LXA001`'s current
 `HDMI to HDMI and SDI` output mode (code 3). The module reported
-`Applied 1 profile step(s) to LXAEG554` after the service's output-mode
+`Applied 1 profile step(s) to LXA001` after the service's output-mode
 setter verified the write. The temporary button in slot `1/1/2` was cleared.
 
 On 2026-11-16, the live service exported the current settings of HX
-`CLD07151`, reapplied all 77 steps, then exported again. The apply request
+`CLD001`, reapplied all 77 steps, then exported again. The apply request
 reported success for every step, and the final step list matched the
 baseline exactly. This checks full profile replay through the service with
 the current settings. The recorded post-reset profile has different routing
 and was not applied in this check.
 
 On 2026-11-17, an SSH client exported the current 77-step HX profile from the
-Pi-hosted service and posted that same profile back to `CLD07151`. The Pi log
+Pi-hosted service and posted that same profile back to `CLD001`. The Pi log
 records HTTP 200 for `/api/profile/apply`, followed by `BrokenPipeError` while
 writing the response: the SSH wrapper's 60-second response timeout had closed
 the connection. The service returns HTTP 200 only after every profile setter
@@ -418,16 +422,16 @@ checks the module action and service response, not the live Companion UI
 integration for 0.1.45.
 
 On 2026-11-17, a temporary Companion 0.1.45 MD-HX connection was configured
-for `CLD07151`. A temporary button ran **Export current configuration profile
+for `CLD001`. A temporary button ran **Export current configuration profile
 (JSON)**. Companion's `profile_export_result` variable reported
-`Exported 77 profile step(s) from CLD07151`, `profile_export_error` was empty,
+`Exported 77 profile step(s) from CLD001`, `profile_export_error` was empty,
 and `profile_export_json` contained the JSON profile. This verifies the live
 Companion UI action → 0.1.45 module → read-only service export path. The action
 did not write converter settings. The temporary button and connection were
 removed afterward.
 
 Later on 2026-11-17, the two original enabled Companion connections were
-upgraded in place to 0.1.45: MD-HX `CLD07151` and MD-LX `LXAEG554`. Companion
+upgraded in place to 0.1.45: MD-HX `CLD001` and MD-LX `LXA001`. Companion
 showed both connections in OK state at that version. Their labels, service
 URL, serial assignments, and 2000 ms poll intervals remained intact. At
 17:29 UTC, a fresh service status response reported both converters online
@@ -442,7 +446,7 @@ listed the new `custom_name` variable for both configured device connections.
 
 With those original connections on 0.1.45, a temporary Companion button ran
 the export action first against MD-HX, then against MD-LX. Their result
-variables reported 77 steps for `CLD07151` and one step for `LXAEG554`; both
+variables reported 77 steps for `CLD001` and one step for `LXA001`; both
 error variables were empty and each JSON output named the expected device
 model and serial. The button slot was cleared afterward. This confirms the
 export action and output variables on both actual configured connections;
@@ -456,7 +460,7 @@ settings matched the starting profile.
 
 On 2026-11-17, with the MD-HX and MD-LX Companion 0.1.45 connections using the
 Pi-hosted service, a temporary button ran **Set LX output mode** on
-`LXAEG554`. Auto Select (code 0) was applied; the Pi service logged HTTP 200
+`LXA001`. Auto Select (code 0) was applied; the Pi service logged HTTP 200
 and a fresh profile export read code 0 while the LX HDMI input remained locked
 at `HD 1920x1080i59.94`. The same action restored `HDMI to HDMI and SDI`
 (code 3); the Pi logged a second HTTP 200, and fresh export verified code 3,
@@ -487,7 +491,7 @@ matched the starting configuration. This checks stored values; threshold
 response against a calibrated input remains unverified.
 
 On 2026-11-17, all 35 audio-meter choices passed live service write/readback
-on HX `CLD07151`: each of the four group enables (0/1), style (0–1),
+on HX `CLD001`: each of the four group enables (0/1), style (0–1),
 combination (0–3), transparency (1–3), scale enable (0/1), bar scale (0–6),
 bar ballistics (0–2), float ballistics (0–2), and reference level (0–2).
 Every choice read back as requested. The service restored the captured values
@@ -597,16 +601,16 @@ source audio in this setup. The original route and full HX profile
 were restored and verified.
 
 After launching the web service with USB access, both converters enumerate
-and poll successfully: HX `CLD07151` reports HDMI `3G-A 1920x1080p60` and SDI
-`Unlocked`; LX `LXAEG554` reports SDI and HDMI `HD 1920x1080i59.94`. A
+and poll successfully: HX `CLD001` reports HDMI `3G-A 1920x1080p60` and SDI
+`Unlocked`; LX `LXA001` reports SDI and HDMI `HD 1920x1080i59.94`. A
 sandboxed scan returned an empty list while macOS IORegistry still showed both
 serials. The same `decimctl.list_devices()` call outside the sandbox returned
 both devices. Companion's module worker processes had no USB handles; the
 service was the only process that needed device access.
 
 On 2026-11-14, the user disconnected HDMI/capture hardware and both converters'
-USB connections. The live web panel continued listing HX `CLD07151` and LX
-`LXAEG554`, marked both Offline, showed `0 of 2 devices online`, and reported
+USB connections. The live web panel continued listing HX `CLD001` and LX
+`LXA001`, marked both Offline, showed `0 of 2 devices online`, and reported
 `USB device not found` for the selected HX. Its prior last-seen time remained
 visible. This confirms offline retention and reporting during simultaneous USB
 removal; reconnect recovery is still pending.
@@ -619,19 +623,19 @@ after a USB device reset; a physical unplug/replug cycle remains untested.
 
 On 2026-11-16, the service discovered both converters over USB and read their
 status without a discovery error. Ten status polls spaced two seconds apart
-reported both devices online each time. The HX (`CLD07151`, firmware 2.0)
+reported both devices online each time. The HX (`CLD001`, firmware 2.0)
 reported SDI Unlocked and HDMI `HD 1280x720p50`; its configured routes were
 SDI output from SDI IN, HDMI output from the scaler, HDMI IN as the scaler
 source, Source reference, and Scaler/TPG as the overlay target. Its scaler
-format was `HD 1920x1080i59.94`. The LX (`LXAEG554`, firmware 1.1) reported
+format was `HD 1920x1080i59.94`. The LX (`LXA001`, firmware 1.1) reported
 SDI Unlocked and HDMI `HD 1920x1080i59.94`, with output mode `HDMI to HDMI and
 SDI`. This verifies current two-device discovery and status decoding, and a
 short period of stable polling. It does not verify recovery across a live USB
 unplug/replug or a sustained run; those checks remain open.
 
 At 21:12 UTC the same day, a further read-only API poll again reported both
-converters online: HX `CLD07151` with HDMI locked at `HD 1280x720p50`, and LX
-`LXAEG554` with HDMI locked at `HD 1920x1080i59.94`. No settings were changed
+converters online: HX `CLD001` with HDMI locked at `HD 1280x720p50`, and LX
+`LXA001` with HDMI locked at `HD 1920x1080i59.94`. No settings were changed
 during this check.
 
 Later that day, after the user added the capture source, QuickTime listed
@@ -642,13 +646,13 @@ confirming that subsequent bytes in the stored 16-byte text field are rendered.
 This initial check confirmed the current string and output path; the later
 printable-ASCII sweep is recorded in the UMD character observation section.
 No recording was started and no converter setting was changed. A service
-status snapshot at 21:20 UTC still reported both HX `CLD07151` and LX `LXAEG554`
+status snapshot at 21:20 UTC still reported both HX `CLD001` and LX `LXA001`
 online, with the HX HDMI input locked at `HD 1280x720p50` and the LX HDMI input
 locked at `HD 1920x1080i59.94`.
 
 At 5:56 PM local time, after the native UCP app was closed, the refreshed web
-panel successfully read both converters. HX `CLD07151` reported firmware 2.0,
-SDI Unlocked, and HDMI `HD 1280x720p50`; LX `LXAEG554` reported firmware 1.1,
+panel successfully read both converters. HX `CLD001` reported firmware 2.0,
+SDI Unlocked, and HDMI `HD 1280x720p50`; LX `LXA001` reported firmware 1.1,
 SDI Unlocked, and HDMI `HD 1920x1080i59.94`. QuickTime still showed the Mac
 picture and yellow UMD overlay at 5:57 PM. The service had briefly reported
 only one of two devices online during the foreground-colour check before UCP
@@ -666,7 +670,7 @@ The source changes therefore still need a service restart before the revised
 mapping is active in the live web panel. No converter settings were changed.
 
 During a visible UCP 3.0.6 inspection on 2026-11-16, its header first showed
-`Available Devices = 2` with MD-LX `LXAEG554` selected. In later read-only UI
+`Available Devices = 2` with MD-LX `LXA001` selected. In later read-only UI
 observations the count fell to `1`; MD-LX still showed HDMI locked at
 `HD 1920x1080i59.94` and SDI Unlocked. The decimator-net API was not responding
 to a shell request from the managed command environment during the inspection.
@@ -677,7 +681,7 @@ during the UCP count fluctuation, and this observation does not isolate the
 cause. No UCP controls that write device settings were activated.
 
 In a later live panel check on 2026-11-16, Safari loaded the web service and
-reported two discovered devices but only one online. HX `CLD07151` was offline
+reported two discovered devices but only one online. HX `CLD001` was offline
 with `unable to claim usb device` / `Could not claim the FTDI USB device`, last
 seen at 5:39:34 PM. The UCP app was also running according to the host app
 inventory. Concurrent USB ownership is the leading explanation for this
@@ -688,15 +692,15 @@ Just after 6:00 PM local time on 2026-11-16, the service had no listener on
 `127.0.0.1:8765`, and a request to `/api/status` could not connect. The native
 UCP app was closed. Starting the existing `decimator-web` entry point restored
 the listener and status API; a fresh snapshot reported both converters online
-with no discovery error. HX `CLD07151` reported HDMI `HD 1280x720p50` and SDI
-Unlocked; LX `LXAEG554` reported HDMI `HD 1920x1080i59.94` and SDI Unlocked.
+with no discovery error. HX `CLD001` reported HDMI `HD 1280x720p50` and SDI
+Unlocked; LX `LXA001` reported HDMI `HD 1920x1080i59.94` and SDI Unlocked.
 This establishes that the web service process was stopped before restart; it
 does not establish why it stopped.
 
 ## Load Defaults observation
 
 On 2026-11-14, with the web service stopped to avoid USB contention, UCP 3.0.6
-ARM selected HX `CLD07151` and invoked its visible **Load Defaults** button.
+ARM selected HX `CLD001` and invoked its visible **Load Defaults** button.
 Before the reset, the test changed audio-meter style, combination,
 transparency, bar ballistics, and the stored UMD text. After the reset, visible
 UCP pages showed the tested values back at Vertical Bars, Bar and Float, 0%
@@ -721,7 +725,7 @@ path. A configuration file can later apply individually mapped settings, but
 that is distinct from the device's factory Load Defaults operation.
 
 On 2026-11-17, the web Setup page's built-in **Observed MD-HX defaults**
-profile was applied to HX `CLD07151`. The service reported all 77 profile
+profile was applied to HX `CLD001`. The service reported all 77 profile
 steps applied. A fresh export matched the bundled 77-step profile exactly,
 with zero differing steps. The saved pre-test profile was then applied; the
 service again reported all 77 steps applied, and a fresh export matched the
@@ -739,10 +743,10 @@ bits according to the upstream `decimctl` register comment produces the
 
 ## Public references
 
-- `reference/MD-HX_HARDWARE_MANUAL_FV2.0.pdf` — MD-HX V2 operating manual,
+- Manufacturer MD-HX Hardware Manual FV2.0 — MD-HX V2 operating manual,
   including Aspect (p. 10), Graticules (pp. 14–16), Text Overlays (pp. 17–18),
   and Setup (p. 19).
-- `reference/MD-LX_brochure.pdf` — MD-LX supported conversion modes and
+- Manufacturer MD-LX brochure — MD-LX supported conversion modes and
   product specifications. The official MD-LX product page currently links the
   brochure and control-panel download, rather than a separate operating manual.
 
@@ -1000,7 +1004,7 @@ unlocked, matching the restored HX SDI-input route. Video behavior during this
 simultaneous-loss pass was not captured.
 
 On 2026-11-17, a read-only 30-second service poll sampled status 16 times.
-Both `CLD07151` and `LXAEG554` stayed online in every sample, and discovery
+Both `CLD001` and `LXA001` stayed online in every sample, and discovery
 reported no errors. The final inputs were HX HDMI `3G-A 1920x1080p50` and SDI
 unlocked; LX HDMI `HD 1920x1080i59.94` and SDI unlocked. The HX test generator
 was Off, both test-audio outputs were Off, and the LX was in
@@ -1026,7 +1030,7 @@ Mac picture with the UMD overlay. Final service readback confirmed both
 converters online, no discovery error, HX scaler at 1080i59.94, and LX HDMI
 locked at 1080i59.94.
 
-On 2026-11-17, the TBS encoder's enabled SRT listener at `192.168.42.125:9000`
+On 2026-11-17, the TBS encoder's enabled SRT listener at `192.0.2.30:9000`
 was read as a caller from the Mac with VLC, bypassing the USB capture card. A
 direct SRT still showed the Mac picture and yellow HX UMD overlay through the
 HX → LX chain. The stream reader was stopped after the still was captured; no
@@ -1051,7 +1055,7 @@ Connections page showed MD-HX and MD-LX enabled and OK at that version, with
 their existing labels and serial assignments intact. The new read-only
 **Load observed MD-HX defaults profile (JSON)** action was run from a temporary
 button after updating the Pi web package. Companion reported `Loaded 77 mapped
-settings for CLD07151; no converter settings were changed`, and its JSON
+settings for CLD001; no converter settings were changed`, and its JSON
 variable contained the profile. The temporary button was cleared afterward.
 No converter settings were changed during this check.
 
@@ -1064,7 +1068,7 @@ changing encoder or converter settings.
 
 On 2026-11-17, the existing MD-HX Companion connection ran a temporary button
 with **Export current configuration profile (JSON)**. The live variables
-reported `Exported 77 profile step(s) from CLD07151`, an empty error, and the
+reported `Exported 77 profile step(s) from CLD001`, an empty error, and the
 JSON profile. This confirms the export action through the configured
 connection; it did not write converter settings. The temporary button was
 cleared afterward.

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "scope": "Static buffer arguments only. Character conversion and hardware readback unverified.",
+  "helper": "0x10068eec8",
+  "register": "0xc0",
+  "length": 16,
+  "runtime_buffer_offset": "0x318",
+  "families": {
+    "CPA family": {
+      "constructor": "0x10069ab74",
+      "instructions": "0x1006a5848",
+      "write_call": "0x1006a5854"
+    },
+    "KPA family": {
+      "constructor": "0x1006d4380",
+      "instructions": "0x1006e9300",
+      "write_call": "0x1006e930c"
+    }
+  }
+}

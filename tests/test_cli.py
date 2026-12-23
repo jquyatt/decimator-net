@@ -60,7 +60,7 @@ class HXAudioMeterDecodeTests(unittest.TestCase):
 
 class DevicePollingTests(unittest.TestCase):
     def test_known_device_returns_online_after_disappearing_and_rediscovering(self):
-        serial = "CLD07151"
+        serial = "CLD001"
         previous = {
             "serial": serial,
             "model": "MD-HX",

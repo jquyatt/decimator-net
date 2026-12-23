@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "headings": [
+    "X",
+    "Y",
+    "Size"
+  ],
+  "stored_range": [
+    0,
+    2047
+  ],
+  "constructor_numeric_parameters": [
+    0,
+    100,
+    0
+  ],
+  "fields": {
+    "tally-x": {
+      "site": "0x1006b5344",
+      "runtime_offset": 52,
+      "refresh": "0x1006c06c4",
+      "commit": "0x1006bfa40"
+    },
+    "tally-y": {
+      "site": "0x1006b53b8",
+      "runtime_offset": 56,
+      "refresh": "0x1006c0734",
+      "commit": "0x1006bfac0"
+    }
+  },
+  "ranges": [
+    {
+      "start": "0x1006b5234",
+      "end_exclusive": "0x1006b5430",
+      "sha256": "33bcd7cedd97ab9aaacde230d0beef9c870ca52833b63885e28aed730c93315a"
+    },
+    {
+      "start": "0x1006c0694",
+      "end_exclusive": "0x1006c0754",
+      "sha256": "142bec7ad67622e33aef34f1665218be4b52628df4ce4d3fcbd9cad17e9bc321"
+    },
+    {
+      "start": "0x1006bfa00",
+      "end_exclusive": "0x1006bfac4",
+      "sha256": "f80de2a5ec3182fb6f4f4c2b184d8e0222634447f4a459ba76b1a2333f0aa962"
+    }
+  ],
+  "scope": "Static numeric UI and runtime fields. Serialized widths are 11 bits. Hardware unverified."
+}

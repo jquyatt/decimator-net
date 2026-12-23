@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "scope": "KPA family static constructor and synchronization trace; hardware behavior unverified",
+  "decompiled_sha256": {
+    "1006ced08": "941cf844dd5f9bf30304c14683a0fca09c0b54c23d5c5d1339d77672e678f52f",
+    "1006d8ee8": "24fcce7551b89c0d8df76c0aef3c9eabb75d8359c4e18c180d41f4fb8bf48f22",
+    "1006e3220": "07c6b3b5e7e809f9a73ec910bc58151ccaccf7409b00791bfeb39e944b771012",
+    "1006e4698": "1027d2c25aa728860fd953824f66139c005819db3f8c927082511e6112bd09b9",
+    "1006e47a4": "5ac178e2ed9eeecd60ba1b038c0ef37da1930e845abfad79add7420cda96408c",
+    "1006e4ae8": "944bba1e6c8be778d8a414fe56472a73df8c6b29612d42d9439e445c51af4023",
+    "1006e4b08": "e23c4c9d71b7663b6dad332f51cf442d74f98964b572bcf1679e4c1bbb321cf7"
+  },
+  "aspects": [
+    {
+      "site": "0x1006d0fd0",
+      "label": "SD Input Aspect",
+      "callback": "0x1006e4698",
+      "address": "0x23",
+      "mask": "0x03"
+    },
+    {
+      "site": "0x1006d102c",
+      "label": "SD Output Aspect",
+      "callback": "0x1006e47a4",
+      "address": "0x24",
+      "mask": "0x03"
+    }
+  ],
+  "refresh": "0x1006d8ee8",
+  "semantics": "Stock callbacks write a full byte with the selected low two bits. Offline fixture preserves upper bits.",
+  "preview": {
+    "sites": [
+      "0x1006d158c",
+      "0x1006d1670"
+    ],
+    "callbacks": [
+      "0x1006e4ae8",
+      "0x1006e4b08"
+    ],
+    "shared_geometry_routine": "0x1006e3220",
+    "scope": "Local preview geometry; no hardware write in the traced callbacks."
+  },
+  "menu": [
+    {
+      "label": "4:3",
+      "code": 0
+    },
+    {
+      "label": "14:9",
+      "code": 1
+    },
+    {
+      "label": "16:9",
+      "code": 2
+    }
+  ]
+}

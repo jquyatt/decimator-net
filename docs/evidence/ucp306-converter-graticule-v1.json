@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "write_helper": "0x10068eec8",
+  "blocks": [
+    {
+      "address": 81,
+      "length": 4
+    },
+    {
+      "address": 86,
+      "length": 4
+    }
+  ],
+  "families": {
+    "CPA": {
+      "helper": "0x1006a3724",
+      "write_calls": [
+        "0x1006a383c",
+        "0x1006a38fc"
+      ],
+      "presets": {
+        "anamorphic": {
+          "wrapper": "0x1006a3de8",
+          "blocks": [
+            [
+              10,
+              10,
+              190,
+              190
+            ],
+            [
+              20,
+              20,
+              180,
+              180
+            ]
+          ]
+        },
+        "letterbox": {
+          "wrapper": "0x1006a3e2c",
+          "blocks": [
+            [
+              35,
+              10,
+              165,
+              190
+            ],
+            [
+              45,
+              20,
+              155,
+              180
+            ]
+          ]
+        },
+        "pillarbox": {
+          "wrapper": "0x1006a3e70",
+          "blocks": [
+            [
+              10,
+              35,
+              190,
+              165
+            ],
+            [
+              20,
+              45,
+              180,
+              155
+            ]
+          ]
+        }
+      }
+    },
+    "KPA": {
+      "helper": "0x1006e71dc",
+      "write_calls": [
+        "0x1006e72f4",
+        "0x1006e73b4"
+      ],
+      "presets": {
+        "anamorphic": {
+          "wrapper": "0x1006e78a0",
+          "blocks": [
+            [
+              10,
+              10,
+              190,
+              190
+            ],
+            [
+              20,
+              20,
+              180,
+              180
+            ]
+          ]
+        },
+        "letterbox": {
+          "wrapper": "0x1006e78e4",
+          "blocks": [
+            [
+              35,
+              10,
+              165,
+              190
+            ],
+            [
+              45,
+              20,
+              155,
+              180
+            ]
+          ]
+        },
+        "pillarbox": {
+          "wrapper": "0x1006e7928",
+          "blocks": [
+            [
+              10,
+              35,
+              190,
+              165
+            ],
+            [
+              20,
+              45,
+              180,
+              155
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "scope": "Static native argument and byte-order check. Hardware unverified."
+}

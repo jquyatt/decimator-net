@@ -1,0 +1,1187 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "scope": "Converter panel constructor order. Values are selector indices, not complete register bytes.",
+  "menus": {
+    "cpa-converter-format": {
+      "constructor_range": [
+        "0x100697318",
+        "0x1006974f4"
+      ],
+      "constructor_sha256": "7fee76485ba8878a8d139f2c72b20f8047f90b9e5674b00701650cebf039a8ae",
+      "handler": "0x1006a0034",
+      "items": [
+        {
+          "label": "SD 720x480i59.94",
+          "value": "0",
+          "index": 0,
+          "literal": "0x10081ed3c"
+        },
+        {
+          "label": "SD 720x576i50",
+          "value": "1",
+          "index": 1,
+          "literal": "0x10081ed6c"
+        },
+        {
+          "label": "ED 720x480p59.94",
+          "value": "2",
+          "index": 2,
+          "literal": "0x10081ed9c"
+        },
+        {
+          "label": "ED 720x576p50",
+          "value": "3",
+          "index": 3,
+          "literal": "0x10081edcc"
+        },
+        {
+          "label": "HD 1920x1080i60",
+          "value": "4",
+          "index": 4,
+          "literal": "0x10081edfc"
+        },
+        {
+          "label": "HD 1920x1080i59.94",
+          "value": "5",
+          "index": 5,
+          "literal": "0x10081ee2c"
+        },
+        {
+          "label": "HD 1920x1080i50",
+          "value": "6",
+          "index": 6,
+          "literal": "0x10081ee6c"
+        },
+        {
+          "label": "HD 1920x1080psf30",
+          "value": "7",
+          "index": 7,
+          "literal": "0x10081ee9c"
+        },
+        {
+          "label": "HD 1920x1080psf29.97",
+          "value": "8",
+          "index": 8,
+          "literal": "0x10081eecc"
+        },
+        {
+          "label": "HD 1920x1080psf25",
+          "value": "9",
+          "index": 9,
+          "literal": "0x10081ef0c"
+        },
+        {
+          "label": "HD 1920x1080psf24",
+          "value": "10",
+          "index": 10,
+          "literal": "0x10081ef3c"
+        },
+        {
+          "label": "HD 1920x1080psf23.98",
+          "value": "11",
+          "index": 11,
+          "literal": "0x10081ef6c"
+        },
+        {
+          "label": "HD 1920x1080p30",
+          "value": "12",
+          "index": 12,
+          "literal": "0x10081efac"
+        },
+        {
+          "label": "HD 1920x1080p29.97",
+          "value": "13",
+          "index": 13,
+          "literal": "0x10081efdc"
+        },
+        {
+          "label": "HD 1920x1080p25",
+          "value": "14",
+          "index": 14,
+          "literal": "0x10081f01c"
+        },
+        {
+          "label": "HD 1920x1080p24",
+          "value": "15",
+          "index": 15,
+          "literal": "0x10081f04c"
+        },
+        {
+          "label": "HD 1920x1080p23.98",
+          "value": "16",
+          "index": 16,
+          "literal": "0x10081f07c"
+        },
+        {
+          "label": "HD 1280x720p60",
+          "value": "17",
+          "index": 17,
+          "literal": "0x10081f0bc"
+        },
+        {
+          "label": "HD 1280x720p59.94",
+          "value": "18",
+          "index": 18,
+          "literal": "0x10081f0ec"
+        },
+        {
+          "label": "HD 1280x720p50",
+          "value": "19",
+          "index": 19,
+          "literal": "0x10081f11c"
+        },
+        {
+          "label": "HD 1280x720p30",
+          "value": "20",
+          "index": 20,
+          "literal": "0x10081f14c"
+        },
+        {
+          "label": "HD 1280x720p29.97",
+          "value": "21",
+          "index": 21,
+          "literal": "0x10081f17c"
+        },
+        {
+          "label": "HD 1280x720p25",
+          "value": "22",
+          "index": 22,
+          "literal": "0x10081f1ac"
+        },
+        {
+          "label": "HD 1280x720p24",
+          "value": "23",
+          "index": 23,
+          "literal": "0x10081f1dc"
+        },
+        {
+          "label": "HD 1280x720p23.98",
+          "value": "24",
+          "index": 24,
+          "literal": "0x10081f20c"
+        },
+        {
+          "label": "3G 1920x1080p60",
+          "value": "25",
+          "index": 25,
+          "literal": "0x10081f23c"
+        },
+        {
+          "label": "3G 1920x1080p59.94",
+          "value": "26",
+          "index": 26,
+          "literal": "0x10081f26c"
+        },
+        {
+          "label": "3G 1920x1080p50",
+          "value": "27",
+          "index": 27,
+          "literal": "0x10081f2ac"
+        }
+      ]
+    },
+    "converter-format": {
+      "constructor_range": [
+        "0x1006d0110",
+        "0x1006d04bc"
+      ],
+      "constructor_sha256": "d7f944f6fc307661a69f013d666ec5c842a35f79d998dffc5f8f81ddb190967c",
+      "handler": "0x1006e1b18",
+      "items": [
+        {
+          "label": "SD 720x480i59.94",
+          "value": "0",
+          "index": 0,
+          "literal": "0x10082b82c"
+        },
+        {
+          "label": "SD 720x576i50",
+          "value": "1",
+          "index": 1,
+          "literal": "0x10082b85c"
+        },
+        {
+          "label": "ED 720x480p59.94",
+          "value": "2",
+          "index": 2,
+          "literal": "0x10082b88c"
+        },
+        {
+          "label": "ED 720x576p50",
+          "value": "3",
+          "index": 3,
+          "literal": "0x10082b8bc"
+        },
+        {
+          "label": "HD 1280x720p60",
+          "value": "4",
+          "index": 4,
+          "literal": "0x10082b8ec"
+        },
+        {
+          "label": "HD 1280x720p59.94",
+          "value": "5",
+          "index": 5,
+          "literal": "0x10082b91c"
+        },
+        {
+          "label": "HD 1280x720p50",
+          "value": "6",
+          "index": 6,
+          "literal": "0x10082b94c"
+        },
+        {
+          "label": "HD 1280x720p30",
+          "value": "7",
+          "index": 7,
+          "literal": "0x10082b97c"
+        },
+        {
+          "label": "HD 1280x720p29.97",
+          "value": "8",
+          "index": 8,
+          "literal": "0x10082b9ac"
+        },
+        {
+          "label": "HD 1280x720p25",
+          "value": "9",
+          "index": 9,
+          "literal": "0x10082b9dc"
+        },
+        {
+          "label": "HD 1280x720p24",
+          "value": "10",
+          "index": 10,
+          "literal": "0x10082ba0c"
+        },
+        {
+          "label": "HD 1280x720p23.98",
+          "value": "11",
+          "index": 11,
+          "literal": "0x10082ba3c"
+        },
+        {
+          "label": "HD 1920x1080i60",
+          "value": "12",
+          "index": 12,
+          "literal": "0x10082ba6c"
+        },
+        {
+          "label": "HD 1920x1080i59.94",
+          "value": "13",
+          "index": 13,
+          "literal": "0x10082ba9c"
+        },
+        {
+          "label": "HD 1920x1080i50",
+          "value": "14",
+          "index": 14,
+          "literal": "0x10082badc"
+        },
+        {
+          "label": "HD 1920x1080psf30",
+          "value": "15",
+          "index": 15,
+          "literal": "0x10082bb0c"
+        },
+        {
+          "label": "HD 1920x1080psf29.97",
+          "value": "16",
+          "index": 16,
+          "literal": "0x10082bb3c"
+        },
+        {
+          "label": "HD 1920x1080psf25",
+          "value": "17",
+          "index": 17,
+          "literal": "0x10082bb7c"
+        },
+        {
+          "label": "HD 1920x1080psf24",
+          "value": "18",
+          "index": 18,
+          "literal": "0x10082bbac"
+        },
+        {
+          "label": "HD 1920x1080psf23.98",
+          "value": "19",
+          "index": 19,
+          "literal": "0x10082bbdc"
+        },
+        {
+          "label": "HD 1920x1080p30",
+          "value": "20",
+          "index": 20,
+          "literal": "0x10082bc1c"
+        },
+        {
+          "label": "HD 1920x1080p29.97",
+          "value": "21",
+          "index": 21,
+          "literal": "0x10082bc4c"
+        },
+        {
+          "label": "HD 1920x1080p25",
+          "value": "22",
+          "index": 22,
+          "literal": "0x10082bc8c"
+        },
+        {
+          "label": "HD 1920x1080p24",
+          "value": "23",
+          "index": 23,
+          "literal": "0x10082bcbc"
+        },
+        {
+          "label": "HD 1920x1080p23.98",
+          "value": "24",
+          "index": 24,
+          "literal": "0x10082bcec"
+        },
+        {
+          "label": "HD 2048x1080psf30",
+          "value": "25",
+          "index": 25,
+          "literal": "0x10082bd2c"
+        },
+        {
+          "label": "HD 2048x1080psf29.97",
+          "value": "26",
+          "index": 26,
+          "literal": "0x10082bd5c"
+        },
+        {
+          "label": "HD 2048x1080psf25",
+          "value": "27",
+          "index": 27,
+          "literal": "0x10082bd9c"
+        },
+        {
+          "label": "HD 2048x1080psf24",
+          "value": "28",
+          "index": 28,
+          "literal": "0x10082bdcc"
+        },
+        {
+          "label": "HD 2048x1080psf23.98",
+          "value": "29",
+          "index": 29,
+          "literal": "0x10082bdfc"
+        },
+        {
+          "label": "HD 2048x1080p30",
+          "value": "30",
+          "index": 30,
+          "literal": "0x10082be3c"
+        },
+        {
+          "label": "HD 2048x1080p29.97",
+          "value": "31",
+          "index": 31,
+          "literal": "0x10082be6c"
+        },
+        {
+          "label": "HD 2048x1080p25",
+          "value": "32",
+          "index": 32,
+          "literal": "0x10082beac"
+        },
+        {
+          "label": "HD 2048x1080p24",
+          "value": "33",
+          "index": 33,
+          "literal": "0x10082bedc"
+        },
+        {
+          "label": "HD 2048x1080p23.98",
+          "value": "34",
+          "index": 34,
+          "literal": "0x10082bf0c"
+        },
+        {
+          "label": "3G 1920x1080p60",
+          "value": "35",
+          "index": 35,
+          "literal": "0x10082bf4c"
+        },
+        {
+          "label": "3G 1920x1080p59.94",
+          "value": "36",
+          "index": 36,
+          "literal": "0x10082bf7c"
+        },
+        {
+          "label": "3G 1920x1080p50",
+          "value": "37",
+          "index": 37,
+          "literal": "0x10082bfbc"
+        },
+        {
+          "label": "3G 2048x1080p60",
+          "value": "38",
+          "index": 38,
+          "literal": "0x10082bfec"
+        },
+        {
+          "label": "3G 2048x1080p59.94",
+          "value": "39",
+          "index": 39,
+          "literal": "0x10082c01c"
+        },
+        {
+          "label": "3G 2048x1080p50",
+          "value": "40",
+          "index": 40,
+          "literal": "0x10082c05c"
+        },
+        {
+          "label": "6G 3840x2160p30",
+          "value": "41",
+          "index": 41,
+          "literal": "0x10082c08c"
+        },
+        {
+          "label": "6G 3840x2160p29.97",
+          "value": "42",
+          "index": 42,
+          "literal": "0x10082c0bc"
+        },
+        {
+          "label": "6G 3840x2160p25",
+          "value": "43",
+          "index": 43,
+          "literal": "0x10082c0fc"
+        },
+        {
+          "label": "6G 3840x2160p24",
+          "value": "44",
+          "index": 44,
+          "literal": "0x10082c12c"
+        },
+        {
+          "label": "6G 3840x2160p23.98",
+          "value": "45",
+          "index": 45,
+          "literal": "0x10082c15c"
+        },
+        {
+          "label": "6G 4096x2160p30",
+          "value": "46",
+          "index": 46,
+          "literal": "0x10082c19c"
+        },
+        {
+          "label": "6G 4096x2160p29.97",
+          "value": "47",
+          "index": 47,
+          "literal": "0x10082c1cc"
+        },
+        {
+          "label": "6G 4096x2160p25",
+          "value": "48",
+          "index": 48,
+          "literal": "0x10082c20c"
+        },
+        {
+          "label": "6G 4096x2160p24",
+          "value": "49",
+          "index": 49,
+          "literal": "0x10082c23c"
+        },
+        {
+          "label": "6G 4096x2160p23.98",
+          "value": "50",
+          "index": 50,
+          "literal": "0x10082c26c"
+        },
+        {
+          "label": "12G 3840x2160p60",
+          "value": "51",
+          "index": 51,
+          "literal": "0x10082c2ac"
+        },
+        {
+          "label": "12G 3840x2160p59.94",
+          "value": "52",
+          "index": 52,
+          "literal": "0x10082c2dc"
+        },
+        {
+          "label": "12G 3840x2160p50",
+          "value": "53",
+          "index": 53,
+          "literal": "0x10082c31c"
+        },
+        {
+          "label": "12G 4096x2160p60",
+          "value": "54",
+          "index": 54,
+          "literal": "0x10082c34c"
+        },
+        {
+          "label": "12G 4096x2160p59.94",
+          "value": "55",
+          "index": 55,
+          "literal": "0x10082c37c"
+        },
+        {
+          "label": "12G 4096x2160p50",
+          "value": "56",
+          "index": 56,
+          "literal": "0x10082c3bc"
+        }
+      ]
+    },
+    "input-image-aspect": {
+      "constructor_range": [
+        "0x1006d18e4",
+        "0x1006d1ab4"
+      ],
+      "constructor_sha256": "800e83b668b73daae24f63e959a68cf590b21b3699ab874c15008a5bc7ffb2fd",
+      "handler": "0x1006e48b0",
+      "items": [
+        {
+          "label": "Input",
+          "value": "0",
+          "index": 0,
+          "literal": "0x10082ebac"
+        },
+        {
+          "label": "4:3 (1.333)",
+          "value": "1",
+          "index": 1,
+          "literal": "0x10082ebcc"
+        },
+        {
+          "label": "14:9 (1.556)",
+          "value": "2",
+          "index": 2,
+          "literal": "0x10082ebfc"
+        },
+        {
+          "label": "16:9 (1.778)",
+          "value": "3",
+          "index": 3,
+          "literal": "0x10082ec2c"
+        },
+        {
+          "label": "256:135 (1.896)",
+          "value": "4",
+          "index": 4,
+          "literal": "0x10082ec5c"
+        },
+        {
+          "label": "64:87 (0.736)",
+          "value": "5",
+          "index": 5,
+          "literal": "0x10082ec8c"
+        },
+        {
+          "label": "3:4 (0.75)",
+          "value": "6",
+          "index": 6,
+          "literal": "0x10082ecbc"
+        },
+        {
+          "label": "1:1 (1)",
+          "value": "7",
+          "index": 7,
+          "literal": "0x10082ecec"
+        },
+        {
+          "label": "5:4 (1.25)",
+          "value": "8",
+          "index": 8,
+          "literal": "0x10082ed0c"
+        },
+        {
+          "label": "32:25 (1.28)",
+          "value": "9",
+          "index": 9,
+          "literal": "0x10082ed3c"
+        },
+        {
+          "label": "192:145 (1.324)",
+          "value": "10",
+          "index": 10,
+          "literal": "0x10082ed6c"
+        },
+        {
+          "label": "296:221 (1.339)",
+          "value": "11",
+          "index": 11,
+          "literal": "0x10082ed9c"
+        },
+        {
+          "label": "960:617 (1.556)",
+          "value": "12",
+          "index": 12,
+          "literal": "0x10082edcc"
+        },
+        {
+          "label": "467:300 (1.557)",
+          "value": "13",
+          "index": 13,
+          "literal": "0x10082edfc"
+        },
+        {
+          "label": "51:32 (1.594)",
+          "value": "14",
+          "index": 14,
+          "literal": "0x10082ee2c"
+        },
+        {
+          "label": "307:192 (1.599)",
+          "value": "15",
+          "index": 15,
+          "literal": "0x10082ee5c"
+        },
+        {
+          "label": "8:5 (1.6)",
+          "value": "16",
+          "index": 16,
+          "literal": "0x10082ee8c"
+        },
+        {
+          "label": "5:3 (1.667)",
+          "value": "17",
+          "index": 17,
+          "literal": "0x10082eeac"
+        },
+        {
+          "label": "53:30 (1.767)",
+          "value": "18",
+          "index": 18,
+          "literal": "0x10082eedc"
+        },
+        {
+          "label": "85:48 (1.771)",
+          "value": "19",
+          "index": 19,
+          "literal": "0x10082ef0c"
+        },
+        {
+          "label": "133:75 (1.773)",
+          "value": "20",
+          "index": 20,
+          "literal": "0x10082ef3c"
+        },
+        {
+          "label": "71:40 (1.775)",
+          "value": "21",
+          "index": 21,
+          "literal": "0x10082ef6c"
+        },
+        {
+          "label": "932:525 (1.775)",
+          "value": "22",
+          "index": 22,
+          "literal": "0x10082ef9c"
+        },
+        {
+          "label": "341:192 (1.776)",
+          "value": "23",
+          "index": 23,
+          "literal": "0x10082efcc"
+        },
+        {
+          "label": "683:384 (1.779)",
+          "value": "24",
+          "index": 24,
+          "literal": "0x10082effc"
+        },
+        {
+          "label": "9:5 (1.8)",
+          "value": "25",
+          "index": 25,
+          "literal": "0x10082f02c"
+        },
+        {
+          "label": "64:35 (1.829)",
+          "value": "26",
+          "index": 26,
+          "literal": "0x10082f04c"
+        },
+        {
+          "label": "72:35 (2.057)",
+          "value": "27",
+          "index": 27,
+          "literal": "0x10082f07c"
+        }
+      ]
+    },
+    "output-image-aspect": {
+      "constructor_range": [
+        "0x1006d1af4",
+        "0x1006d1b54"
+      ],
+      "constructor_sha256": "92df0127aa488ef4d925ba7218a62d23d69fd107f73e8d7afb427ab7eb8b6b24",
+      "handler": "0x1006e49cc",
+      "items": [
+        {
+          "label": "Fit (Letter/Pillar Box or Anamorphic)",
+          "value": "0",
+          "index": 0,
+          "literal": "0x10082f0ac"
+        },
+        {
+          "label": "Fill (Centre Cut or Anamorphic)",
+          "value": "1",
+          "index": 1,
+          "literal": "0x10082f10c"
+        },
+        {
+          "label": "Fill (Left/Top Cut or Anamorphic)",
+          "value": "2",
+          "index": 2,
+          "literal": "0x10082f15c"
+        },
+        {
+          "label": "Fill (Right/Bottom Cut or Anamorphic)",
+          "value": "3",
+          "index": 3,
+          "literal": "0x10082f1ac"
+        },
+        {
+          "label": "Stretch",
+          "value": "4",
+          "index": 4,
+          "literal": "0x10082f20c"
+        }
+      ]
+    },
+    "cpa-sd-to-sd-aspect": {
+      "constructor_range": [
+        "0x100697570",
+        "0x100697a44"
+      ],
+      "constructor_sha256": "f51dfbb7d11b3a8073b7ce77254a3ace095b11a856d016d983881fe3d7bb7d76",
+      "handler": "0x1006a013c",
+      "items": [
+        {
+          "label": "1. ANAMORPHIC (IN and OUT have same aspect)",
+          "value": "0",
+          "index": 0,
+          "literal": "0x10081f30c"
+        },
+        {
+          "label": "2. IN=16:9 FS,OUT=14:9 with 16:9 LB",
+          "value": "1",
+          "index": 1,
+          "literal": "0x10081f37c"
+        },
+        {
+          "label": "3. IN=16:9 FS,OUT=4:3 with 16:9 LB",
+          "value": "2",
+          "index": 2,
+          "literal": "0x10081f3dc"
+        },
+        {
+          "label": "4. IN=16:9 FS,OUT=14:9 with 16:9 CC",
+          "value": "3",
+          "index": 3,
+          "literal": "0x10081f43c"
+        },
+        {
+          "label": "5. IN=16:9 FS,OUT=4:3 with 16:9 CC",
+          "value": "4",
+          "index": 4,
+          "literal": "0x10081f49c"
+        },
+        {
+          "label": "6. IN=16:9 with 14:9 PB,OUT=4:3 with 14:9 LB",
+          "value": "5",
+          "index": 5,
+          "literal": "0x10081f4fc"
+        },
+        {
+          "label": "7. IN=16:9 with 14:9 PB,OUT=4:3 with 14:9 CC",
+          "value": "6",
+          "index": 6,
+          "literal": "0x10081f56c"
+        },
+        {
+          "label": "8. IN=16:9 with 14:9 PB,OUT=16:9 with 14:9 ZM",
+          "value": "7",
+          "index": 7,
+          "literal": "0x10081f5dc"
+        },
+        {
+          "label": "9. IN=16:9 with 4:3 PB,OUT=14:9 with 4:3 PB",
+          "value": "8",
+          "index": 8,
+          "literal": "0x10081f64c"
+        },
+        {
+          "label": "10. IN=16:9 with 4:3 PB,OUT=16:9 with 4:3 ZM",
+          "value": "9",
+          "index": 9,
+          "literal": "0x10081f6bc"
+        },
+        {
+          "label": "11. IN=16:9 with 4:3 PB,OUT=14:9 with 4:3 ZM",
+          "value": "10",
+          "index": 10,
+          "literal": "0x10081f72c"
+        },
+        {
+          "label": "12. IN=14:9 FS,OUT=16:9 with 14:9 PB",
+          "value": "11",
+          "index": 11,
+          "literal": "0x10081f79c"
+        },
+        {
+          "label": "13. IN=14:9 FS,OUT=4:3 with 14:9 LB",
+          "value": "12",
+          "index": 12,
+          "literal": "0x10081f7fc"
+        },
+        {
+          "label": "14. IN=14:9 FS,OUT=4:3 with 14:9 CC",
+          "value": "13",
+          "index": 13,
+          "literal": "0x10081f85c"
+        },
+        {
+          "label": "15. IN=14:9 FS,OUT=16:9 with 14:9 ZM",
+          "value": "14",
+          "index": 14,
+          "literal": "0x10081f8bc"
+        },
+        {
+          "label": "16. IN=14:9 with 4:3 PB,OUT=16:9 with 4:3 PB",
+          "value": "15",
+          "index": 15,
+          "literal": "0x10081f91c"
+        },
+        {
+          "label": "17. IN=14:9 with 4:3 PB,OUT=16:9 with 4:3 ZM",
+          "value": "16",
+          "index": 16,
+          "literal": "0x10081f98c"
+        },
+        {
+          "label": "18. IN=14:9 with 4:3 PB,OUT=14:9 with 4:3 ZM",
+          "value": "17",
+          "index": 17,
+          "literal": "0x10081f9fc"
+        },
+        {
+          "label": "19. IN=14:9 with 16:9 LB,OUT=4:3 with 16:9 LB",
+          "value": "18",
+          "index": 18,
+          "literal": "0x10081fa6c"
+        },
+        {
+          "label": "20. IN=14:9 with 16:9 LB,OUT=14:9 with 16:9 CC",
+          "value": "19",
+          "index": 19,
+          "literal": "0x10081fadc"
+        },
+        {
+          "label": "21. IN=14:9 with 16:9 LB,OUT=4:3 with 16:9 CC",
+          "value": "20",
+          "index": 20,
+          "literal": "0x10081fb4c"
+        },
+        {
+          "label": "22. IN=4:3 FS,OUT=16:9 with 4:3 PB",
+          "value": "21",
+          "index": 21,
+          "literal": "0x10081fbbc"
+        },
+        {
+          "label": "23. IN=4:3 FS,OUT=14:9 with 4:3 PB",
+          "value": "22",
+          "index": 22,
+          "literal": "0x10081fc1c"
+        },
+        {
+          "label": "24. IN=4:3 FS,OUT=16:9 with 4:3 ZM",
+          "value": "23",
+          "index": 23,
+          "literal": "0x10081fc7c"
+        },
+        {
+          "label": "25. IN=4:3 FS,OUT=14:9 with 4:3 ZM",
+          "value": "24",
+          "index": 24,
+          "literal": "0x10081fcdc"
+        },
+        {
+          "label": "26. IN=4:3 with 16:9 LB,OUT=14:9 with 16:9 LB",
+          "value": "25",
+          "index": 25,
+          "literal": "0x10081fd3c"
+        },
+        {
+          "label": "27. IN=4:3 with 16:9 LB,OUT=14:9 with 16:9 CC",
+          "value": "26",
+          "index": 26,
+          "literal": "0x10081fdac"
+        },
+        {
+          "label": "28. IN=4:3 with 16:9 LB,OUT=4:3 with 16:9 CC",
+          "value": "27",
+          "index": 27,
+          "literal": "0x10081fe1c"
+        },
+        {
+          "label": "29. IN=4:3 with 14:9 LB,OUT=16:9 with 14:9 PB",
+          "value": "28",
+          "index": 28,
+          "literal": "0x10081fe8c"
+        },
+        {
+          "label": "30. IN=4:3 with 14:9 LB,OUT=4:3 with 14:9 CC",
+          "value": "29",
+          "index": 29,
+          "literal": "0x10081fefc"
+        },
+        {
+          "label": "31. IN=4:3 with 14:9 LB,OUT=16:9 with 14:9 ZM",
+          "value": "30",
+          "index": 30,
+          "literal": "0x10081ff6c"
+        }
+      ]
+    },
+    "cpa-sd-to-hd-aspect": {
+      "constructor_range": [
+        "0x100697570",
+        "0x100697a44"
+      ],
+      "constructor_sha256": "f51dfbb7d11b3a8073b7ce77254a3ace095b11a856d016d983881fe3d7bb7d76",
+      "handler": "0x1006a0244",
+      "items": [
+        {
+          "label": "1. ANAMORPHIC (IN and OUT have same aspect)",
+          "value": "0",
+          "index": 0,
+          "literal": "0x10081f30c"
+        },
+        {
+          "label": "2. IN=16:9 with 14:9 PB,OUT=16:9 with 14:9 ZM",
+          "value": "1",
+          "index": 1,
+          "literal": "0x10082001c"
+        },
+        {
+          "label": "3. IN=16:9 with 4:3 PB,OUT=16:9 with 4:3 ZM",
+          "value": "2",
+          "index": 2,
+          "literal": "0x10082008c"
+        },
+        {
+          "label": "4. IN=14:9 FS,OUT=16:9 with 14:9 PB",
+          "value": "3",
+          "index": 3,
+          "literal": "0x1008200fc"
+        },
+        {
+          "label": "5. IN=14:9 FS,OUT=16:9 with 14:9 ZM",
+          "value": "4",
+          "index": 4,
+          "literal": "0x10082015c"
+        },
+        {
+          "label": "6. IN=14:9 with 4:3 PB,OUT=16:9 with 4:3 PB",
+          "value": "5",
+          "index": 5,
+          "literal": "0x1008201bc"
+        },
+        {
+          "label": "7. IN=14:9 with 4:3 PB,OUT=16:9 with 4:3 ZM",
+          "value": "6",
+          "index": 6,
+          "literal": "0x10082022c"
+        },
+        {
+          "label": "8. IN=4:3 FS,OUT=16:9 with 4:3 PB",
+          "value": "7",
+          "index": 7,
+          "literal": "0x10082029c"
+        },
+        {
+          "label": "9. IN=4:3 FS,OUT=16:9 with 4:3 ZM",
+          "value": "8",
+          "index": 8,
+          "literal": "0x1008202ec"
+        },
+        {
+          "label": "10. IN=4:3 with 14:9 LB,OUT=16:9 with 14:9 PB",
+          "value": "9",
+          "index": 9,
+          "literal": "0x10082033c"
+        },
+        {
+          "label": "11. IN=4:3 with 14:9 LB,OUT=16:9 with 14:9 ZM",
+          "value": "10",
+          "index": 10,
+          "literal": "0x1008203ac"
+        }
+      ]
+    },
+    "cpa-hd-to-sd-aspect": {
+      "constructor_range": [
+        "0x100697570",
+        "0x100697a44"
+      ],
+      "constructor_sha256": "f51dfbb7d11b3a8073b7ce77254a3ace095b11a856d016d983881fe3d7bb7d76",
+      "handler": "0x1006a034c",
+      "items": [
+        {
+          "label": "1. ANAMORPHIC (IN and OUT have same aspect)",
+          "value": "0",
+          "index": 0,
+          "literal": "0x10081f30c"
+        },
+        {
+          "label": "2. IN=16:9 FS,OUT=14:9 with 16:9 LB",
+          "value": "1",
+          "index": 1,
+          "literal": "0x10081f37c"
+        },
+        {
+          "label": "3. IN=16:9 FS,OUT=4:3 with 16:9 LB",
+          "value": "2",
+          "index": 2,
+          "literal": "0x10081f3dc"
+        },
+        {
+          "label": "4. IN=16:9 FS,OUT=14:9 with 16:9 CC",
+          "value": "3",
+          "index": 3,
+          "literal": "0x10081f43c"
+        },
+        {
+          "label": "5. IN=16:9 FS,OUT=4:3 with 16:9 CC",
+          "value": "4",
+          "index": 4,
+          "literal": "0x10081f49c"
+        },
+        {
+          "label": "6. IN=16:9 with 14:9 PB,OUT=4:3 with 14:9 LB",
+          "value": "5",
+          "index": 5,
+          "literal": "0x10081f4fc"
+        },
+        {
+          "label": "7. IN=16:9 with 14:9 PB,OUT=4:3 with 14:9 CC",
+          "value": "6",
+          "index": 6,
+          "literal": "0x10081f56c"
+        },
+        {
+          "label": "8. IN=16:9 with 14:9 PB,OUT=16:9 with 14:9 ZM",
+          "value": "7",
+          "index": 7,
+          "literal": "0x10081f5dc"
+        },
+        {
+          "label": "9. IN=16:9 with 4:3 PB,OUT=14:9 with 4:3 PB",
+          "value": "8",
+          "index": 8,
+          "literal": "0x10081f64c"
+        },
+        {
+          "label": "10. IN=16:9 with 4:3 PB,OUT=16:9 with 4:3 ZM",
+          "value": "9",
+          "index": 9,
+          "literal": "0x10081f6bc"
+        },
+        {
+          "label": "11. IN=16:9 with 4:3 PB,OUT=14:9 with 4:3 ZM",
+          "value": "10",
+          "index": 10,
+          "literal": "0x10081f72c"
+        }
+      ]
+    },
+    "cpa-hd-to-hd-aspect": {
+      "constructor_range": [
+        "0x100697570",
+        "0x100697a44"
+      ],
+      "constructor_sha256": "f51dfbb7d11b3a8073b7ce77254a3ace095b11a856d016d983881fe3d7bb7d76",
+      "handler": "0x1006a0454",
+      "items": [
+        {
+          "label": "1. ANAMORPHIC (IN and OUT have same aspect)",
+          "value": "0",
+          "index": 0,
+          "literal": "0x10081f30c"
+        },
+        {
+          "label": "2. IN=16:9 with 14:9 PB,OUT=16:9 with 14:9 ZM",
+          "value": "1",
+          "index": 1,
+          "literal": "0x10082001c"
+        },
+        {
+          "label": "3. IN=16:9 with 4:3 PB,OUT=16:9 with 4:3 ZM",
+          "value": "2",
+          "index": 2,
+          "literal": "0x10082008c"
+        }
+      ]
+    },
+    "sd-input-aspect": {
+      "constructor_range": [
+        "0x1006d0f64",
+        "0x1006d1030"
+      ],
+      "constructor_sha256": "3e3fa21a7a8702a65dbac0a22deb42b9948bbc861c82efe72116c50f900e2b43",
+      "handler": "0x1006e4698",
+      "items": [
+        {
+          "label": "4:3",
+          "value": "0",
+          "index": 0,
+          "literal": "0x10082d72c"
+        },
+        {
+          "label": "14:9",
+          "value": "1",
+          "index": 1,
+          "literal": "0x10082d74c"
+        },
+        {
+          "label": "16:9",
+          "value": "2",
+          "index": 2,
+          "literal": "0x10082d76c"
+        }
+      ]
+    },
+    "sd-output-aspect": {
+      "constructor_range": [
+        "0x1006d0f64",
+        "0x1006d1030"
+      ],
+      "constructor_sha256": "3e3fa21a7a8702a65dbac0a22deb42b9948bbc861c82efe72116c50f900e2b43",
+      "handler": "0x1006e47a4",
+      "items": [
+        {
+          "label": "4:3",
+          "value": "0",
+          "index": 0,
+          "literal": "0x10082d72c"
+        },
+        {
+          "label": "14:9",
+          "value": "1",
+          "index": 1,
+          "literal": "0x10082d74c"
+        },
+        {
+          "label": "16:9",
+          "value": "2",
+          "index": 2,
+          "literal": "0x10082d76c"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "range_sha256": "b8a186c84bfb3420a1cd5bead3ff4ebd96ec81ec76238e70ff23fe5ef12037be",
+  "cases": [
+    {
+      "window_parity": 0,
+      "side": "left",
+      "shift": 0,
+      "mask": 3,
+      "instruction": "0x1006c9fe0"
+    },
+    {
+      "window_parity": 0,
+      "side": "right",
+      "shift": 2,
+      "mask": 12,
+      "instruction": "0x1006c9f78"
+    },
+    {
+      "window_parity": 1,
+      "side": "left",
+      "shift": 4,
+      "mask": 48,
+      "instruction": "0x1006c9fd0"
+    },
+    {
+      "window_parity": 1,
+      "side": "right",
+      "shift": 6,
+      "mask": 192,
+      "instruction": "0x1006c9f5c"
+    }
+  ],
+  "scope": "Static packed selector bitfields for four- and sixteen-window panels. Hardware remains unverified."
+}

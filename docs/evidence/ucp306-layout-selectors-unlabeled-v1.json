@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "selectors": {
+    "window-24": {
+      "constructor_call": "0x1006b4ef8",
+      "refresh_load": "0x1006c0568",
+      "handler": "0x1006c85e4",
+      "labels": [
+        "8",
+        "16",
+        "32"
+      ],
+      "handler_sha256": "ccb9c64454d2cdaadc91b882319ca3efe4de1cabef27bd43c65d381c92a97bb9",
+      "literals": [
+        "0x100826142",
+        "0x10082615c",
+        "0x10082617c"
+      ],
+      "constructor_sha256": "68f38664728c43f6f66aedf23d3e5beb7d8d1feefe69aad34aecd653a198972d"
+    },
+    "window-30": {
+      "constructor_call": "0x1006b51a0",
+      "refresh_load": "0x1006c066c",
+      "handler": "0x1006c85e4",
+      "labels": [
+        "8",
+        "16",
+        "32"
+      ],
+      "handler_sha256": "ccb9c64454d2cdaadc91b882319ca3efe4de1cabef27bd43c65d381c92a97bb9",
+      "literals": [
+        "0x100826142",
+        "0x10082615c",
+        "0x10082617c"
+      ],
+      "constructor_sha256": "f4ccaed3b906499acb30eba7ef72da10b570af86231f52e80729dec442b38224"
+    },
+    "window-59": {
+      "constructor_call": "0x1006b5998",
+      "refresh_load": "0x1006c09b0",
+      "handler": "0x1006c895c",
+      "labels": [
+        "50",
+        "100",
+        "150",
+        "200",
+        "250",
+        "300",
+        "350",
+        "400",
+        "450",
+        "500",
+        "550",
+        "600",
+        "650",
+        "700",
+        "750",
+        "800"
+      ],
+      "handler_sha256": "ae4cd80f6017e2eb80fc73f2ee7783f087061a8b53953c15885c45d3607bc527",
+      "literals": [
+        "0x1008261fc",
+        "0x10082621c",
+        "0x10082623c",
+        "0x10082625c",
+        "0x10082627c",
+        "0x10082629c",
+        "0x1008262bc",
+        "0x1008262dc",
+        "0x1008262fc",
+        "0x10082631c",
+        "0x10082633c",
+        "0x10082635c",
+        "0x10082637c",
+        "0x10082639c",
+        "0x1008263bc",
+        "0x1008263dc"
+      ],
+      "constructor_sha256": "c34b3dceb9aa1ffd1fea4e0bd7a5064f5ca74de505932ccaaccfb86704137acc"
+    }
+  },
+  "scope": "Native menu choices and refresh loads. Column labels and physical meaning remain unknown."
+}

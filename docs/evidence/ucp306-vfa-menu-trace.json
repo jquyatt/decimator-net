@@ -1,0 +1,326 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "refresh": {
+    "routine": "0x1006b9dc0",
+    "decompiled_sha256": "0f6dff923bd00c3256f621a6650ec845204eb3cd163a86ea1e5e5c19abb3ac6d"
+  },
+  "format_callback": "0x1006c21b8",
+  "format_register": "0x32",
+  "format_mask": "0x1f",
+  "full_menu": [
+    {
+      "label": "SD 720x480i59.94",
+      "value": "480i59.94",
+      "code": 0
+    },
+    {
+      "label": "SD 720x576i50",
+      "value": "576i50",
+      "code": 1
+    },
+    {
+      "label": "HD 1920x1080i60",
+      "value": "1080i60",
+      "code": 2
+    },
+    {
+      "label": "HD 1920x1080i59.94",
+      "value": "1080i59.94",
+      "code": 3
+    },
+    {
+      "label": "HD 1920x1080i50",
+      "value": "1080i50",
+      "code": 4
+    },
+    {
+      "label": "HD 1920x1080psf30",
+      "value": "1080psf30",
+      "code": 5
+    },
+    {
+      "label": "HD 1920x1080psf29.97",
+      "value": "1080psf29.97",
+      "code": 6
+    },
+    {
+      "label": "HD 1920x1080psf25",
+      "value": "1080psf25",
+      "code": 7
+    },
+    {
+      "label": "HD 1920x1080psf24",
+      "value": "1080psf24",
+      "code": 8
+    },
+    {
+      "label": "HD 1920x1080psf23.98",
+      "value": "1080psf23.98",
+      "code": 9
+    },
+    {
+      "label": "HD 1920x1080p30",
+      "value": "1080p30",
+      "code": 10
+    },
+    {
+      "label": "HD 1920x1080p29.97",
+      "value": "1080p29.97",
+      "code": 11
+    },
+    {
+      "label": "HD 1920x1080p25",
+      "value": "1080p25",
+      "code": 12
+    },
+    {
+      "label": "HD 1920x1080p24",
+      "value": "1080p24",
+      "code": 13
+    },
+    {
+      "label": "HD 1920x1080p23.98",
+      "value": "1080p23.98",
+      "code": 14
+    },
+    {
+      "label": "HD 1280x720p60",
+      "value": "720p60",
+      "code": 15
+    },
+    {
+      "label": "HD 1280x720p59.94",
+      "value": "720p59.94",
+      "code": 16
+    },
+    {
+      "label": "HD 1280x720p50",
+      "value": "720p50",
+      "code": 17
+    },
+    {
+      "label": "HD 1280x720p30",
+      "value": "720p30",
+      "code": 18
+    },
+    {
+      "label": "HD 1280x720p29.97",
+      "value": "720p29.97",
+      "code": 19
+    },
+    {
+      "label": "HD 1280x720p25",
+      "value": "720p25",
+      "code": 20
+    },
+    {
+      "label": "HD 1280x720p24",
+      "value": "720p24",
+      "code": 21
+    },
+    {
+      "label": "HD 1280x720p23.98",
+      "value": "720p23.98",
+      "code": 22
+    },
+    {
+      "label": "3G 1920x1080p60",
+      "value": "1080p60",
+      "code": 23
+    },
+    {
+      "label": "3G 1920x1080p59.94",
+      "value": "1080p59.94",
+      "code": 24
+    },
+    {
+      "label": "3G 1920x1080p50",
+      "value": "1080p50",
+      "code": 25
+    }
+  ],
+  "compact_menu": [
+    {
+      "label": "SD 720x480i59.94",
+      "value": "480i59.94",
+      "code": 0
+    },
+    {
+      "label": "SD 720x576i50",
+      "value": "576i50",
+      "code": 1
+    },
+    {
+      "label": "HD 1920x1080i60",
+      "value": "1080i60",
+      "code": 2
+    },
+    {
+      "label": "HD 1920x1080i59.94",
+      "value": "1080i59.94",
+      "code": 3
+    },
+    {
+      "label": "HD 1920x1080i50",
+      "value": "1080i50",
+      "code": 4
+    },
+    {
+      "label": "HD 1920x1080p30",
+      "value": "1080p30",
+      "code": 10
+    },
+    {
+      "label": "HD 1920x1080p29.97",
+      "value": "1080p29.97",
+      "code": 11
+    },
+    {
+      "label": "HD 1920x1080p25",
+      "value": "1080p25",
+      "code": 12
+    },
+    {
+      "label": "HD 1920x1080p24",
+      "value": "1080p24",
+      "code": 13
+    },
+    {
+      "label": "HD 1920x1080p23.98",
+      "value": "1080p23.98",
+      "code": 14
+    },
+    {
+      "label": "HD 1280x720p60",
+      "value": "720p60",
+      "code": 15
+    },
+    {
+      "label": "HD 1280x720p59.94",
+      "value": "720p59.94",
+      "code": 16
+    },
+    {
+      "label": "HD 1280x720p50",
+      "value": "720p50",
+      "code": 17
+    },
+    {
+      "label": "HD 1280x720p30",
+      "value": "720p30",
+      "code": 18
+    },
+    {
+      "label": "HD 1280x720p29.97",
+      "value": "720p29.97",
+      "code": 19
+    },
+    {
+      "label": "HD 1280x720p25",
+      "value": "720p25",
+      "code": 20
+    },
+    {
+      "label": "HD 1280x720p24",
+      "value": "720p24",
+      "code": 23
+    },
+    {
+      "label": "HD 1280x720p23.98",
+      "value": "720p23.98",
+      "code": 24
+    },
+    {
+      "label": "3G 1920x1080p60",
+      "value": "1080p60",
+      "code": 25
+    },
+    {
+      "label": "3G 1920x1080p59.94",
+      "value": "1080p59.94",
+      "code": 26
+    },
+    {
+      "label": "3G 1920x1080p50",
+      "value": "1080p50",
+      "code": 27
+    }
+  ],
+  "compact_dispatch_args": [
+    [
+      4,
+      1
+    ],
+    [
+      16,
+      1
+    ]
+  ],
+  "reference": {
+    "constructor": "0x1006b1e24",
+    "callback": "0x1006c261c",
+    "visible_labels": [
+      "Free-run",
+      "Window 1"
+    ],
+    "additional_callback_codes": {
+      "2": 3,
+      "3": 5,
+      "4": 7
+    },
+    "visibility": "unconfirmed"
+  },
+  "confidence": "Static native UI and callback trace. Hardware and firmware gates remain unverified.",
+  "register_synchronization": {
+    "routine": "0x1006bbe84",
+    "decompiled_sha256": "0bb82e09216f182aae72fc6ac79a60a12e1668323e0bd7e02d43c5da7c700d68",
+    "sites": {
+      "0x1006b3584": {
+        "address": "0x31",
+        "mask": "0x1f"
+      },
+      "0x1006b361c": {
+        "address": "0x32",
+        "mask": "0x1f"
+      },
+      "0x1006b36b4": {
+        "address": "0x35",
+        "mask": "0xf"
+      },
+      "0x1006b39b0": {
+        "address": "0x36",
+        "mask": "0x1f"
+      },
+      "0x1006b3a48": {
+        "address": "0x37",
+        "mask": "0xf"
+      },
+      "0x1006b3b00": {
+        "address": "0x33",
+        "mask": "0x7"
+      },
+      "0x1006b3b94": {
+        "address": "0x34",
+        "mask": "0x1"
+      },
+      "0x1006b3c54": {
+        "address": "0x50",
+        "mask": "0x3"
+      },
+      "0x1006b3cfc": {
+        "address": "0x37",
+        "mask": "0x30"
+      },
+      "0x1006b3d94": {
+        "address": "0x57",
+        "mask": "0x3"
+      },
+      "0x1006b3e60": {
+        "address": "0x6f",
+        "mask": "0x3"
+      }
+    },
+    "note": "Masks are maximum masks. Tally target uses the per-model mask. This is native static read evidence."
+  }
+}

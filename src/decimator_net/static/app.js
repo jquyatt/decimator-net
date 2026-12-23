@@ -934,9 +934,11 @@ function render() {
   for (const device of devices) select.append(new Option(`${device.model} (${device.serial})${device.online ? "" : " — Offline"}`, device.serial));
   if (state.serial) select.value = state.serial;
   const device = currentDevice();
+  updateConnectionIndicator(state.snapshot,device,state.transportError);
   const tabs = byId("tabs");
   tabs.replaceChildren();
-  const names = device?.model === "MD-HX" ? HX_TABS : LX_TABS;
+  const modelPanel = genericPanel(device);
+  const names = modelPanel ? modelPanel.tabs : device?.model === "MD-HX" ? HX_TABS : device?.model === "MD-LX" ? LX_TABS : [];
   if (!names.includes(state.tab)) state.tab = "Status";
   for (const name of names) {
     const button = element("button", "", name);
@@ -947,7 +949,8 @@ function render() {
   }
   const panel = byId("panel");
   panel.replaceChildren();
-  if (!device) renderUnmapped(panel, "No USB devices found");
+  if (!device) { panel.append(element("h2", "", "No Decimator devices found")); panel.append(element("p", "", "Connect a supported USB device, or start explicit offline fixture mode.")); }
+  else if (modelPanel) renderUcp(panel, device, modelPanel);
   else if (!device.online) renderOffline(panel, device);
   else if (state.tab === "Status") renderStatus(panel, device);
   else if (state.tab === "Control") renderControl(panel, device);
@@ -959,8 +962,9 @@ function render() {
   else if (state.tab === "Text Overlays") renderTextOverlays(panel, device);
   else if (state.tab === "Setup") renderSetup(panel, device);
   else renderUnmapped(panel, state.tab);
+  if(state.transportError) for(const input of panel.querySelectorAll("input,select,button,textarea")) input.disabled=true;
   const online = devices.filter(item => item.online).length;
-  byId("read-state").textContent = state.snapshot?.discovery_error ? `USB discovery error: ${state.snapshot.discovery_error}` : state.snapshot?.source === "fixture" ? "Fixture preview" : !devices.length ? "No Decimator devices detected" : online < devices.length ? `${online} of ${devices.length} devices online` : "Read";
+  byId("read-state").textContent = state.snapshot?.discovery_error ? `USB discovery error: ${state.snapshot.discovery_error}` : state.snapshot?.source === "ucp-offline-fixture" ? "Offline UCP fixture · no USB" : state.snapshot?.source === "fixture" ? "Fixture preview" : !devices.length ? "No Decimator devices detected" : online < devices.length ? `${online} of ${devices.length} devices online` : "Read";
   byId("sample-time").textContent = state.snapshot?.sampled_at ? `Sampled ${new Date(state.snapshot.sampled_at).toLocaleTimeString()}` : "";
 }
 
@@ -968,17 +972,25 @@ async function refresh() {
   if (state.writing) return;
   try {
     const response = await apiFetch("/api/status", { cache: "no-store" });
-    if (response.status === 401) throw new Error("Network access passphrase required or rejected; enter it above and save for this session.");
+    if (response.status === 401) { const error = new Error("Network access passphrase required or rejected; enter it above and save for this session."); error.status = 401; throw error; }
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const snapshot = await response.json();
     if (state.writing) return;
+    const hadTransportError=Boolean(state.transportError);
+    state.transportError=null;
+    const unchangedFixture = !hadTransportError && snapshot.source === "ucp-offline-fixture" && state.snapshot?.source === snapshot.source && JSON.stringify(snapshot.devices.map(d => [d.serial, d.configuration])) === JSON.stringify(state.snapshot.devices.map(d => [d.serial, d.configuration]));
     state.snapshot = snapshot;
+    updateConnectionIndicator(snapshot,currentDevice(),null);
+    if (unchangedFixture) return;
     // Do not rebuild the controls while the user is editing or choosing a
     // native menu option. The status poll would otherwise replace
     // focused text fields and dismiss dropdowns before the user can finish.
-    if (state.openSelectMenu || document.activeElement?.matches(EDITABLE_SELECTOR)) return;
+    if (!hadTransportError && (state.openSelectMenu || document.activeElement?.matches(EDITABLE_SELECTOR))) return;
     render();
   } catch (error) {
+    state.transportError={status:error.status,message:error.message};
+    updateConnectionIndicator(state.snapshot,currentDevice(),state.transportError);
+    for(const input of byId("panel").querySelectorAll("input,select,button,textarea")) input.disabled=true;
     byId("read-state").textContent = `Connection error: ${error.message}`;
   }
 }
@@ -997,7 +1009,7 @@ byId("clear-api-token").addEventListener("click", () => {
   refresh();
 });
 document.addEventListener("focusout", event => {
-  if (event.target?.matches(EDITABLE_SELECTOR) && !state.writing) setTimeout(() => {
+  if (state.snapshot?.source !== "ucp-offline-fixture" && event.target?.matches(EDITABLE_SELECTOR) && !state.writing) setTimeout(() => {
     if (!state.openSelectMenu && !state.writing && !document.activeElement?.matches(EDITABLE_SELECTOR)) render();
   }, 250);
 });

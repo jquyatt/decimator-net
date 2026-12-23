@@ -1,0 +1,11 @@
+{
+    "schema_version": 1,
+    "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+    "helper_range": [
+        "0x1006e272c",
+        "0x1006e3214"
+    ],
+    "cases": 71568,
+    "unavailable": [],
+    "scope": "Output rectangle for fit and stretch. Isolated ARM helper with llrint under default rounding."
+}

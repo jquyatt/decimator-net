@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "executable_sha256": "e8f0e1834360defb9ad6702f333d5f9cddbb9aff21627b702222d2025c7ba900",
+  "label": "Genlock Input Status",
+  "site": "0x1006cf580",
+  "refresh": "0x1006d9588",
+  "format_helper": "0x1006dc250",
+  "raw_low": 21,
+  "raw_status": 22,
+  "models": [
+    "KPA",
+    "KPB"
+  ],
+  "gate": "Legacy panel flag at +0x1c skips the display.",
+  "scope": "Read-only. The native helper is traced for every locked KPA format and status combination. The legacy flag selects a different helper branch and is excluded. Unrecognized locked formats remain unknown. No hardware sample.",
+  "ranges": {
+    "constructor_label": {
+      "address": "0x1006cf540",
+      "length": 72,
+      "sha256": "cc08a146e37cb9010b88aae656574e21e09117f38ce12cfa4395b5baf1cddd93"
+    },
+    "label": {
+      "address": "0x10082ad40",
+      "length": 56,
+      "sha256": "d527f6c835cf11a1032f89f69f42b40502dff7e40b9b4a98543b86536ba6ea9c"
+    },
+    "refresh": {
+      "address": "0x1006d9568",
+      "length": 56,
+      "sha256": "546b9157971e6bb5a0c9b8c46b546bf32f385b42012393362c2233298032bd3a"
+    },
+    "legacy_gate": {
+      "address": "0x1006d9348",
+      "length": 16,
+      "sha256": "6f8cb082d9a173ef9e923bb902872fbc54a7878556e98c309d0c0533ba630ce0"
+    },
+    "format_entry": {
+      "address": "0x1006dc250",
+      "length": 48,
+      "sha256": "a8b9570d766bb2d054eb863e9ca71994f96d00112e33ffebea990a7a0e25c69e"
+    },
+    "format_dispatch": {
+      "address": "0x1006dc2e0",
+      "length": 52,
+      "sha256": "80aa56bac48dee5efda4d1ec28816a49097813e7bd77253fcdf81e767db7d8a4"
+    },
+    "format_switch": {
+      "address": "0x1006e07ec",
+      "length": 32,
+      "sha256": "18fb523975b38a7dd09963c76b68b91b8527f1784a0bbe351c9f11e116dc3643"
+    },
+    "sd_branch": {
+      "address": "0x1006dc384",
+      "length": 32,
+      "sha256": "0bc8458d1e0930aad24bd79f3d60ed42c9defc70dde826c9122b64a0eea2061c"
+    },
+    "ed_branch": {
+      "address": "0x1006dc404",
+      "length": 36,
+      "sha256": "db294b5591154995041c69a7d31ff0ea203b3675ed7badc7fd4809f2d05d43b4"
+    },
+    "hd_branch": {
+      "address": "0x1006dc464",
+      "length": 44,
+      "sha256": "7eb18835f485b1e482367dbf07072546a52dc7bd9c0f3f01cc0f1c9c69a68fc7"
+    },
+    "hd_50": {
+      "address": "0x1006dc814",
+      "length": 32,
+      "sha256": "a1cafa0fecf5b2231f1bb58ac78d7cdc3ebe5ee4de0de61c63fafa886d6bba24"
+    },
+    "result": {
+      "address": "0x1006dceac",
+      "length": 40,
+      "sha256": "6f2f8409e0d4a2034cc684ec53324bc1f597c498f9efb62ddb6364f61af8edf7"
+    }
+  },
+  "additional_displays": {
+    "SDI Input Status": {
+      "site": "0x1006cf400",
+      "refresh_call": "0x1006d92f8",
+      "raw_low": 16,
+      "raw_status": 17
+    },
+    "HDMI Input Status": {
+      "site": "0x1006cf480",
+      "refresh_call": "0x1006d9330",
+      "raw_low": 18,
+      "raw_status": 19
+    }
+  },
+  "lookup": "src/decimator_net/kpa_formats.json",
+  "reproduction": "PYTHONPATH=. python tools/ucp_kpa_format_trace.py UCP_EXECUTABLE --generate NEW_FILE"
+}
