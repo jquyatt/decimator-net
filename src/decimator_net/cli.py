@@ -253,7 +253,7 @@ def read_device(serial, model):
         }
 
 
-def poll(known, *, expanded=False):
+def poll(known, *, expanded=False, hardware_beta_serial=None):
     sampled_at = utc_now()
     try:
         discovered = decimctl.list_devices()
@@ -272,14 +272,15 @@ def poll(known, *, expanded=False):
         prefix = serial[:3]
         legacy = model == "MD-LX" or (model == "MD-HX" and prefix in {"CLD", "CLE"})
         try:
-            if not expanded or legacy:
+            if not expanded or (legacy and serial != hardware_beta_serial):
                 if model not in {"MD-HX", "MD-LX"}:
                     continue
                 current[serial] = read_device(serial, model)
             elif prefix in fleet.MODELS and (
                     "decimator" in decoded(manufacturer).lower() or model == fleet.MODELS[prefix]):
                 from .ucp_web import live_device
-                current[serial] = live_device(fleet.read_fleet_device(serial, model), sampled_at)
+                current[serial] = live_device(fleet.read_fleet_device(serial, model), sampled_at,
+                                              hardware_beta=serial == hardware_beta_serial)
             else:
                 continue
         except Exception as exc:

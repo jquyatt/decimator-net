@@ -37,6 +37,17 @@ class InstallerTests(unittest.TestCase):
             self.assertEqual(launcher.choose_mode(argparse.Namespace(live=False,demo=True)), "demo")
             read.assert_not_called()
 
+    def test_explicit_hardware_beta_serial_skips_menu(self):
+        with patch("builtins.input") as read:
+            self.assertEqual(launcher.choose_mode(argparse.Namespace(live=False,demo=False,hardware_beta="MQD001")), "hardware-beta")
+            read.assert_not_called()
+
+    def test_menu_requires_exact_serial(self):
+        args=argparse.Namespace(live=False,demo=False,hardware_beta=None)
+        with patch.object(launcher.sys.stdin,"isatty",return_value=True), patch.object(launcher.sys.stdout,"isatty",return_value=True), patch("builtins.input",side_effect=["3","bad serial","3","MQD001"]):
+            self.assertEqual(launcher.choose_mode(args),"hardware-beta")
+            self.assertEqual(args.hardware_beta,"MQD001")
+
     def test_noninteractive_requires_mode(self):
         with patch.object(launcher.sys.stdin,"isatty",return_value=False), patch("builtins.input") as read:
             with self.assertRaisesRegex(launcher.LaunchError,"Non-interactive launch requires"):

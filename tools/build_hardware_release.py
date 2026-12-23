@@ -27,7 +27,7 @@ def build(bundle, companion, output):
         raise ValueError(f"expected independent artifact {COMPANION}")
     with tarfile.open(companion, "r:gz") as archive:
         manifest = json.load(archive.extractfile("decimator-net/companion/manifest.json"))
-    if manifest.get("id") != "decimator-net" or manifest.get("version") != "0.2.0-beta.1":
+    if manifest.get("id") != "decimator-net" or manifest.get("version") != "0.2.0-beta.2":
         raise ValueError("unexpected Companion module id/version")
     entries = set()
     for line in (bundle / "SHA256SUMS").read_text().splitlines():

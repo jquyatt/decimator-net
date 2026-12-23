@@ -35,12 +35,13 @@ def tab_for(prefix, row):
     label = row.get("label", "").split(" · ", 1)[0]
     return label if label in TABS else "Control"
 
-def web_panel(device, *, editable=False):
+def web_panel(device, *, editable=False, hardware_beta=False):
     prefix = device["serial"][:3]
     controls = device.get("configuration", {}).get("ucp_controls", [])
     present = {row["field"] for row in controls}
     controls = [dict(row, tab=tab_for(prefix, row),
-                     editable=bool(editable and row.get("editable") and row.get("fixture_testable")))
+                     editable=bool(row.get("editable") and ((editable and row.get("fixture_testable")) or
+                                       (hardware_beta and row.get("live_testable")))))
                 for row in controls]
     for name, entry in catalog(prefix).items():
         if name not in present:
@@ -49,7 +50,7 @@ def web_panel(device, *, editable=False):
                                  fixture_testable=False, options=[], unavailable=True))
     tabs = {"Status", *(row["tab"] for row in controls)}
     return {"tabs": [tab for tab in TABS if tab in tabs],
-            "rows": controls, "mode": "fixture" if editable else "read-only",
+            "rows": controls, "mode": "fixture" if editable else "hardware-beta" if hardware_beta else "read-only",
             "scope": "Mapped catalog controls only; absent or ambiguous controls are read-only.",
             "prefix": prefix}
 
@@ -61,11 +62,16 @@ def fixture_status(session):
         device["web_ucp"] = web_panel(device, editable=True)
     return snapshot
 
-def live_device(row, sampled_at):
+def live_device(row, sampled_at, *, hardware_beta=False):
     readable = row["status"] == "read"
     raw = bytes.fromhex(row["raw_registers_hex"]) if readable else None
-    config = {"ucp_controls": [dict(r, editable=False, fixture_testable=False)
-                               for r in control_rows(row["serial"][:3], raw)] if readable else []}
+    if readable and hardware_beta:
+        from .live_control import live_rows
+        controls = live_rows(row["serial"], raw, row.get("register_version"))
+    else:
+        controls = [dict(r, editable=False, fixture_testable=False)
+                    for r in control_rows(row["serial"][:3], raw)] if readable else []
+    config = {"ucp_live": bool(readable and hardware_beta), "ucp_controls": controls}
     device = {"serial": row["serial"], "model": row["model"], "online": readable,
               "observed_at": sampled_at if readable else None,
               "last_seen_at": sampled_at if readable else None,
@@ -74,5 +80,5 @@ def live_device(row, sampled_at):
                   "USB identity detected; register reads are not supported for this prefix."
                   if not readable else None),
               "fleet_status": row["status"], "inputs": row.get("inputs")}
-    device["web_ucp"] = web_panel(device)
+    device["web_ucp"] = web_panel(device, hardware_beta=bool(readable and hardware_beta))
     return device

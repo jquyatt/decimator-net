@@ -13,24 +13,24 @@ Decimator device(s) ← USB → decimator-net ← HTTP → Browser / Companion
 
 ## Current hardware beta
 
-| What works in b77 | What is still experimental |
+| What works in b78 | What is still experimental |
 | --- | --- |
-| Existing MD-HX V2 and MD-LX web controls and documented legacy API | New-model live control writes are not enabled |
+| Existing MD-HX V2 and MD-LX web controls and documented legacy API | Serial-bound candidate mapped hardware writes require explicit opt-in |
 | Discovery and candidate status reads on recognized, driver-mapped prefixes | Six catalog prefixes currently lack driver mappings; exact firmware and hardware behavior vary |
 | Model-specific offline browser and Companion controls using synthetic registers | A fixture round trip proves local decoding and restoration, not physical video output |
 | Local multiview layouts, converter preview geometry, and hardware-test report generation | Live layout-bank access, persistent settings, identity writes, firmware and factory reset are outside the beta workflow |
 
 The offline catalog covers **30 model prefixes**. See the [model support matrix](docs/model-support.md) for the distinction between a catalog entry, a driver mapping, an existing live endpoint, and recorded hardware evidence. Do not treat this as full UCP parity or an approved production build.
 
-The staged gateway is **0.2.0b77**; the matched Companion candidate is **0.2.0-beta.1**, with the b77 gateway report default. The gateway and Companion module are separate staged downloads; the canonical Companion repository is [companion-module-decimator-net](https://github.com/jquyatt/companion-module-decimator-net). A convenience ZIP bundles both for testers only. No public release has been made.
+The staged gateway is **0.2.0b78**; the matched Companion candidate is **0.2.0-beta.2**, with the b78 gateway report default. The gateway and Companion module are separate staged downloads; the canonical Companion repository is [companion-module-decimator-net](https://github.com/jquyatt/companion-module-decimator-net). A convenience ZIP bundles both for testers only. The b78 candidate is staged separately from the published b77 beta.
 
 ## Staged download artifacts
 
 | Artifact | Purpose |
 | --- | --- |
-| `decimator-net-0.2.0b77-gateway.zip` | Canonical standalone gateway. Use the web panel without installing Companion. |
-| `companion-decimator-net-0.2.0-beta.1.tgz` | Independent Companion module archive, versioned in the separate [module repository](https://github.com/jquyatt/companion-module-decimator-net). Requires a reachable gateway. |
-| `decimator-net-b77-companion-0.2.0-beta.1-testers.zip` | Optional convenience bundle containing the exact matched gateway and Companion module. |
+| `decimator-net-0.2.0b78-gateway.zip` | Canonical standalone gateway. Use the web panel without installing Companion. |
+| `companion-decimator-net-0.2.0-beta.2.tgz` | Independent Companion module archive, versioned in the separate [module repository](https://github.com/jquyatt/companion-module-decimator-net). Requires a reachable gateway. |
+| `decimator-net-b78-companion-0.2.0-beta.2-testers.zip` | Optional convenience bundle containing the exact matched gateway and Companion module. |
 
 These are staged local filenames. The repository link identifies the canonical project; no public download link or release is claimed.
 
@@ -42,14 +42,14 @@ Extract the standalone gateway ZIP (or the optional tester convenience ZIP). In 
 sh start-decimator-net
 ```
 
-In an interactive terminal choose **1. Connect real devices (default)** or **2. Try demo mode (no USB)**. Enter chooses 1. For a hardware-free first look, choose 2. The launcher then verifies the bundle, creates a separate environment and starts the selected mode on loopback. Choose real devices only for authorized off-air equipment. `--demo` and `--live` skip the menu; without either flag a non-interactive launch fails clearly. Add `--check` for setup/loader preflight without starting a server or opening USB. Ctrl+C stops the launcher.
+In an interactive terminal choose **1. Connect real devices (default)** or **2. Try demo mode (no USB)**. Choose **3. Hardware beta** to test mapped controls on one exact serial, off-air only. Enter chooses 1. For a hardware-free first look, choose 2. The launcher then verifies the bundle, creates a separate environment and starts the selected mode on loopback. Choose real devices only for authorized off-air equipment. `--demo`, `--live` and `--hardware-beta SERIAL` skip the menu; without either flag a non-interactive launch fails clearly. Add `--check` for setup/loader preflight without starting a server or opening USB. Ctrl+C stops the launcher.
 
 For manual installation or development, install the matched gateway and dependency wheels in a separate Python environment, from the extracted wheelhouse's parent directory:
 
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install --no-index --find-links wheelhouse 'decimator-net==0.2.0b77'
+python -m pip install --no-index --find-links wheelhouse 'decimator-net==0.2.0b78'
 python -m pip check
 ```
 
@@ -66,7 +66,7 @@ See [installation and troubleshooting](docs/beta-quickstart.md) for checksum ver
 
 ## Help validate the hardware beta
 
-If you own one of the listed models, your hardware may help confirm a candidate mapping. Start with read-only discovery. Use the [safe hardware sweep](docs/ucp-hardware-sweep.md) and [reporting guide](docs/ucp-beta-feedback.md) on off-air equipment you have permission to test.
+If you own one of the listed models, your hardware may help confirm a candidate mapping. Start with read-only discovery. To test actual mapped controls, use `sh start-decimator-net --hardware-beta SERIAL` (exact full serial locally; only the three-letter prefix in reports), or choose option 3. Check known Auto Save is Off in stock UCP if present, close UCP and all other device owners, then test one setting, verify independent physical behavior, and restore the original value. Do not use on-air. Use the [safe hardware sweep](docs/ucp-hardware-sweep.md) and [reporting guide](docs/ucp-beta-feedback.md) on off-air equipment you have permission to test.
 
 Report the three-letter model prefix, hardware revision, firmware, wheel version/hash, baseline, requested value, independent result and exact restoration. Never share full serial numbers, passphrases, raw EEPROM or unredacted captures. Report limitations and failures as readily as successes.
 

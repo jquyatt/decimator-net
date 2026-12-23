@@ -32,7 +32,7 @@ test('Companion beta reports validate in the installed CLI library', {
     assert.equal(requests, before)
     const json = state.values.beta_report_json
     assert.ok(!json.includes('CLDprivate'))
-    assert.equal(JSON.parse(json).candidate_version, '0.2.0b77')
+    assert.equal(JSON.parse(json).candidate_version, '0.2.0b78')
     const validation = spawnSync(process.env.UCP_PYTHON, ['-c',
       'import json,sys; from decimator_net.beta_report import validate; validate(json.load(sys.stdin))'],
     { input: json, encoding: 'utf8' })

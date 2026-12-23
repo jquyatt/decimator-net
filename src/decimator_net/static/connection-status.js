@@ -34,6 +34,7 @@ function describeConnection(snapshot, device, transportError) {
   if (!device) return warning('no-selection', 'Select a device', count + ' discovered; ' + online + ' readable.');
   if (device.fleet_status === 'identity_only') return warning('identity-only', 'Recognized · status not supported', 'This device prefix has no register reader in the installed driver.');
   if (!device.online) return classify(device.error, 'read');
+  if(device.web_ucp?.mode==='hardware-beta') return warning('hardware-beta','Hardware beta · physical writes enabled','Selected serial only. Candidate controls are not hardware-certified. Off-air testing and restoration only.');
   return good('usb-readable', 'USB device connected', (device.web_ucp?.mode === 'read-only' ? 'Selected model is read-only. ' : 'Selected device status readable. ') + online + ' of ' + count + ' discovered device' + (count===1?'':'s') + ' readable.');
 }
 

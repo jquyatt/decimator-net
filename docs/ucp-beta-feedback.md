@@ -1,6 +1,6 @@
 # Hardware beta feedback
 
-Help validate a model/revision safely by reporting **what was actually observed**, not just what is in the offline catalog. The [model support matrix](model-support.md) describes the boundaries. Use the [per-model hardware sweep](ucp-hardware-sweep.md) on off-air equipment you own or are authorized to test. The b77 browser fixture workflow and the historical legacy live-control tests are distinct from a new-model physical verification.
+Help validate a model/revision safely by reporting **what was actually observed**, not just what is in the offline catalog. The [model support matrix](model-support.md) describes the boundaries. Use the [per-model hardware sweep](ucp-hardware-sweep.md) on off-air equipment you own or are authorized to test. The offline browser fixture workflow and historical legacy live-control tests are distinct from a new-model physical verification. In b78, use the hardware-beta serial opt-in, record the exact original value, trigger a mapped change, observe output independently, and restore after every test. Stop if readback/restore fails.
 
 ## What to include
 
@@ -18,8 +18,8 @@ The local CLI supports a machine-readable template and validation. From the whee
 
 ```sh
 decimator-net --beta-report-template report.json
-shasum -a 256 wheelhouse/decimator_net-0.2.0b77-py3-none-any.whl
-# On Linux: sha256sum wheelhouse/decimator_net-0.2.0b77-py3-none-any.whl
+shasum -a 256 wheelhouse/decimator_net-0.2.0b78-py3-none-any.whl
+# On Linux: sha256sum wheelhouse/decimator_net-0.2.0b78-py3-none-any.whl
 ```
 
 Use the **actual** wheel filename if another one was installed. Copy the digest printed for the exact tested wheel into `wheel_sha256`; do not invent a hash or use a dependency hash. Open report.json in a local editor. Fill `candidate_version`, `model_prefix`, `hardware_revision`, `firmware`, `ucp_version`, and at least one result. Use `unknown` for unavailable version information (the candidate version and wheel hash must be real). Do not change the schema.
@@ -53,7 +53,7 @@ The command prints the validated JSON and never sends it. Existing report templa
 
 **Prepare hardware beta report JSON (local)** creates a one-control report in the variable `beta_report_json`. Set the wheel hash, prefix and evidence from the sweep. The selected device's firmware is used if the firmware field is blank. This action doesn't submit anything.
 
-The matched Companion 0.2.0-beta.1 defaults `candidate_version` to b77. Always check the exact gateway version and wheel hash, especially when using an older module. Never silently equate the Companion module's version with the gateway's version.
+The matched Companion 0.2.0-beta.2 defaults `candidate_version` to b78. Always check the exact gateway version and wheel hash, especially when using an older module. Never silently equate the Companion module's version with the gateway's version.
 
 ## Share only reviewed, redacted results
 

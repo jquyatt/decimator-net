@@ -1,5 +1,5 @@
 #!/bin/sh
-# Portable launcher: use sh start-decimator-net [--demo|--live] [--check].
+# Portable launcher: use sh start-decimator-net [--demo|--live|--hardware-beta SERIAL] [--check].
 set -eu
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 if [ -n "${DECIMATOR_PYTHON:-}" ]; then

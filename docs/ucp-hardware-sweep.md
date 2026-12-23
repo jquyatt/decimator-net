@@ -8,7 +8,7 @@ visible controls. Candidate status requires model and firmware confirmation.
 
 1. On an authorized off-air unit, record prefix, revision, firmware, UCP version and wheel hash.
 2. Confirm the stock label, model visibility and menu. Record the exact baseline and adjacent fields.
-3. Only for a reversible candidate with a known baseline, change one value in stock UCP and obtain independent readback or visual proof. The new generic web/Companion controls are fixture-only.
+3. Stop stock UCP. In b78 opt-in hardware beta mode for this exact serial, select an eligible mapped candidate; change one value and obtain independent physical output proof. If stock UCP comparison is needed, first stop the gateway.
 4. Restore the exact baseline and verify affected and adjacent fields. Stop if restoration fails.
 5. Record pass, fail, inconclusive or not-tested locally. Skip destructive, persistent, unknown and unavailable controls.
 

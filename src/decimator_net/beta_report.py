@@ -12,7 +12,7 @@ RESULTS = ("pass", "fail", "inconclusive", "not-tested")
 def template():
     return {
         "schema": SCHEMA,
-        "candidate_version": "0.2.0b77",
+        "candidate_version": "0.2.0b78",
         "wheel_sha256": "",
         "model_prefix": "",
         "hardware_revision": "",

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline, bundle-local b77 installer and foreground launcher."""
+"""Offline, bundle-local b78 installer and foreground launcher."""
 from __future__ import annotations
 
 import argparse
@@ -13,17 +13,17 @@ import socket
 import subprocess
 import sys
 
-GATEWAY = "0.2.0b77"
+GATEWAY = "0.2.0b78"
 DRIVER = "0.4+decimatornet.3"
 PYLIBFTDI = "0.24.2"
-COMPANION = "0.2.0-beta.1"
+COMPANION = "0.2.0-beta.2"
 WHEELS = (
     f"wheelhouse/decimator_net-{GATEWAY}-py3-none-any.whl",
     f"wheelhouse/decimctl-{DRIVER}-py3-none-any.whl",
     f"wheelhouse/pylibftdi-{PYLIBFTDI}-py3-none-any.whl",
 )
 COMPANION_FILE = f"companion-decimator-net-{COMPANION}.tgz"
-STATE_NAME = ".decimator-net-b77"
+STATE_NAME = ".decimator-net-b78"
 MARKER = "installed.json"
 DEMO_PREFIXES = ("CLD", "LXA", "KPA", "MQD", "MQC")
 HOST = "127.0.0.1"
@@ -252,19 +252,22 @@ def preflight_port(port):
 
 def choose_mode(args):
     """Select one explicit mode before any setup or USB work."""
+    if getattr(args, "hardware_beta", None):
+        return "hardware-beta"
     if args.live:
         return "live"
     if args.demo:
         return "demo"
     if not (sys.stdin.isatty() and sys.stdout.isatty()):
-        fail("Non-interactive launch requires an explicit --live or --demo flag. "
+        fail("Non-interactive launch requires an explicit --live, --demo or --hardware-beta SERIAL flag. "
              "Use --demo --check for offline verification without USB or a server.")
     print("1. Connect real devices (default)")
     print("2. Try demo mode (no USB)")
+    print("3. Hardware beta: test mapped writes on one authorized device")
     print("Select real devices only for authorized, off-air equipment.")
     while True:
         try:
-            choice = input("Choose [1/2] (default 1): ").strip()
+            choice = input("Choose [1/2/3] (default 1): ").strip()
         except EOFError:
             print("\nCancelled. No installation or device access was started.", flush=True)
             return None
@@ -272,7 +275,17 @@ def choose_mode(args):
             return "live"
         if choice == "2":
             return "demo"
-        print("Please enter 1 or 2.")
+        if choice == "3":
+            try:
+                serial = input("Enter exact device serial for off-air hardware beta: ").strip()
+            except EOFError:
+                return None
+            if not re.fullmatch(r"[A-Z0-9]{4,32}", serial):
+                print("Invalid serial; use the exact serial shown on your device.")
+                continue
+            args.hardware_beta = serial
+            return "hardware-beta"
+        print("Please enter 1, 2 or 3.")
 
 
 def main(argv=None):
@@ -281,9 +294,12 @@ def main(argv=None):
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--demo", action="store_true", help="synthetic fixtures only; no USB; skips menu")
     group.add_argument("--live", action="store_true", help="explicitly connect USB hardware on this host; skips menu")
+    group.add_argument("--hardware-beta", metavar="SERIAL", help="explicitly enable mapped candidate writes on one authorized off-air serial")
     parser.add_argument("--check", action="store_true", help="verify/install and preflight only; no USB or server")
     parser.add_argument("--port", type=int, default=8765, help="loopback HTTP port (default 8765)")
     args = parser.parse_args(argv)
+    if args.hardware_beta and not re.fullmatch(r"[A-Z0-9]{4,32}", args.hardware_beta):
+        parser.error("hardware beta needs an exact serial")
     if not 1 <= args.port <= 65535:
         parser.error("--port must be 1 through 65535")
     if sys.version_info < (3, 10):
@@ -301,10 +317,11 @@ def main(argv=None):
     wheel_hashes = verify_bundle(root)
     env = clean_env()
     state, python = prepare_env(root, wheel_hashes, env)
-    if mode == "live":
+    if mode in {"live", "hardware-beta"}:
         env = native_preflight(python, env)
-        extra = []
-        print("LIVE mode selected. Disconnect competing USB owners (UCP, other gateways, USB forwarding). "
+        extra = ["--hardware-beta", args.hardware_beta] if mode == "hardware-beta" else []
+        print("HARDWARE BETA: physical writes to mapped controls on exactly one serial." if mode == "hardware-beta" else "LIVE mode: standard controls.")
+        print("Disconnect competing USB owners (UCP, other gateways, USB forwarding). "
               "Only use authorized off-air hardware.", flush=True)
     else:
         extra = prepare_demo(state)

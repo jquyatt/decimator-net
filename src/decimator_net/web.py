@@ -7,6 +7,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import ipaddress
 import json
 import os
+import re
 from pathlib import Path
 import threading
 import time
@@ -30,7 +31,13 @@ MIME = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
 
 
 class SnapshotStore:
-    def __init__(self, fixture=None, ucp_session=None):
+    def __init__(self, fixture=None, ucp_session=None, hardware_beta_serial=None):
+        if hardware_beta_serial and (fixture or ucp_session):
+            raise ValueError("hardware beta and simulation are mutually exclusive")
+        self.hardware_beta_serial = hardware_beta_serial
+        self.last_live_report = None
+        self.live_hold = False
+        self.live_pending = {}
         self.fixture = fixture
         self.ucp_session = ucp_session
         self.lock = threading.Lock()
@@ -48,8 +55,24 @@ class SnapshotStore:
             else:
                 with self.lock:
                     known = dict(self.known)
-                snapshot = poll(known, expanded=True)
+                snapshot = poll(known, expanded=True, hardware_beta_serial=self.hardware_beta_serial) if self.hardware_beta_serial else poll(known, expanded=True)
             snapshot["source"] = "ucp-offline-fixture" if self.ucp_session else "fixture" if self.fixture else "usb"
+            if self.hardware_beta_serial:
+                snapshot["hardware_beta"] = True
+                snapshot["hardware_beta_serial"] = self.hardware_beta_serial
+                snapshot["last_live_report"] = self.last_live_report
+                snapshot["hardware_beta_hold"] = self.live_hold
+                snapshot["hardware_beta_pending"] = dict(self.live_pending)
+                if self.live_hold:
+                    for device in snapshot["devices"]:
+                        if device["serial"] != self.hardware_beta_serial:
+                            continue
+                        config = device.get("configuration") or {}
+                        config["ucp_live"] = False
+                        for row in config.get("ucp_controls", []):
+                            row.update(editable=False, live_testable=False, live_block_reason="write/readback failure hold; inspect hardware before restarting")
+                        from .ucp_web import web_panel
+                        device["web_ucp"] = web_panel(device)
             with self.lock:
                 self.snapshot = snapshot
                 self.known = {device["serial"]: device for device in snapshot["devices"]}
@@ -66,6 +89,49 @@ class SnapshotStore:
             self.refresh()
             return result
 
+    def change_ucp_live(self, serial, field, baseline, value, register_version):
+        if (not self.hardware_beta_serial or self.fixture or self.ucp_session
+                or serial != self.hardware_beta_serial):
+            raise ValueError("hardware beta is not enabled for this serial")
+        if not all(isinstance(x, str) and len(x) <= 128
+                   for x in (serial, field, baseline, value, register_version)):
+            raise ValueError("serial, field, baseline, value and register_version must be strings")
+        from .live_control import change_live, LiveControlError
+        with self.usb_lock:
+            if self.live_hold:
+                raise ValueError("hardware beta is held after unverified rollback; inspect hardware before restarting")
+            device = next((d for d in self.get()["devices"] if d["serial"] == serial), None)
+            if not device or not device.get("online") or device.get("register_version") != register_version:
+                raise ValueError("device unavailable or register version changed; refresh first")
+            row = next((r for r in device.get("configuration", {}).get("ucp_controls", [])
+                        if r["field"] == field and r.get("live_testable") and r.get("editable")), None)
+            if not row or row["value"] != baseline:
+                raise ValueError("control is not enabled or baseline is stale; refresh first")
+            try:
+                report = change_live(serial, field, baseline, value, register_version)
+                if report.get("changed"):
+                    original = self.live_pending.setdefault(field, baseline)
+                    if report["value"] == original:
+                        self.live_pending.pop(field, None)
+                        report["restore_status"] = "operator_restored_field"
+                    else:
+                        report["original_baseline"] = original
+                self.last_live_report = report
+                return report
+            except LiveControlError as exc:
+                self.last_live_report = exc.report
+                if exc.report.get("restore_status") in {"unverified_readback", "failed_verification", "failed_or_unsafe"}:
+                    self.live_hold = True
+                raise
+            finally:
+                try:
+                    self.refresh()
+                except Exception as exc:
+                    with self.lock:
+                        self.snapshot = dict(self.snapshot, discovery_error=str(exc),
+                            last_live_report=self.last_live_report,
+                            devices=[dict(d, online=False) for d in self.snapshot["devices"]])
+
     def export_profile(self, serial):
         device = next((item for item in self.get().get("devices", []) if item.get("serial") == serial), None)
         if not device or not device.get("online"):
@@ -75,6 +141,8 @@ class SnapshotStore:
     def apply_control(self, path, serial, value):
         if self.fixture or self.ucp_session:
             raise ValueError("fixture preview cannot write to hardware")
+        if self.hardware_beta_serial == serial:
+            raise ValueError("legacy writes disabled for the serial selected for mapped hardware beta")
         if ((path.startswith("/api/hx/") and serial[:3] not in {"CLD", "CLE"})
                 or (path.startswith("/api/lx/") and serial[:3] not in {"LXA", "LXB", "LXC", "LXD"})):
             raise ValueError("legacy controls are not available for this model")
@@ -145,6 +213,8 @@ class SnapshotStore:
     def apply_profile(self, serial, profile):
         if self.fixture or self.ucp_session:
             raise ValueError("fixture preview cannot write to hardware")
+        if self.hardware_beta_serial == serial:
+            raise ValueError("profiles unavailable for the serial selected for mapped hardware beta")
         if (not isinstance(profile, dict) or profile.get("format") != "decimator-net-profile"
                 or type(profile.get("version")) is not int or profile["version"] != 1):
             raise ValueError("unsupported configuration profile format or version")
@@ -300,14 +370,14 @@ def api_token_from_environment(environ=None):
 def handler_for(store, api_token=None):
     class Handler(BaseHTTPRequestHandler):
         def authorize_api(self, path):
-            if store.ucp_session:
+            if store.ucp_session or (store.hardware_beta_serial and not api_token):
                 # Prevent an arbitrary DNS-rebound host from reaching local fixture data.
                 try:
                     host = urlsplit("//" + self.headers.get("Host", "")).hostname or ""
                 except ValueError:
                     host = ""
                 if not is_loopback_host(host):
-                    self.respond(b'{"error":"fixture host must be loopback"}', "application/json", 403)
+                    self.respond(b'{"error":"local test host must be loopback"}', "application/json", 403)
                     return False
             if not path.startswith("/api/") or not api_token:
                 return True
@@ -343,6 +413,29 @@ def handler_for(store, api_token=None):
                         raise ValueError("invalid request length")
                     data = json.loads(self.rfile.read(length))
                     result = store.change_ucp_fixture(data["serial"], data["field"], data["value"])
+                except (ValueError, KeyError, TypeError, RuntimeError) as exc:
+                    self.respond(json.dumps({"error": str(exc)}).encode(), "application/json", 400)
+                    return
+                self.respond(json.dumps(result).encode(), "application/json")
+                return
+            if path == "/api/ucp/live/control":
+                from .live_control import LiveControlError
+                origin = self.headers.get("Origin")
+                if (origin and origin != "http://" + self.headers.get("Host", "")
+                        or self.headers.get_content_type() != "application/json"):
+                    self.respond(b'{"error":"same-origin JSON requests only"}', "application/json", 403)
+                    return
+                try:
+                    length = int(self.headers.get("Content-Length", "0"))
+                    if not 0 < length <= 4096:
+                        raise ValueError("invalid request length")
+                    data = json.loads(self.rfile.read(length))
+                    if not isinstance(data, dict) or set(data) != {"serial", "field", "baseline", "value", "register_version"}:
+                        raise ValueError("expected serial, field, baseline, value and register_version")
+                    result = store.change_ucp_live(**data)
+                except LiveControlError as exc:
+                    self.respond(json.dumps({"error": str(exc), "report": exc.report}).encode(), "application/json", 409)
+                    return
                 except (ValueError, KeyError, TypeError, RuntimeError) as exc:
                     self.respond(json.dumps({"error": str(exc)}).encode(), "application/json", 400)
                     return
@@ -459,9 +552,18 @@ def main(argv=None):
     parser.add_argument("--port", type=int, default=8765, help="HTTP port (default: 8765)")
     parser.add_argument("--interval", type=float, default=2.0, help="USB poll interval in seconds")
     parser.add_argument("--fixture", type=Path, help="JSON snapshot for UI development without USB")
+    parser.add_argument("--hardware-beta", metavar="SERIAL", help="explicit mapped reversible write tests for exactly one authorized off-air device")
     from .ucp_fixture import add_fixture_args, load_fixture_session
     add_fixture_args(parser, required=False)
     args = parser.parse_args(argv)
+    if args.hardware_beta and (args.fixture or args.image):
+        parser.error("--hardware-beta cannot be combined with fixtures")
+    if args.hardware_beta and not re.fullmatch(r"[A-Z0-9]{4,32}", args.hardware_beta):
+        parser.error("--hardware-beta requires an exact device serial (case sensitive)")
+    if args.hardware_beta:
+        from .fleet import MODELS
+        if args.hardware_beta[:3] not in MODELS:
+            parser.error("--hardware-beta requires a known model prefix")
     if args.fixture and args.image:
         parser.error("--fixture and --image are mutually exclusive")
     if not args.image and (args.layout or args.layout_catalog or args.identity_eeprom):
@@ -486,7 +588,7 @@ def main(argv=None):
     session = load_fixture_session(args, parser) if args.image else None
     if not args.fixture and not session:
         apply_decimctl_04_fixes()
-    store = SnapshotStore(args.fixture, session)
+    store = SnapshotStore(args.fixture, session, args.hardware_beta)
     for attempt in range(3):
         store.refresh()
         if args.fixture or session or store.get()["devices"] or attempt == 2:
@@ -506,6 +608,8 @@ def main(argv=None):
     stopped = threading.Event()
     sampler = threading.Thread(target=sample_loop, name="decimator-usb-poller", daemon=True)
     sampler.start()
+    if args.hardware_beta:
+        print("HARDWARE BETA: mapped register writes for one explicitly selected serial. Authorized off-air equipment only; close UCP and all other USB owners.", flush=True)
     print(f"Decimator web panel: http://{args.host}:{server.server_port}/", flush=True)
     try:
         server.serve_forever(poll_interval=0.5)

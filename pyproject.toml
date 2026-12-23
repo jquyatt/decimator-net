@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "decimator-net"
-version = "0.2.0b77"
+version = "0.2.0b78"
 description = "Local status collector and model-aware web panel for Decimator devices"
 license = "Apache-2.0"
 license-files = ["LICENSE"]

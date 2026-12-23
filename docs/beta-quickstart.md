@@ -1,6 +1,6 @@
 # Install and try decimator-net
 
-Current staged gateway: **0.2.0b77** and matched Companion **0.2.0-beta.1**. Community hardware beta only; see [model support](model-support.md). The canonical gateway ZIP contains the launcher and gateway wheels only. The independently distributed Companion archive is optional; a convenience ZIP includes both for testers. No public release has been made.
+Current staged gateway: **0.2.0b78** and matched Companion **0.2.0-beta.2**. Community hardware beta only; see [model support](model-support.md). The canonical gateway ZIP contains the launcher and gateway wheels only. The independently distributed Companion archive is optional; a convenience ZIP includes both for testers. The b78 candidate is staged separately from the published b77 beta.
 
 ## 1. Guided install and demo
 
@@ -16,7 +16,7 @@ The terminal first asks **1. Connect real devices (default)** or **2. Try demo m
 
 The guided launcher is recommended. If you prefer to create the environment manually:
 
-Use a fresh environment on macOS or Linux. Python **3.10+** is required (Python 3.9 does not qualify). The gateway and pinned driver are pure-Python wheels: the matched set is decimator-net 0.2.0b77, decimctl 0.4+decimatornet.3, pylibftdi 0.24.2; native USB libraries are separate. The tested wheelhouse contains these three wheels and checksum manifest; the standalone gateway ZIP includes the launcher and synthetic examples but not the Companion module. Only the optional tester convenience ZIP includes the separate Companion tarball.
+Use a fresh environment on macOS or Linux. Python **3.10+** is required (Python 3.9 does not qualify). The gateway and pinned driver are pure-Python wheels: the matched set is decimator-net 0.2.0b78, decimctl 0.4+decimatornet.3, pylibftdi 0.24.2; native USB libraries are separate. The tested wheelhouse contains these three wheels and checksum manifest; the standalone gateway ZIP includes the launcher and synthetic examples but not the Companion module. Only the optional tester convenience ZIP includes the separate Companion tarball.
 
 From the directory containing the supplied wheelhouse/ and SHA256SUMS:
 
@@ -25,12 +25,12 @@ shasum -a 256 -c SHA256SUMS       # macOS; on Linux: sha256sum -c SHA256SUMS
 python3 --version
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install --no-index --find-links wheelhouse 'decimator-net==0.2.0b77'
+python -m pip install --no-index --find-links wheelhouse 'decimator-net==0.2.0b78'
 python -m pip check
 python -c 'from importlib.metadata import version; print(version("decimator-net"), version("decimctl"), version("pylibftdi"))'
 ```
 
-Expected: `0.2.0b77 0.4+decimatornet.3 0.24.2`. For a wheelhouse-only delivery, use its supplied SHA256SUMS; stop if verification fails. Do not replace a production environment, reinstall over a working gateway or substitute stock decimctl for the pinned wheel.
+Expected: `0.2.0b78 0.4+decimatornet.3 0.24.2`. For a wheelhouse-only delivery, use its supplied SHA256SUMS; stop if verification fails. Do not replace a production environment, reinstall over a working gateway or substitute stock decimctl for the pinned wheel.
 
 ### Native USB prerequisites (only for physical devices)
 
@@ -128,14 +128,14 @@ decimator-net --control-testable KPA001 --fleet-fixture KPA001.bin
 
 ## 3. Connect Companion
 
-Use a separate test Companion configuration or back up your existing configuration first. Obtain the separate `companion-decimator-net-0.2.0-beta.1.tgz` artifact from the canonical [companion-module-decimator-net repository](https://github.com/jquyatt/companion-module-decimator-net), once released, or use the locally staged file. Keep the independently downloaded tarball outside the extracted standalone gateway directory. The optional convenience tester ZIP also includes this exact tarball. Neither staged release has been published.
+Use a separate test Companion configuration or back up your existing configuration first. Obtain the separate `companion-decimator-net-0.2.0-beta.2.tgz` artifact from the canonical [companion-module-decimator-net repository](https://github.com/jquyatt/companion-module-decimator-net), once released, or use the locally staged file. Keep the independently downloaded tarball outside the extracted standalone gateway directory. The optional convenience tester ZIP also includes this exact tarball. The b78 and Companion beta.2 candidates are not yet published.
 
 1. Obtain that specific Companion tarball separately. In Companion, use **Modules → Import module package** (see the [Bitfocus module guide](https://companion.free/user-guide/v5.1/config/modules/)).
-2. Create a decimator-net connection pinned to 0.2.0-beta.1. For the browser demo use `http://127.0.0.1:18765`; for the JSON-only fixture use `http://127.0.0.1:18766`.
+2. Create a decimator-net connection pinned to 0.2.0-beta.2. For the browser demo use `http://127.0.0.1:18765`; for the JSON-only fixture use `http://127.0.0.1:18766`.
 3. Set its serial to the simulated `KPA001` or `MQD001`, with Companion on the same computer as the loopback service. Set the access passphrase only if the chosen service requires one.
 4. Enable only after setting the correct fixture URL and serial. Verify connection status and read-only variables before trying an enabled fixture action. Restore the original fixture value after each test.
 
-The matched module and gateway both default to `candidate_version: "0.2.0b77"`. For an older package or different tested gateway, correct the version and hash to the exact gateway tested before validation. Avoid claiming module version parity with the gateway version. If Companion will not import the beta package, report the platform/version and error; do not disable application security globally.
+The matched module and gateway both default to `candidate_version: "0.2.0b78"`. For an older package or different tested gateway, correct the version and hash to the exact gateway tested before validation. Avoid claiming module version parity with the gateway version. If Companion will not import the beta package, report the platform/version and error; do not disable application security globally.
 
 ## 4. Physical devices — read-only first
 
@@ -155,7 +155,7 @@ For a separate authorized operator test using the local browser gateway:
 decimator-web --host 127.0.0.1 --port 8765
 ```
 
-Generic new-model controls remain read-only. Existing legacy HX V2/LX web control routes are separate; no new generic hardware writes are enabled. Do not rely on this beta for live shows or test factory reset, firmware, EEPROM, flash or whole-bank writes. Follow the [stock UCP hardware sweep](ucp-hardware-sweep.md) if independent reversible hardware proof is authorized.
+Generic new-model controls remain read-only in standard mode. To test candidate mapped controls on one authorized off-air serial, stop the existing gateway and stock UCP, then run `sh start-decimator-net --hardware-beta SERIAL` (or choose option 3). Direct manual service launch: `decimator-web --hardware-beta SERIAL`. Known Auto Save must be Off; the beta never changes Auto Save. Set that in stock UCP before closing it. Green labels identify fields available for this serial and current register version; a confirmation accompanies each web edit. Record baseline, test one field, independently observe physical behavior, restore it using its current value as comparison baseline, and review the last readback report. A mismatch leads to at most one guarded rollback attempt; stop on failure. No automatic retries by frontend or Companion. The same API is available to Companion only when its own hardware-beta opt-in is enabled. Do not run a second gateway or UCP concurrently. Unknown, unsafe and unsupported controls remain disabled. Existing legacy HX V2/LX routes remain separate in standard mode. Do not rely on this beta for live shows or test factory reset, firmware, EEPROM, flash or whole-bank writes. Follow the [stock UCP hardware sweep](ucp-hardware-sweep.md) if independent reversible hardware proof is authorized.
 
 The default HTTP endpoint is local. Firewalls, private VPNs and TLS are separate setup choices for authorized remote access. Binding beyond loopback requires a nonempty API passphrase (set using `decimator-net-setup-access --env-file /path/to/new/service.env`, then pass that file with `decimator-web --env-file /path/to/new/service.env`). A passphrase does not encrypt plain HTTP. Do not expose it publicly; keep secrets out of logs, commands shared online and screenshots.
 

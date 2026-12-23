@@ -26,7 +26,7 @@ http://127.0.0.1:8765. Leave Terminal open.
 
 - To verify/install and check the demo prerequisites without starting a server:
   `sh start-decimator-net --demo --check`
-- To skip the menu, use either `--live` or `--demo`. One is required when not running in an interactive terminal. Without a flag, interactive `--check` presents the same menu; neither preflight opens USB or starts a server.
+- To skip the menu, use `--live`, `--demo` or `--hardware-beta SERIAL`. A mode is required when not running in an interactive terminal. Without a flag, interactive `--check` presents the same menu; neither preflight opens USB or starts a server.
 - To choose a different available local port: `sh start-decimator-net --port 18765`
 - To choose a Python explicitly: `DECIMATOR_PYTHON=/path/to/python3 sh start-decimator-net`
 - To test authorized, off-air hardware deliberately:
@@ -53,8 +53,8 @@ those USB libraries. See the project quick start for detailed troubleshooting.
 
 Companion is an independent release; it is not needed to start or use the gateway.
 For an optional convenience bundle, the compatible included module archive is
-`companion-decimator-net-0.2.0-beta.1.tgz`. For the standalone gateway ZIP, download
-that separately staged Companion module package (canonical source: [companion-module-decimator-net](https://github.com/jquyatt/companion-module-decimator-net)). No public release has been made. Keep the independent archive outside the extracted standalone gateway folder and verify its release hash before importing. Import the module archive using Companion's
+`companion-decimator-net-0.2.0-beta.2.tgz`. For the standalone gateway ZIP, download
+that separately staged Companion module package (canonical source: [companion-module-decimator-net](https://github.com/jquyatt/companion-module-decimator-net)). The b78 candidate is staged separately from the published b77 beta. Keep the independent archive outside the extracted standalone gateway folder and verify its release hash before importing. Import the module archive using Companion's
 module package importer on a separate isolated/test configuration. Set the
 connection's Base URL to **the exact address printed by this launcher** (use
 the port you launched, e.g. `http://127.0.0.1:8765`). In demo mode select one of
@@ -65,7 +65,7 @@ checking the gateway status; do not disclose actual serials publicly.
 ## Stop, retry, rollback
 
 Press Ctrl+C in the launching Terminal to stop. The launcher keeps everything
-it creates under `.decimator-net-b77/` in the extracted folder; it never
+it creates under `.decimator-net-b78/` in the extracted folder; it never
 overwrites different existing demo files. Re-running reuses the verified
 environment. If the first installation failed, or an old beta environment is
 detected, follow the message to rename that specific directory and retry.
@@ -77,3 +77,7 @@ The checksum manifest verifies the files as distributed together; it is not
 a digital signature. Verify the ZIP's release hash with the trusted source
 before extracting or running any script. Never run a package you did not
 obtain from a trusted source.
+
+## Physical mapped hardware beta
+
+For an authorized off-air device, stop stock UCP and competing gateways, ensure known Auto Save is Off, then run `sh start-decimator-net --hardware-beta SERIAL` or choose option 3. Enter the exact serial locally. Eligible mapped controls are marked hardware beta; their settings are real and may affect output. Record each baseline, verify the physical result, then restore the original value and check it. If readback or restoration fails, stop and report. See [model support](docs/model-support.md) and [test guidance](docs/beta-quickstart.md). Never test persistence, identity, firmware, flash or bank writes.

@@ -7,13 +7,28 @@ function genericPanel(device) {
 }
 function renderUcp(panel, device, model) {
   const fixture = model.mode === 'fixture' && state.snapshot.source === 'ucp-offline-fixture';
+  const hardware = model.mode === 'hardware-beta' && state.snapshot.hardware_beta && state.snapshot.hardware_beta_serial === device.serial;
   const banner = element('div','ucp-scope');
-  banner.append(element('strong', fixture ? 'ucp-badge fixture' : 'ucp-badge',
-    fixture ? 'OFFLINE FIXTURE · NO USB' : state.snapshot.source === 'fixture' ? 'JSON FIXTURE · READ ONLY' : 'LIVE STATUS · READ ONLY'));
+  banner.append(element('strong', fixture ? 'ucp-badge fixture' : hardware ? 'ucp-badge hardware' : 'ucp-badge',
+    fixture ? 'OFFLINE FIXTURE · NO USB' : hardware ? 'HARDWARE BETA · PHYSICAL USB WRITES' : state.snapshot.source === 'fixture' ? 'JSON FIXTURE · READ ONLY' : 'LIVE STATUS · READ ONLY'));
   banner.append(element('span','', fixture ?
     'In-memory changes only. Adjust a control to change its value, select or enter its previous value to restore.' :
-    'Physical controls are disabled for this model; no generic USB writes.'));
+    hardware ? 'Authorized off-air equipment only. Green-enabled fields are candidate mappings, not hardware-certified. Record the value before editing; restore the original value afterward. Stop on any readback or restoration failure.' :
+    'Physical controls are disabled for this model; launch the serial-specific hardware beta to test candidate mappings.'));
   panel.append(banner);
+  if(state.snapshot.hardware_beta_serial===device.serial && state.snapshot.hardware_beta_hold) {
+    panel.append(element("p","ucp-badge hardware","HARDWARE BETA HELD · restoration could not be verified. Stop testing; inspect the device before restarting the gateway."));
+  }
+  if(hardware && Object.keys(state.snapshot.hardware_beta_pending||{}).length) {
+    const entries=Object.entries(state.snapshot.hardware_beta_pending).map(([field,value])=>field+': '+value);
+    panel.append(element('p','ucp-note','Original field baselines awaiting operator restoration: '+entries.join(' · ')));
+  }
+  if(state.snapshot.hardware_beta_serial===device.serial && state.snapshot.last_live_report) {
+    const evidence=element("details","ucp-note");
+    evidence.append(element("summary","","Last hardware beta readback / restoration report"));
+    evidence.append(element("pre","",JSON.stringify(state.snapshot.last_live_report,null,2)));
+    panel.append(evidence);
+  }
   panel.append(element('h2','',device.model + ' · ' + state.tab));
   if (state.tab === 'Status') {
     const overview=element('div','ucp-overview');
@@ -59,7 +74,7 @@ function renderUcp(panel, device, model) {
     label.htmlFor=id;grid.append(label);
     const box=element('div','ucp-value');
     const options=row.options||[];
-    const canEdit=fixture && device.online && row.editable && row.fixture_testable;
+    const canEdit=device.online && row.editable && ((fixture && row.fixture_testable) || (hardware && row.live_testable));
     let input;
     if(options.length) {
       input=element('select','editable-select');
@@ -72,6 +87,7 @@ function renderUcp(panel, device, model) {
     input.id=id;input.dataset.field=row.field;input.disabled=!canEdit;
     box.append(input);
     if (canEdit) {
+      if(hardware){ input.title='Mapped hardware beta, not verified on this firmware: '+(row.evidence || 'candidate'); label.classList.add('hardware-editable'); }
       input.addEventListener('change', () => {
         if (input.value !== String(row.value)) changeUcp(device,row,input.value);
       });
@@ -79,7 +95,7 @@ function renderUcp(panel, device, model) {
         if (event.key === 'Enter') { event.preventDefault(); input.blur(); }
       });
     } else {
-      input.title = row.unavailable ? 'Not decoded / unsupported' : row.value == null ? 'Unknown / unavailable' : 'Read only';
+      input.title = row.unavailable ? 'Not decoded / unsupported' : row.value == null ? 'Unknown / unavailable' : row.live_block_reason || 'Read only';
       input.setAttribute('aria-description', input.title);
     }
     grid.append(box);
@@ -87,27 +103,31 @@ function renderUcp(panel, device, model) {
   panel.append(grid);
 }
 async function changeUcp(device,row,value) {
-  if(state.writing || state.transportError || state.snapshot?.source !== 'ucp-offline-fixture' || !device.online || !row.editable || !row.fixture_testable) return;
+  const fixture=state.snapshot?.source==='ucp-offline-fixture'&&row.fixture_testable;
+  const hardware=state.snapshot?.hardware_beta&&state.snapshot.hardware_beta_serial===device.serial&&device.web_ucp?.mode==='hardware-beta'&&row.live_testable;
+  if(state.writing || state.transportError || !(fixture||hardware) || !device.online || !row.editable) return;
+  const label=hardware?'Hardware beta':'Fixture';
+  if(hardware&&!confirm('PHYSICAL USB WRITE: '+row.label+' from '+row.value+' to '+value+'. Confirm this is authorized off-air hardware and record the original value for restoration.')) { render(); return; }
   state.writing=true;
-  byId('read-state').textContent='Changing fixture control…';
+  byId('read-state').textContent=label+' write in progress…';
   for (const input of document.querySelectorAll('.ucp-value input, .ucp-value select')) input.disabled=true;
   try {
-    const response=await apiFetch('/api/ucp/fixture/control',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({serial:device.serial,field:row.field,value:String(value)})});
+    const response=await apiFetch(hardware?'/api/ucp/live/control':'/api/ucp/fixture/control',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({serial:device.serial,field:row.field,value:String(value),...(hardware?{baseline:String(row.value),register_version:String(device.register_version)}:{})})});
     const result=await response.json();
-    if(!response.ok) throw new Error(result.error||'HTTP '+response.status);
+    if(!response.ok) throw new Error((result.error||'HTTP '+response.status)+(result.report?' · '+JSON.stringify(result.report):''));
     const next=await apiFetch('/api/status',{cache:'no-store'});
     if(!next.ok) throw new Error('Refresh failed: '+next.status);
     state.snapshot=await next.json();
     const observed=state.snapshot.devices.find(d=>d.serial===device.serial)?.web_ucp?.rows.find(r=>r.field===row.field)?.value;
-    if(String(observed)!==String(result.value)) throw new Error('Fixture readback mismatch; actual value '+String(observed));
+    if(String(observed)!==String(result.value)) throw new Error(label+' readback mismatch; actual value '+String(observed));
     state.writing=false;render();
-    byId('read-state').textContent='Fixture changed; reread '+row.field+': '+observed;
+    byId('read-state').textContent=label+' changed; reread '+row.field+': '+observed+(hardware&&result.restore_status!=='operator_restored_field'?' (restore '+(result.original_baseline??row.value)+' afterward)':'');
   } catch(error) {
     // The backend may have accepted the edit before the response was lost.
     try { const current=await apiFetch('/api/status',{cache:'no-store'}); if(current.ok) state.snapshot=await current.json(); } catch {}
     state.writing=false;
     render();
-    byId('read-state').textContent='Fixture change failed: '+error.message;
+    byId('read-state').textContent=label+' change failed: '+error.message;
   }
 }

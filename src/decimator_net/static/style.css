@@ -34,3 +34,6 @@
 .connection-indicator[data-tone="error"] { border-color:#af6969; }
 .connection-indicator strong { display:block; color:#f5f5f5; }
 .connection-indicator span { display:block; color:#d2d2d2; font-size:.89rem; margin-top:3px; overflow-wrap:anywhere; }
+
+.ucp-badge.hardware {color:#ffcc83;}
+.field-label.hardware-editable {color:#9edca3;}
