@@ -11,7 +11,7 @@ SUMMARY = ROOT / "docs/ucp-hardware-sweep.md"
 STEPS = [
     "On an authorized off-air unit, record prefix, revision, firmware, UCP version and wheel hash.",
     "Confirm the stock label, model visibility and menu. Record the exact baseline and adjacent fields.",
-    "Only for a reversible candidate with a known baseline, change one value in stock UCP and obtain independent readback or visual proof. The new generic web/Companion controls are fixture-only.",
+    "Stop stock UCP. In b78 opt-in hardware beta mode for this exact serial, select an eligible mapped candidate; change one value and obtain independent physical output proof. If stock UCP comparison is needed, first stop the gateway.",
     "Restore the exact baseline and verify affected and adjacent fields. Stop if restoration fails.",
     "Record pass, fail, inconclusive or not-tested locally. Skip destructive, persistent, unknown and unavailable controls.",
 ]
@@ -72,7 +72,7 @@ def build(ledger):
             "scope": "Static candidates. Counts include inferred instances and unresolved sites. No automatic device operations.",
             "steps": STEPS, "restrictions": ["No flash programming", "No whole-bank restore",
                 "No live operations without separate authorization",
-                "Skip mixed or custom baselines for bulk and preset selectors",
+                "Bulk and preset selectors are not available in live hardware beta",
                 "Local-only controls require a local layout fixture"],
             "models": models}
 
@@ -85,8 +85,8 @@ def render(plan):
         "visible controls. Candidate status requires model and firmware confirmation.", "",
         "## One sweep per device", "",
         *[f"{i}. {step}" for i, step in enumerate(plan["steps"], 1)], "",
-        "Bulk meter and preset changes require a known, exactly restorable baseline.",
-        "Skip mixed or custom baselines for those actions. Local-only layout controls",
+        "Bulk meter and preset changes are excluded from live hardware beta.",
+        "Local-only layout controls",
         "require a supplied local layout fixture. Do not program flash or restore a whole bank.",
         "Live operations require separate authorization.", "",
         "## Model checklist", "",
