@@ -12,8 +12,8 @@ visible controls. Candidate status requires model and firmware confirmation.
 4. Restore the exact baseline and verify affected and adjacent fields. Stop if restoration fails.
 5. Record pass, fail, inconclusive or not-tested locally. Skip destructive, persistent, unknown and unavailable controls.
 
-Bulk meter and preset changes require a known, exactly restorable baseline.
-Skip mixed or custom baselines for those actions. Local-only layout controls
+Bulk meter and preset changes are excluded from live hardware beta.
+Local-only layout controls
 require a supplied local layout fixture. Do not program flash or restore a whole bank.
 Live operations require separate authorization.
 
