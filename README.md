@@ -22,9 +22,9 @@ Decimator device(s) ← USB → decimator-net ← HTTP → Browser / Companion
 
 The offline catalog covers **30 model prefixes**. See the [model support matrix](docs/model-support.md) for the distinction between a catalog entry, a driver mapping, an existing live endpoint, and recorded hardware evidence. Do not treat this as full UCP parity or an approved production build.
 
-The staged gateway is **0.2.0b78**; the matched Companion candidate is **0.2.0-beta.2**, with the b78 gateway report default. The gateway and Companion module are separate staged downloads; the canonical Companion repository is [companion-module-decimator-net](https://github.com/jquyatt/companion-module-decimator-net). A convenience ZIP bundles both for testers only. The b78 candidate is staged separately from the published b77 beta.
+The current public gateway prerelease is **[0.2.0b78](https://github.com/jquyatt/decimator-net/releases/tag/v0.2.0b78)**; the matched, independently released Companion module is **[0.2.0-beta.2](https://github.com/jquyatt/companion-module-decimator-net/releases/tag/v0.2.0-beta.2)**. The gateway works on its own, and the Companion module is optional. A convenience ZIP bundles both for testers. New candidate hardware writes require explicit opt-in and are for authorized off-air testing only.
 
-## Staged download artifacts
+## Public beta downloads
 
 | Artifact | Purpose |
 | --- | --- |
@@ -32,7 +32,7 @@ The staged gateway is **0.2.0b78**; the matched Companion candidate is **0.2.0-b
 | `companion-decimator-net-0.2.0-beta.2.tgz` | Independent Companion module archive, versioned in the separate [module repository](https://github.com/jquyatt/companion-module-decimator-net). Requires a reachable gateway. |
 | `decimator-net-b78-companion-0.2.0-beta.2-testers.zip` | Optional convenience bundle containing the exact matched gateway and Companion module. |
 
-These are staged local filenames. The repository link identifies the canonical project; no public download link or release is claimed.
+Download the gateway (or optional tester bundle) from the [gateway release page](https://github.com/jquyatt/decimator-net/releases/tag/v0.2.0b78) and the separate module from the [Companion release page](https://github.com/jquyatt/companion-module-decimator-net/releases/tag/v0.2.0-beta.2).
 
 ## Try it without hardware
 
